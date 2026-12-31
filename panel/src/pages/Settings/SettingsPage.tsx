@@ -222,9 +222,7 @@ export default function SettingsPage() {
                     onValueChange={handleTabChange}
                     className="w-full"
                 >
-                    <TabsList
-                        className="max-xs:sticky max-xs:top-navbarvh z-10 flex-wrap h-[unset] max-xs:w-full max-xs:rounded-none"
-                    >
+                    <TabsList>
                         {settingsTabs.map((tab) => (
                             <TabsTrigger
                                 key={tab.ctx.tabId}

@@ -87,7 +87,7 @@ const ThreadPerfChart = memo(({ data, minTickIntervalMarker, width, height }: Th
                 text: {
                     fontSize: '12px',
                     fontWeight: 600,
-                    fill: 'inherit',
+                    fill: 'var(--muted)',
                 },
                 grid: {
                     line: {
@@ -272,7 +272,7 @@ export default function ThreadPerfCard() {
 
 
     return (
-        <div className="py-2 md:rounded-xl border bg-card shadow-sm flex flex-col col-span-3 fill-primary h-[20rem] max-h-[20rem]">
+        <div className="py-2 md:rounded-xl border bg-card shadow-sm flex flex-col col-span-3 fill-foreground h-[20rem] max-h-[20rem]">
             <div className="px-4 flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
                 <h3 className="tracking-tight text-sm font-medium line-clamp-1">
                     {cursorThreadLabel ?? selectedThread} performance {titleTimeIndicator}

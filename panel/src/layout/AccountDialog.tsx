@@ -357,7 +357,7 @@ export default function AccountDialog() {
                     value={accountModalTab}
                     onValueChange={setAccountModalTab}
                 >
-                    <TabsList className="grid w-full grid-cols-2 mb-4">
+                    <TabsList>
                         <TabsTrigger value="password">Password</TabsTrigger>
                         <TabsTrigger value="identifiers" disabled={authData.isTempPassword}>Identifiers</TabsTrigger>
                     </TabsList>

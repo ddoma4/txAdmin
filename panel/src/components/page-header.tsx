@@ -47,12 +47,12 @@ export function PageHeaderChangelog({ changelogData }: PageHeaderChangelogProps)
                     View Changelog
                 </div>
             ) : null}
-            <div className='tracking-wider leading-3 font-semibold'>
-                <SaveIcon className='max-xs:hidden size-4 inline-block align-text-bottom' /> Last Updated
+            <div className='tracking-wider leading-3 font-semibold text-sm'>
+                <SaveIcon className='max-xs:hidden size-3 mr-1' /> Last Updated
                 <span className="xs:hidden">:</span>
             </div>
             <div className='text-xs'>
-                <CalendarIcon className='size-4 inline-block align-text-bottom' /> {mostRecent?.dateTime ?? placeholder}
+                <CalendarIcon className='size-3 mr-1' /> {mostRecent?.dateTime ?? placeholder}
             </div>
             {/* <div className='text-xs'>
                 <UserIcon className='size-4 inline-block align-text-bottom' /> {mostRecent?.author ?? placeholder}
