@@ -102,7 +102,7 @@ export default function ActionInfoTab({ action, serverTime, tsFetch }: ActionInf
         <ModalTabInner>
             <dl className="pb-2">
                 <div className="py-0.5 grid grid-cols-3 gap-4 px-0">
-                    <dt className="text-sm font-medium leading-6 text-muted-foreground">Date/Time</dt>
+                    <dt className="text-sm font-medium leading-6 text-muted">Date/Time</dt>
                     <dd className="text-sm leading-6 col-span-2 mt-0">
                         <DateTimeCorrected
                             className="opacity-75 cursor-help"
@@ -114,27 +114,27 @@ export default function ActionInfoTab({ action, serverTime, tsFetch }: ActionInf
                 </div>
                 {action.type === 'ban' && (
                     <div className="py-0.5 grid grid-cols-3 gap-4 px-0">
-                        <dt className="text-sm font-medium leading-6 text-muted-foreground">Expiration</dt>
+                        <dt className="text-sm font-medium leading-6 text-muted">Expiration</dt>
                         <dd className="text-sm leading-6 col-span-2 mt-0">{banExpirationText}</dd>
                     </div>
                 )}
                 {action.type === 'warn' && (
                     <div className="py-0.5 grid grid-cols-3 gap-4 px-0">
-                        <dt className="text-sm font-medium leading-6 text-muted-foreground">Player Accepted</dt>
+                        <dt className="text-sm font-medium leading-6 text-muted">Player Accepted</dt>
                         <dd className="text-sm leading-6 col-span-2 mt-0">{warnAckedText}</dd>
                     </div>
                 )}
                 <div className="py-0.5 grid grid-cols-3 gap-4 px-0">
-                    <dt className="text-sm font-medium leading-6 text-muted-foreground">Revoked</dt>
+                    <dt className="text-sm font-medium leading-6 text-muted">Revoked</dt>
                     <dd className="text-sm leading-6 col-span-2 mt-0">{revokedText}</dd>
                 </div>
 
                 <div className="py-0.5 grid grid-cols-3 gap-4 px-0">
-                    <dt className="text-sm font-medium leading-6 text-muted-foreground">Admin</dt>
+                    <dt className="text-sm font-medium leading-6 text-muted">Admin</dt>
                     <dd className="text-sm leading-6 col-span-2 mt-0">{action.author}</dd>
                 </div>
                 <div className="py-0.5 grid grid-cols-3 gap-4 px-0">
-                    <dt className="text-sm font-medium leading-6 text-muted-foreground">Player</dt>
+                    <dt className="text-sm font-medium leading-6 text-muted">Player</dt>
                     <dd className="text-sm leading-6 col-span-2x mt-0">{playerDisplayName}</dd>
                     <dd className="text-right">
                         <Button

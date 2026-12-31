@@ -7,9 +7,16 @@ import { contentRefreshKeyAtom, pageErrorStatusAtom, useSetPageTitle } from "@/h
 import { navigate as setLocation } from 'wouter/use-browser-location';
 import { useAdminPerms } from "@/hooks/auth";
 
-import Iframe from "@/pages/Iframe";
+import AllowlistPage from "@/pages/AllowlistPage";
+import AdminsPage from "@/pages/AdminsPage";
+import MasterActionsPage from "@/pages/MasterActionsPage";
+import ResourcesPage from "@/pages/ResourcesPage";
+import ServerLogPage from "@/pages/ServerLogPage";
+import CfgEditorPage from "@/pages/CfgEditorPage";
+import SetupPage from "@/pages/SetupPage";
+import DeployerPage from "@/pages/DeployerPage";
+import AiAccessPage from "@/pages/AiAccessPage";
 import NotFound from "@/pages/NotFound";
-import TestingPage from "@/pages/TestingPage/TestingPage";
 import LiveConsolePage from "@/pages/LiveConsole/LiveConsolePage";
 import PlayersPage from "@/pages/Players/PlayersPage";
 import HistoryPage from "@/pages/History/HistoryPage";
@@ -28,7 +35,7 @@ type RouteType = {
     path: string;
     title: string;
     permission?: string;
-    Page: JSX.Element;
+    Page: React.JSX.Element;
 };
 
 const allRoutes: RouteType[] = [
@@ -51,12 +58,12 @@ const allRoutes: RouteType[] = [
     {
         path: '/allowlist',
         title: 'Allowlist',
-        Page: <Iframe legacyUrl="allowlist" />
+        Page: <AllowlistPage />
     },
     {
         path: '/admins',
         title: 'Admins',
-        Page: <Iframe legacyUrl="adminManager" />
+        Page: <AdminsPage />
     },
     {
         path: '/settings',
@@ -68,7 +75,13 @@ const allRoutes: RouteType[] = [
         path: '/system/master-actions',
         title: 'Master Actions',
         //NOTE: content is readonly for unauthorized accounts
-        Page: <Iframe legacyUrl="masterActions" />
+        Page: <MasterActionsPage />
+    },
+    {
+        path: '/system/ai-access',
+        title: 'AI Access',
+        permission: 'master',
+        Page: <AiAccessPage />
     },
     {
         path: '/system/diagnostics',
@@ -103,31 +116,31 @@ const allRoutes: RouteType[] = [
     {
         path: '/server/resources',
         title: 'Resources',
-        Page: <Iframe legacyUrl="resources" />
+        Page: <ResourcesPage />
     },
     {
         path: '/server/server-log',
         title: 'Server Log',
         permission: 'server.log.view',
-        Page: <Iframe legacyUrl="serverLog" />
+        Page: <ServerLogPage />
     },
     {
         path: '/server/cfg-editor',
         title: 'CFG Editor',
         permission: 'server.cfg.editor',
-        Page: <Iframe legacyUrl="cfgEditor" />
+        Page: <CfgEditorPage />
     },
     {
         path: '/server/setup',
         title: 'Server Setup',
         permission: 'master', //FIXME: eithger change to all_permissions or create a new Setup/Deploy permission
-        Page: <Iframe legacyUrl="setup" />
+        Page: <SetupPage />
     },
     {
         path: '/server/deployer',
         title: 'Server Deployer',
         permission: 'master', //FIXME: eithger change to all_permissions or create a new Setup/Deploy permission
-        Page: <Iframe legacyUrl="deployer" />
+        Page: <DeployerPage />
     },
     {
         path: '/advanced',
@@ -175,9 +188,6 @@ export function MainRouterInner() {
             {allRoutes.map((route) => <Route key={route.path} {...route} />)}
 
             {/* Other Routes - they need to set the title manuually */}
-            {import.meta.env.DEV && (
-                <WouterRoute path="/test"><TestingPage /></WouterRoute>
-            )}
             <WouterRoute component={NotFound} />
         </Switch>
     );

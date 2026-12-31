@@ -18,8 +18,9 @@ export { default as auth_logout } from './authentication/logout';
 export { default as auth_getIdentifiers } from './authentication/getIdentifiers';
 export { default as auth_changeIdentifiers } from './authentication/changeIdentifiers';
 
+export { default as auth_saveTheme } from './authentication/saveTheme';
+
 export { default as adminManager_page } from './adminManager/page.js';
-export { default as adminManager_getModal } from './adminManager/getModal';
 export { default as adminManager_actions } from './adminManager/actions';
 
 export { default as cfgEditor_page } from './cfgEditor/get';
@@ -36,9 +37,10 @@ export { default as settings_getBanTemplates } from './banTemplates/getBanTempla
 export { default as settings_saveBanTemplates } from './banTemplates/saveBanTemplates';
 export { default as settings_resetServerDataPath } from './settings/resetServerDataPath';
 
-export { default as masterActions_page } from './masterActions/page';
 export { default as masterActions_getBackup } from './masterActions/getBackup';
 export { default as masterActions_actions } from './masterActions/actions';
+
+export { getMcpSettings as mcp_get, changeMcpSettings as mcp_post } from './mcpAccess';
 
 export { default as setup_get } from './setup/get';
 export { default as setup_post } from './setup/post';
@@ -59,14 +61,12 @@ export { default as player_modal } from './player/modal';
 export { default as player_actions } from './player/actions';
 export { default as player_checkJoin } from './player/checkJoin';
 
-export { default as whitelist_page } from './whitelist/page';
 export { default as whitelist_list } from './whitelist/list';
 export { default as whitelist_actions } from './whitelist/actions';
 
 export { default as advanced_runCommand } from './advanced/runCommand';
 
 //FIXME: reorganizar TODAS rotas de logs, incluindo listagem e download
-export { default as serverLog } from './serverLog.js';
 export { default as serverLogPartial } from './serverLogPartial.js';
 
 export { default as host_status } from './hostStatus';

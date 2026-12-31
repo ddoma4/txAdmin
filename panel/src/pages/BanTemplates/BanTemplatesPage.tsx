@@ -10,7 +10,7 @@ import { DndSortableGroup, DndSortableItem } from "@/components/dndSortable";
 import { DragEndEvent } from "@dnd-kit/core";
 import { arrayMove } from "@dnd-kit/sortable";
 import { BackendApiError, useBackendApi } from "@/hooks/fetch";
-import { Loader2Icon, Settings2Icon } from "lucide-react";
+import { Loader2Icon, Settings2Icon } from "@/components/icons";
 import useSWR from "swr";
 import { alphanumeric } from 'nanoid-dictionary';
 import { customAlphabet } from "nanoid";
@@ -180,7 +180,7 @@ function BanTemplatesPageInner() {
             Saved.
         </span>
     } else if (swr.isLoading || swr.isValidating) {
-        statusNode = <span className="text-muted-foreground">
+        statusNode = <span className="text-muted">
             Loading...
         </span>
     }
@@ -188,12 +188,12 @@ function BanTemplatesPageInner() {
     //Rendering
     const canEdit = hasPerm('settings.write');
     return <>
-        <div className="space-y-4 w-full max-w-screen-lg mx-auto">
+        <div className="space-y-4 w-full max-w-(--breakpoint-lg) mx-auto">
             <p className="px-2 md:px-0">
                 Here you can configure ban reasons and durations that will appear as dropdown options when banning a player. <br />
                 This is useful for common reasons that happen frequently, like violation of your server rules. <br />
                 {canEdit ? (
-                    <span className="text-muted-foreground italic">
+                    <span className="text-muted italic">
                         TIP: You can also drag and drop to reorder the list. <br />
                     </span>
                 ) : (
@@ -203,13 +203,13 @@ function BanTemplatesPageInner() {
                 )}
             </p>
             <div className="space-y-2">
-                <div className="flex flex-wrap justify-between text-muted-foreground px-2 md:px-0">
+                <div className="flex flex-wrap justify-between text-muted px-2 md:px-0">
                     <span className="shrink-0">Configured reasons: {swr.data?.length ?? 0}</span>
                     {statusNode}
                 </div>
 
                 {!swr.data && !saveError && (
-                    <div className="text-muted-foreground text-lg md:text-2xl text-center my-4 px-2 md:px-0">
+                    <div className="text-muted text-lg md:text-2xl text-center my-4 px-2 md:px-0">
                         <Loader2Icon className="inline animate-spin h-8" />Loading...
                     </div>
                 )}
@@ -220,7 +220,7 @@ function BanTemplatesPageInner() {
                         onDragEnd={handleDragEnd}
                     >
                         {!swr.data.length ? (
-                            <div className="text-muted-foreground text-lg md:text-2xl text-center my-4 px-2 md:px-0">
+                            <div className="text-muted text-lg md:text-2xl text-center my-4 px-2 md:px-0">
                                 No reasons configured yet.
                             </div>
                         ) : swr.data.map((item) => (

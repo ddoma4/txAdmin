@@ -60,7 +60,7 @@ export default function DynamicAdvert({ placement }: DynamicAdvertProps) {
             )}
         >
             <div
-                className='absolute inset-0 -z-10 =animate-pulse blur scale-0 group-hover:scale-100 transition-transform bg-black dark:bg-gradient-to-r dark:from-[#18E889] dark:to-[#01FFFF]'
+                className='absolute inset-0 -z-10 =animate-pulse blur scale-0 group-hover:scale-100 transition-transform bg-black dark:bg-linear-to-r dark:from-[#18E889] dark:to-[#01FFFF]'
             />
             <img
                 className={cn(

@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     /* Enable constraints that allow a TypeScript project to be used with project references. */
-    "composite": true,
 
     /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */
     "target": "es2021",
@@ -25,6 +24,7 @@
       "@lib/*": ["./lib/*"],
       "@modules/*": ["./modules/*"],
       "@routes/*": ["./routes/*"],
+      "@locale/*": ["../locale/*"],
       "@core/*": ["./*"]
     },      
                                 
@@ -53,13 +53,11 @@
     "strict": true,
 
     /* Skip type checking all .d.ts files. */
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "resolveJsonModule": true
   },
   "include": [
     "**/*",
     "../shared/",
-  ],
-  "references": [
-    { "path": "../shared" }
   ]
 }

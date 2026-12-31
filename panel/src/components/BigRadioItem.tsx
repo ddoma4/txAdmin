@@ -1,8 +1,5 @@
-import { useId } from "react";
-import { Label } from "./ui/label";
-import { RadioGroupItem } from "./ui/radio-group";
+import { Radio } from "@heroui/react";
 import { DynamicNewBadge } from "./DynamicNewBadge";
-import { cn } from "@/lib/utils";
 
 
 type BigRadioItemProps = {
@@ -10,28 +7,21 @@ type BigRadioItemProps = {
     title: string;
     desc: React.ReactNode;
     newOptionBadgeFeatName?: string;
-    groupValue: string | undefined;
     disableReason?: string | null;
 }
 
+/** A radio option with a description. Needs to be inside of a HeroUI RadioGroup. */
 export default function BigRadioItem(props: BigRadioItemProps) {
-    const radioId = 'radio' + useId();
-    const isDisabled = Boolean(props.disableReason);
-
     return (
-        <div className="group">
-            <Label
-                htmlFor={radioId}
-                className={cn(
-                    "flex items-center gap-3 border rounded-lg p-3 cursor-pointer hover:bg-card data-[state=checked]:border-primary/50 data-[state=checked]:bg-muted select-none",
-                    isDisabled && "cursor-not-allowed opacity-60 hover:bg-transparent"
-                )}
-                data-state={props.groupValue === props.value ? 'checked' : 'unchecked'}
-                aria-disabled={isDisabled}
-            >
-                <RadioGroupItem value={props.value} id={radioId} disabled={isDisabled} />
-                <div className="space-y-1">
-                    <div className="flex items-center gap-2">
+        <Radio
+            value={props.value}
+            isDisabled={Boolean(props.disableReason)}
+            className="w-full rounded-lg border p-3 hover:bg-surface-hover data-[selected=true]:border-accent data-[selected=true]:bg-surface-secondary"
+        >
+            <Radio.Content className="flex w-full items-center gap-3">
+                <Radio.Control><Radio.Indicator /></Radio.Control>
+                <span className="space-y-1">
+                    <span className="flex items-center gap-2">
                         <span className="font-bold">{props.title}</span>
                         {props.newOptionBadgeFeatName && (
                             <DynamicNewBadge
@@ -41,13 +31,13 @@ export default function BigRadioItem(props: BigRadioItemProps) {
                                 durationDays={28} //4 weeks
                             />
                         )}
-                    </div>
-                    <p className="text-sm text-muted-foreground">{props.desc}</p>
+                    </span>
+                    <span className="block text-sm text-muted">{props.desc}</span>
                     {props.disableReason && (
-                        <p className="text-sm text-warning-inline">{props.disableReason}</p>
+                        <span className="block text-sm text-warning-inline">{props.disableReason}</span>
                     )}
-                </div>
-            </Label>
-        </div>
+                </span>
+            </Radio.Content>
+        </Radio>
     )
 }

@@ -32,7 +32,7 @@ const ansi16ColorsDark = {
 };
 
 const baseColorsDark = {
-    background: '#222326', //card bg
+    background: '#18181b', //card bg
     foreground: '#F8F8F8', //primary
 }
 

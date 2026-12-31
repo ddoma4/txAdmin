@@ -1,162 +1,76 @@
-import * as React from 'react';
-import {
-    NavigationMenu,
-    NavigationMenuContent,
-    NavigationMenuItem,
-    NavigationMenuLink,
-    NavigationMenuList,
-    NavigationMenuTrigger
-} from '@/components/ui/navigation-menu';
-import { cn } from '@/lib/utils';
-import { useRoute } from 'wouter';
+import { Dropdown } from '@heroui/react';
+import { useLocation, useRoute } from 'wouter';
 import MainPageLink from '@/components/MainPageLink';
-import { cva } from 'class-variance-authority';
+import { ChevronDownIcon } from '@/components/icons';
+import { buttonVariants } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useAdminPerms } from '@/hooks/auth';
+import { cn } from '@/lib/utils';
 
-const buttonVariants = cva(
-    `group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors focus:outline-none disabled:pointer-events-none disabled:opacity-50 ring-offset-background  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2`,
-    {
-        variants: {
-            variant: {
-                default: "hover:bg-primary hover:text-primary-foreground",
-                secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-            },
-        },
-    }
+const linkClasses = (isActive: boolean) => cn(
+    buttonVariants({ variant: isActive ? 'secondary' : 'ghost' }),
+    'px-3',
 );
 
-type HeaderMenuLinkProps = {
+type NavbarLinkProps = {
     href: string;
     children: React.ReactNode;
-    className?: string;
     disabled?: boolean;
 };
-function HeaderMenuLink(props: HeaderMenuLinkProps) {
-    const [isActive] = useRoute(props.href);
-    return (
-        <NavigationMenuLink asChild active={isActive}>
-            {props.disabled ? (
-                <Tooltip>
-                    <TooltipTrigger className="cursor-help">
-                        <a className={cn(
-                            buttonVariants({ variant: 'default' }),
-                            "pointer-events-none opacity-50",
-                            props.className,
-                        )}>
-                            {props.children}
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent side='bottom' className="text-destructive-inline text-center">
-                        You do not have permission <br />
-                        to access this page.
-                    </TooltipContent>
-                </Tooltip>
-            ) : (
-                <MainPageLink
-                    href={props.href}
-                    isActive={isActive}
-                    className={cn(
-                        buttonVariants({ variant: isActive ? 'secondary' : 'default' }),
-                        props.className,
-                    )}
-                >
-                    {props.children}
-                </MainPageLink>
-            )}
-        </NavigationMenuLink>
-    );
+function NavbarLink({ href, children, disabled }: NavbarLinkProps) {
+    const [isActive] = useRoute(href);
+    if (disabled) {
+        return (
+            <Tooltip>
+                <TooltipTrigger className="cursor-help">
+                    <span className={cn(linkClasses(false), 'pointer-events-none opacity-50')}>{children}</span>
+                </TooltipTrigger>
+                <TooltipContent side="bottom" className="text-destructive-inline text-center">
+                    You do not have permission <br />
+                    to access this page.
+                </TooltipContent>
+            </Tooltip>
+        );
+    }
+    return <MainPageLink href={href} isActive={isActive} className={linkClasses(isActive)}>{children}</MainPageLink>;
 }
 
-function HeaderMenuItem(props: HeaderMenuLinkProps) {
-    return (
-        <NavigationMenuItem>
-            <HeaderMenuLink href={props.href} disabled={props.disabled} className={props.className}>
-                {props.children}
-            </HeaderMenuLink>
-        </NavigationMenuItem>
-    );
-}
+const systemPages = [
+    { href: '/system/master-actions', title: 'Master Actions' },
+    { href: '/system/ai-access', title: 'AI Access', permission: 'master' },
+    { href: '/system/diagnostics', title: 'Diagnostics' },
+    { href: '/system/console-log', title: 'Console Log', permission: 'txadmin.log.view' },
+    { href: '/system/action-log', title: 'Action Log', permission: 'txadmin.log.view' },
+];
 
-
-//NOTE: breaking NavigationMenuItem into a separate menu because the dropdown is positioned wrong otherwise
 export default function DesktopNavbar() {
     const { hasPerm } = useAdminPerms();
+    const [location, setLocation] = useLocation();
 
     return (
-        <div className='space-x-1 flex flex-row select-none'>
-            <NavigationMenu>
-                <NavigationMenuList>
-                    {/* TODO: copypaste for new menu items */}
-                    {/* <DynamicNewItem featName='xxxxxxxx' durationDays={7}>
-                        <div className="ml-1 mb-2 rounded-md size-2 bg-accent" />
-                    </DynamicNewItem> */}
-                    <HeaderMenuItem href="/players">
-                        Players
-                    </HeaderMenuItem>
-                    <HeaderMenuItem href="/history">
-                        History
-                    </HeaderMenuItem>
-                    <HeaderMenuItem href="/insights/player-drops">
-                        Player Drops
-                    </HeaderMenuItem>
-                    <HeaderMenuItem href="/allowlist">
-                        Allowlist
-                    </HeaderMenuItem>
-                    <HeaderMenuItem href="/admins" disabled={!hasPerm('manage.admins')}>
-                        Admins
-                    </HeaderMenuItem>
-                    <HeaderMenuItem href="/settings" disabled={!hasPerm('settings.view')}>
-                        Settings
-                    </HeaderMenuItem>
-                </NavigationMenuList>
-            </NavigationMenu>
-
-            <NavigationMenu>
-                <NavigationMenuList className='aaaaaaaaaaa'>
-                    <NavigationMenuItem>
-                        <NavigationMenuTrigger
-                            onClick={(e) => {
-                                //To prevent very annoying behavior where you go click on the menu 
-                                //item and it will close the menu because it just opened on hover
-                                if (e.currentTarget.dataset['state'] === 'open') {
-                                    e.preventDefault();
-                                }
-                            }}
-                        >
-                            System
-                        </NavigationMenuTrigger>
-                        <NavigationMenuContent className="flex flex-col gap-2 p-4 list-none">
-                            <HeaderMenuLink
-                                className="w-36 justify-start"
-                                href="/system/master-actions"
-                            >
-                                Master Actions
-                            </HeaderMenuLink>
-                            <HeaderMenuLink
-                                className="w-36 justify-start"
-                                href="/system/diagnostics"
-                            >
-                                Diagnostics
-                            </HeaderMenuLink>
-                            <HeaderMenuLink
-                                className="w-36 justify-start"
-                                href="/system/console-log"
-                                disabled={!hasPerm('txadmin.log.view')}
-                            >
-                                Console Log
-                            </HeaderMenuLink>
-                            <HeaderMenuLink
-                                className="w-36 justify-start"
-                                href="/system/action-log"
-                                disabled={!hasPerm('txadmin.log.view')}
-                            >
-                                Action Log
-                            </HeaderMenuLink>
-                        </NavigationMenuContent>
-                    </NavigationMenuItem>
-                </NavigationMenuList>
-            </NavigationMenu>
+        <div className="flex flex-row gap-1 select-none">
+            <NavbarLink href="/players">Players</NavbarLink>
+            <NavbarLink href="/history">History</NavbarLink>
+            <NavbarLink href="/insights/player-drops">Player Drops</NavbarLink>
+            <NavbarLink href="/allowlist">Allowlist</NavbarLink>
+            <NavbarLink href="/admins" disabled={!hasPerm('manage.admins')}>Admins</NavbarLink>
+            <NavbarLink href="/settings" disabled={!hasPerm('settings.view')}>Settings</NavbarLink>
+            <Dropdown>
+                <Dropdown.Trigger className={linkClasses(location.startsWith('/system/'))}>
+                    System <ChevronDownIcon className="size-3" />
+                </Dropdown.Trigger>
+                <Dropdown.Popover placement="bottom start">
+                    <Dropdown.Menu
+                        aria-label="System pages"
+                        disabledKeys={systemPages.filter((p) => p.permission && !hasPerm(p.permission)).map((p) => p.href)}
+                        onAction={(href) => setLocation(String(href))}
+                    >
+                        {systemPages.map(({ href, title }) => (
+                            <Dropdown.Item key={href} id={href} textValue={title}>{title}</Dropdown.Item>
+                        ))}
+                    </Dropdown.Menu>
+                </Dropdown.Popover>
+            </Dropdown>
         </div>
     );
 }

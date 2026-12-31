@@ -1,6 +1,6 @@
 import { banDurationToString, cn } from "@/lib/utils";
 import { BanDurationType } from "@shared/otherTypes";
-import { Settings2Icon, XIcon } from "lucide-react";
+import { Settings2Icon, XIcon } from "@/components/icons";
 
 
 type BanTemplatesListItemProps = {
@@ -19,10 +19,10 @@ export default function BanTemplatesListItem({ id, reason, duration, onEdit, onR
                 {reason}
             </span>
             <div className={cn(
-                "bg-black/5 dark:bg-black/40 px-2 py-0.5 my-1 sm:my-0 border text-sm rounded w-max shrink-0 uppercase select-none",
+                "bg-surface-secondary bg-surface-secondary px-2 py-0.5 my-1 sm:my-0 border text-sm rounded w-max shrink-0 uppercase select-none",
                 duration === 'permanent'
                     ? 'border-destructive bg-destructive-hint text-destructive'
-                    : 'border-primary text-primary opacity-85'
+                    : 'border-primary text-foreground opacity-85'
             )}>
                 {banDurationToString(duration)}
             </div>
@@ -30,8 +30,8 @@ export default function BanTemplatesListItem({ id, reason, duration, onEdit, onR
         <div className="flex gap-2">
             <button
                 className={cn(
-                    "text-muted-foreground",
-                    disabled ? "opacity-50 cursor-not-allowed" : "hover:text-primary hover:scale-110"
+                    "text-muted",
+                    disabled ? "opacity-50 cursor-not-allowed" : "hover:text-foreground hover:scale-110"
                 )}
                 onClick={() => onEdit(id)}
                 disabled={disabled}
@@ -40,7 +40,7 @@ export default function BanTemplatesListItem({ id, reason, duration, onEdit, onR
             </button>
             <button
                 className={cn(
-                    "text-muted-foreground",
+                    "text-muted",
                     disabled ? "opacity-50 cursor-not-allowed" : "hover:text-destructive hover:scale-110"
                 )}
                 onClick={() => onRemove(id)}

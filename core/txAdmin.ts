@@ -17,6 +17,7 @@ import FxPlayerlist from '@modules/FxPlayerlist';
 import Database from '@modules/Database';
 import CacheStore from '@modules/CacheStore';
 import UpdateChecker from '@modules/UpdateChecker';
+import McpServer from '@modules/McpServer';
 const console = consoleFactory();
 
 
@@ -41,6 +42,7 @@ export type TxCoreType = {
     translator: Translator;
     updateChecker: UpdateChecker;
     webServer: WebServer;
+    mcpServer: McpServer;
 }
 
 export default function bootTxAdmin() {
@@ -108,6 +110,7 @@ export default function bootTxAdmin() {
 
     //Very Low Priority
     _txCore.updateChecker = startModule(UpdateChecker);
+    _txCore.mcpServer = startModule(McpServer);
 
 
     /**

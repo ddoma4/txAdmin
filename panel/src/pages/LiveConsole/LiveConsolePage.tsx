@@ -9,7 +9,7 @@ import { useEventListener } from 'usehooks-ts';
 import { useContentRefresh } from "@/hooks/pages";
 import { debounce, throttle } from 'throttle-debounce';
 
-import { ChevronsDownIcon, Loader2Icon } from "lucide-react";
+import { ChevronsDownIcon, Loader2Icon } from "@/components/icons";
 import LiveConsoleFooter from "./LiveConsoleFooter";
 import LiveConsoleHeader from "./LiveConsoleHeader";
 import LiveConsoleSearchBar from "./LiveConsoleSearchBar";
@@ -25,8 +25,7 @@ import { handleHotkeyEvent } from '@/lib/hotkeyEventListener';
 import { txToast } from '@/components/TxToaster';
 import { copyTermLine, extractTermLineTimestamp, formatTermTimestamp, getEmptyTermTimestamp, getNumFontVariantsLoaded } from './liveConsoleUtils';
 import { getTermLineEventData, getTermLineInitialData, getTermLineRtlData, registerTermLineMarker } from './liveConsoleMarkers';
-import { useIsDarkMode } from '@/hooks/theme';
-import { darkThemeColors, lightThemeColors, ANSI } from './liveConsoleColors';
+import { darkThemeColors, ANSI } from './liveConsoleColors';
 import { useTerminalOptions } from './liveConsoleHooks';
 import { DensityModes } from './xtermOptions';
 
@@ -51,7 +50,6 @@ export default function LiveConsolePage() {
         prefix: getEmptyTermTimestamp(optionsRef.current.timestamp),
     });
     const refreshPage = useContentRefresh();
-    const isDarkTheme = useIsDarkMode();
 
     //This is required to update the timestamp, because writeToTerminal is "cached" by the socket useEffect
     useEffect(() => {
@@ -66,7 +64,7 @@ export default function LiveConsolePage() {
     const term = useMemo(() => new Terminal({
         ...xtermOptions,
         ...savedOptions,
-        theme: isDarkTheme ? darkThemeColors : lightThemeColors,
+        theme: darkThemeColors,
     }), []);
     const fitAddon = useMemo(() => new FitAddon(), []);
     const searchAddon = useMemo(() => new SearchAddon(), []);
@@ -101,7 +99,7 @@ export default function LiveConsolePage() {
         if (term.element) {
             const densitySettings = DensityModes[savedOptions.density];
             Object.assign(term.options, {
-                theme: isDarkTheme ? darkThemeColors : lightThemeColors,
+                theme: darkThemeColors,
                 scrollback: savedOptions.scrollback,
                 fontSize: densitySettings.fontSize,
                 lineHeight: densitySettings.lineHeight,
@@ -110,7 +108,7 @@ export default function LiveConsolePage() {
             refitTerminal();
             term.refresh(0, term.rows - 1);
         }
-    }, [term, isDarkTheme, savedOptions]);
+    }, [term, savedOptions]);
 
     useEffect(() => {
         if (containerRef.current && jumpBottomBtnRef.current && !term.element) {
@@ -382,7 +380,7 @@ export default function LiveConsolePage() {
 
 
     return (
-        <div className="text-primary flex flex-col h-contentvh w-full bg-card border md:rounded-xl overflow-clip">
+        <div className="text-foreground flex flex-col h-contentvh w-full bg-card border md:rounded-xl overflow-clip">
             <LiveConsoleHeader
                 options={savedOptions}
                 setOptions={updateTerminalOptions}
@@ -391,8 +389,8 @@ export default function LiveConsolePage() {
             <div className="flex flex-col relative grow overflow-hidden">
                 {/* Connecting overlay */}
                 {!isConnected ? (
-                    <div className='absolute inset-0 z-20 bg-black/60 flex items-center justify-center'>
-                        <div className='flex flex-col gap-6 items-center justify-center text-muted-foreground select-none'>
+                    <div className='absolute inset-0 z-20 bg-backdrop flex items-center justify-center'>
+                        <div className='flex flex-col gap-6 items-center justify-center text-muted select-none'>
                             <Loader2Icon className='w-16 h-16 animate-spin' />
                             <h2 className='text-3xl tracking-wider font-light animate-pulse'>
                                 &nbsp;&nbsp;&nbsp;Connecting...

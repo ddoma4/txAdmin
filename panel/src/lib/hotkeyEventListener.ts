@@ -1,6 +1,6 @@
 import { throttle } from "throttle-debounce";
 
-export type GlobalHotkeyAction = 'focusPlayerlistFilter' | 'toggleLightMode';
+export type GlobalHotkeyAction = 'focusPlayerlistFilter';
 
 const keyDebounceTime = 150; //ms
 const sendHotkeyEvent = throttle(keyDebounceTime, (action: GlobalHotkeyAction) => {
@@ -18,9 +18,6 @@ const sendHotkeyEvent = throttle(keyDebounceTime, (action: GlobalHotkeyAction) =
 export function handleHotkeyEvent(e: KeyboardEvent) {
     if (e.code === 'KeyK' && e.ctrlKey) {
         sendHotkeyEvent('focusPlayerlistFilter');
-        return true;
-    } else if (e.code === 'KeyL' && e.altKey) {
-        sendHotkeyEvent('toggleLightMode');
         return true;
     }
     return false;

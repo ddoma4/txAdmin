@@ -2,6 +2,7 @@ import path from 'node:path';
 import { visualizer } from "rollup-plugin-visualizer";
 import { PluginOption, UserConfig, defineConfig } from 'vite';
 import react from '@vitejs/plugin-react-swc';
+import tailwindcss from '@tailwindcss/vite';
 // import tsconfigPaths from 'vite-tsconfig-paths';
 import { licenseBanner } from '../scripts/build/utils';
 import { parseTxDevEnv } from '../shared/txDevEnv';
@@ -20,6 +21,7 @@ const baseConfig = {
         emptyOutDir: true,
         outDir: '../dist/panel',
         minify: true,
+        cssMinify: false, //already done by tailwind, and the minifier of vite does not understand its output
         sourcemap: undefined, // placeholder
 
         // generate manifest.json in outDir
@@ -44,6 +46,7 @@ const baseConfig = {
     clearScreen: false,
     plugins: [
         react(),
+        tailwindcss(),
         visualizer({
             // template: 'flamegraph',
             // template: 'sunburst',

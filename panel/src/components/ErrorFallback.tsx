@@ -5,7 +5,7 @@ import {
     CardHeader,
 } from "@/components/ui/card"
 import { FallbackProps } from "react-error-boundary";
-import { FiAlertOctagon } from "react-icons/fi";
+import { FiAlertOctagon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useEffect } from "react";
@@ -75,31 +75,31 @@ export function GenericErrorBoundaryCard(props: GenericErrorBoundaryCardProps) {
                     <FiAlertOctagon className="inline-block mr-2" />
                     {props.title}
                 </h1>
-                <span className="text-sm text-muted-foreground pt-0">{props.description}</span>
+                <span className="text-sm text-muted pt-0">{props.description}</span>
             </CardHeader>
             <CardContent>
                 <p className="truncate">
                     Page:&nbsp;
-                    <code className="text-muted-foreground ">
+                    <code className="text-muted ">
                         {window.location.pathname ?? 'unknown'}
                         {window.location.search ?? ''}
                     </code>
                 </p>
                 <p>
                     Versions:&nbsp;
-                    <code className="text-muted-foreground">
+                    <code className="text-muted">
                         txAdmin v{window.txConsts.txaVersion} atop FXServer b{window.txConsts.fxsVersion}
                     </code>
                 </p>
                 <p>
                     Message:&nbsp;
-                    <code className="text-muted-foreground">{props.error.message ?? 'unknown'}</code>
+                    <code className="text-muted">{props.error.message ?? 'unknown'}</code>
                 </p>
                 <p>Stack:</p>
                 <pre className="mt-1">
                     <ScrollArea
                         className="p-2 border border-red-800 rounded-sm 
-                                font-mono text-muted-foreground text-xs text-red-800
+                                font-mono text-muted text-xs text-red-800
                                 h-32 w-full"
                     >{props.error.stack}</ScrollArea>
                 </pre>

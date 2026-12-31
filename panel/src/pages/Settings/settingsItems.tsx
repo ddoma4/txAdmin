@@ -44,7 +44,7 @@ type SettingItemWarningLineProps = {
  */
 export function SettingItemDesc({ children, className }: SettingItemDescProps) {
     return (
-        <div className={cn("text-sm text-muted-foreground", className)}>
+        <div className={cn("text-sm text-muted", className)}>
             {children}
         </div>
     );
@@ -107,7 +107,7 @@ export function AdvancedDivider() {
                 <hr className="w-full border-t" />
             </div>
             <div className="relative flex justify-center tracking-wider text-xs">
-                <span className="bg-background px-2 text-muted-foreground/75">
+                <span className="bg-background px-2 text-muted/75">
                     Advanced Options
                 </span>
             </div>

@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { Loader2Icon, OctagonXIcon } from "lucide-react";
+import { Loader2Icon, OctagonXIcon } from "@/components/icons";
 
 type CardContentOverlayProps = {
     loading?: boolean | string;
@@ -14,7 +14,7 @@ export default function CardContentOverlay({ loading, error, message, className 
             <>
                 <Loader2Icon className="animate-spin size-20 opacity-75" />
                 {typeof loading === 'string' && (
-                    <span className="max-w-4xl text-2xl tracking-wider text-muted-foreground/75">
+                    <span className="max-w-4xl text-2xl tracking-wider text-muted/75">
                         {loading}
                     </span>
                 )}
@@ -29,7 +29,7 @@ export default function CardContentOverlay({ loading, error, message, className 
         )
     } else if (message) {
         innerNode = (
-            <span className="max-w-4xl text-2xl tracking-wider text-muted-foreground/75">
+            <span className="max-w-4xl text-2xl tracking-wider text-muted/75">
                 {message}
             </span>
         )
@@ -37,7 +37,7 @@ export default function CardContentOverlay({ loading, error, message, className 
         return null;
     }
     return (
-        <div className={cn("absolute inset-0 z-10 min-h-20 px-4 py-6 rounded-[inherit] dark:bg-black/25 backdrop-blur-sm flex flex-col items-center justify-center gap-2 text-center", className)}>
+        <div className={cn("absolute inset-0 z-10 min-h-20 px-4 py-6 rounded-[inherit] bg-surface-secondary flex flex-col items-center justify-center gap-2 text-center", className)}>
             {innerNode}
         </div>
     )

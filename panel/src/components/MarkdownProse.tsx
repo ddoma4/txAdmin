@@ -34,8 +34,8 @@ const softBreaksOutsideCode = (src: string) => {
 
 
 //MARK: Custom components
-const preBaseClass = 'not-prose p-2 whitespace-pre-wrap [overflow-wrap:_anywhere] break-all rounded bg-muted [.prose-toast_&]:bg-muted/65 [.prose-toast_&>code]:bg-transparent';
-const jsonBlockClass = 'not-prose p-2 rounded bg-muted [.prose-toast_&]:bg-muted/65';
+const preBaseClass = 'not-prose p-2 whitespace-pre-wrap [overflow-wrap:_anywhere] break-all rounded bg-surface-secondary [.prose-toast_&]:bg-surface-secondary/65 [.prose-toast_&>code]:bg-transparent';
+const jsonBlockClass = 'not-prose p-2 rounded bg-surface-secondary [.prose-toast_&]:bg-surface-secondary/65';
 
 const customComponents: Components = {
     // blockquote: ({ children }) => <blockquote className="border-l-4 border-pink-600 pl-2">{children}</blockquote>,
@@ -47,7 +47,7 @@ const customComponents: Components = {
         if (isBlock) {
             return <code className={className}>{children}</code>;
         }
-        return <InlineCode className="not-prose [.prose-toast_&:not(pre_*)]:bg-muted/65">{children}</InlineCode>;
+        return <InlineCode className="not-prose [.prose-toast_&:not(pre_*)]:bg-surface-secondary/65">{children}</InlineCode>;
     },
     pre: ({ children }) => {
         //For fenced blocks react-markdown passes a single <code> child.

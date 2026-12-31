@@ -2,9 +2,9 @@ import { Button } from "@/components/ui/button";
 import useWarningBar from "@/hooks/useWarningBar";
 import { LocalStorageKey } from "@/lib/localStorage";
 import { cn } from "@/lib/utils";
-import { BellOffIcon, CloudOffIcon, DownloadCloudIcon } from "lucide-react";
+import { BellOffIcon, CloudOffIcon, DownloadCloudIcon } from "@/components/icons";
 import { useEffect, useState } from "react";
-import { FaDiscord } from "react-icons/fa";
+import { DiscordIcon } from "@/components/icons";
 
 const MAJOR_DISMISSAL_TIME = 12 * 60 * 60 * 1000;
 const MINOR_DISMISSAL_TIME = 48 * 60 * 60 * 1000;
@@ -87,7 +87,7 @@ export function InnerWarningBar({ titleIcon, title, description, isImportant, ca
                             className={isImportant ? "text-foreground border-foreground" : 'dark:border-primary-foreground dark:hover:border-primary'}
                         >
                             <a href="https://discord.gg/uAmsGa2" target="_blank">
-                                <FaDiscord size="14" className="mr-1" /> Support
+                                <DiscordIcon className="mr-1" /> Support
                             </a>
                         </Button>
                     </div>

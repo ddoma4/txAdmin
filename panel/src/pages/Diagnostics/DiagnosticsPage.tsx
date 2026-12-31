@@ -1,9 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/icons";
 import { ProcessTree } from "@/pages/Diagnostics/process-tree";
 import { numberToLocaleString } from "@/lib/utils";
 import { DiagnosticsInfoTree } from "./info-tree";
+import type { InfoTree } from "@shared/diagnosticsTypes";
 import { DiagnosticsInfoList } from "./info-list";
 import { ReportDialog } from "./report-dialog";
 import type { DiagnosticsDataApiResp } from "@shared/diagnosticsTypes";
@@ -51,12 +52,12 @@ export default function DiagnosticsPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-muted">
                             To receive support, it is recommended that you send the diagnostics data directly to the
                             Support Team. <br />
                             After that, share the report ID with the support team in <TxAnchor
                                 href="https://discord.gg/uAmsGa2"
-                                className="font-semibold tracking-wide text-primary"
+                                className="font-semibold tracking-wide text-foreground"
                             >
                                 discord.gg/txAdmin
                             </TxAnchor>.
@@ -80,7 +81,7 @@ export default function DiagnosticsPage() {
                             <CardTitle>txAdmin Runtime</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
-                            {Object.entries(swr.data.runtime).map(([key, value]) => (
+                            {Object.entries(swr.data.runtime as Record<string, InfoTree>).map(([key, value]) => (
                                 <DiagnosticsInfoTree key={key} title={key} tree={value} />
                             ))}
                         </CardContent>
@@ -118,7 +119,7 @@ export default function DiagnosticsPage() {
                         </CardContent>
                     </Card>
 
-                    <div className="italic text-center text-sm text-muted-foreground">
+                    <div className="italic text-center text-sm text-muted">
                         Loaded in {numberToLocaleString(swr.data.loadTime)} ms
                     </div>
                 </div>

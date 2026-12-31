@@ -1,5 +1,4 @@
 import { memo, useEffect, useRef, useState } from "react";
-import { useIsDarkMode } from "@/hooks/theme";
 import { Button } from "@/components/ui/button";
 import drawDropsTimeline, { TimelineDropsDatum } from "./drawDropsTimeline";
 import { playerDropCategories } from "@/lib/playerDropCategories";
@@ -31,7 +30,7 @@ const ChartLabels = memo(({ categories }: { categories: string[] }) => {
                 <span className="tracking-wider">
                     {playerDropCategories[catName].label}:
                 </span>
-                <div className="flex-grow text-right font-semibold min-w-[3ch] text-muted-foreground">
+                <div className="grow text-right font-semibold min-w-[3ch] text-muted">
                     <span data-category={catName} />
                 </div>
             </div>
@@ -54,7 +53,6 @@ function TimelineDropsChart({ chartData, chartName, width, height, rangeSelected
     const legendRef = useRef<HTMLDivElement>(null);
     const [renderError, setRenderError] = useState('');
     const [errorRetry, setErrorRetry] = useState(0);
-    const isDarkMode = useIsDarkMode();
     const margins = {
         top: 8,
         right: 8,
@@ -78,7 +76,6 @@ function TimelineDropsChart({ chartData, chartName, width, height, rangeSelected
                 size: { width, height },
                 rangeSelected,
                 margins,
-                isDarkMode,
                 data: chartData,
                 setRenderError,
                 rangeSetter,
@@ -98,7 +95,6 @@ function TimelineDropsChart({ chartData, chartName, width, height, rangeSelected
         height,
         rangeSelected,
         rangeSetter,
-        isDarkMode,
         legendRef,
         svgRef,
         canvasRef,
@@ -113,7 +109,7 @@ function TimelineDropsChart({ chartData, chartName, width, height, rangeSelected
             <Button
                 size={'sm'}
                 variant={'outline'}
-                className='text-primary'
+                className='text-foreground'
                 onClick={() => {
                     setErrorRetry(c => c + 1);
                     setRenderError('');
@@ -134,10 +130,10 @@ function TimelineDropsChart({ chartData, chartName, width, height, rangeSelected
                 top: `12px`,
                 opacity: 0,
             }}
-            className="p-2 rounded-md border shadow-lg dark:bg-zinc-800/90 bg-zinc-200/90 pointer-events-none transition-all"
+            className="p-2 rounded-md border shadow-lg bg-surface-tertiary/90 /90 pointer-events-none transition-all"
         >
             <ChartLabels categories={chartData.categoriesSorted} />
-            <div className="change-flag w-full mt-1 bg-card/75 rounded-md border text-center text-xs tracking-wider" />
+            <div className="change-flag w-full mt-1 bg-card rounded-md border text-center text-xs tracking-wider" />
         </div>
         <svg
             ref={svgRef}

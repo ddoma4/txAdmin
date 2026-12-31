@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
-import { UsersIcon, UserRoundPlusIcon, CalendarPlusIcon } from 'lucide-react';
+import { UsersIcon, UserRoundPlusIcon, CalendarPlusIcon } from "@/components/icons";
 import PageCalloutRow, { PageCalloutProps } from '@/components/PageCalloutRow';
 import {
     PlayerSearchBox,

@@ -126,7 +126,7 @@ export default function BanTemplatesInputDialog({
                                 required
                                 onChangeCapture={(e) => {
                                     //prevent breaking line
-                                    const target = e.target as HTMLInputElement;
+                                    const target = e.target as HTMLTextAreaElement;
                                     if (target.value.includes('\n')) {
                                         target.value = target.value.replace(/\s*\r*\n+\s*/g, ' ');
                                     }
@@ -170,12 +170,12 @@ export default function BanTemplatesInputDialog({
                                     />
                                     <Select
                                         onValueChange={setCustomUnits}
+                                        disabled={selectedDuration !== 'custom'}
                                         defaultValue={customUnits}
                                     >
                                         <SelectTrigger
                                             id="durationUnits"
                                             className="tracking-wide"
-                                            disabled={selectedDuration !== 'custom'}
                                         >
                                             <SelectValue />
                                         </SelectTrigger>

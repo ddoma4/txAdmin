@@ -1,7 +1,7 @@
 import { throttle } from "throttle-debounce";
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { ChevronsUpDownIcon, FilterXIcon, XIcon, ChevronDownIcon, ExternalLinkIcon } from 'lucide-react';
+import { ChevronsUpDownIcon, FilterXIcon, XIcon, ChevronDownIcon, ExternalLinkIcon } from "@/components/icons";
 import { Input } from '@/components/ui/input';
 import {
     DropdownMenu,
@@ -16,7 +16,7 @@ import {
 import InlineCode from '@/components/InlineCode';
 import { PlayersTableFiltersType, PlayersTableSearchType } from "@shared/playerApiTypes";
 import { useEventListener } from "usehooks-ts";
-import { Link } from "wouter";
+import { navigate as setLocation } from 'wouter/use-browser-location';
 
 
 /**
@@ -157,7 +157,7 @@ export function PlayerSearchBox({ doSearch, initialState }: PlayerSearchBoxProps
                     />
                     {hasSearchText ? (
                         <button
-                            className="absolute right-2 inset-y-0 text-zinc-500 dark:text-zinc-400 ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
+                            className="absolute right-2 inset-y-0 text-zinc-500 dark:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
                             onClick={clearSearchBtn}
                         >
                             <XIcon />
@@ -177,10 +177,10 @@ export function PlayerSearchBox({ doSearch, initialState }: PlayerSearchBoxProps
                                 role="combobox"
                                 aria-expanded={isSearchTypeDropdownOpen}
                                 onClick={() => setSearchTypeDropdownOpen(!isSearchTypeDropdownOpen)}
-                                className="xs:w-48 justify-between border-input bg-black/5 dark:bg-black/30 hover:dark:bg-primary grow md:grow-0"
+                                className="xs:w-48 justify-between border-input bg-field grow md:grow-0"
                             >
                                 Search by {selectedSearchType.label}
-                                <ChevronsUpDownIcon className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                <ChevronsUpDownIcon className="h-4 w-4 shrink-0 opacity-50" />
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent className='w-48'>
@@ -215,10 +215,10 @@ export function PlayerSearchBox({ doSearch, initialState }: PlayerSearchBoxProps
                                 role="combobox"
                                 aria-expanded={isFilterDropdownOpen}
                                 onClick={() => setFilterDropdownOpen(!isFilterDropdownOpen)}
-                                className="xs:w-44 justify-between border-input bg-black/5 dark:bg-black/30 hover:dark:bg-primary grow md:grow-0"
+                                className="xs:w-44 justify-between border-input bg-field grow md:grow-0"
                             >
                                 {filterBtnMessage}
-                                <ChevronsUpDownIcon className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                <ChevronsUpDownIcon className="h-4 w-4 shrink-0 opacity-50" />
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent className='w-44'>
@@ -242,39 +242,35 @@ export function PlayerSearchBox({ doSearch, initialState }: PlayerSearchBoxProps
                                 className="cursor-pointer"
                                 onClick={() => setSelectedFilters([])}
                             >
-                                <FilterXIcon className="mr-2 h-4 w-4" />
+                                <FilterXIcon className="h-4 w-4" />
                                 Clear Filters
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
 
-                    <div className="flex justify-end flex-grow">
+                    <div className="flex justify-end grow">
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <Button variant="outline" className="grow md:grow-0">
                                     More
-                                    <ChevronDownIcon className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                    <ChevronDownIcon className="h-4 w-4 shrink-0 opacity-50" />
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent>
-                                <DropdownMenuItem className="h-10 pl-1 pr-2 py-2" asChild>
-                                    <Link href="/ban-identifiers" className="cursor-pointer">
-                                        <ExternalLinkIcon className="inline mr-1 h-4" />
-                                        Ban Identifiers
-                                    </Link>
+                                <DropdownMenuItem onClick={() => setLocation('/ban-identifiers')}>
+                                    <ExternalLinkIcon />
+                                    Ban Identifiers
                                 </DropdownMenuItem>
-                                <DropdownMenuItem className="h-10 pl-1 pr-2 py-2" asChild>
-                                    <Link href="/system/master-actions#cleandb" className="cursor-pointer">
-                                        <ExternalLinkIcon className="inline mr-1 h-4" />
-                                        Prune Players/HWIDs
-                                    </Link>
+                                <DropdownMenuItem onClick={() => setLocation('/system/master-actions#cleandb')}>
+                                    <ExternalLinkIcon />
+                                    Prune Players/HWIDs
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
                 </div>
             </div>
-            <div className="text-xs text-muted-foreground mt-1 px-1">
+            <div className="text-xs text-muted mt-1 px-1">
                 {selectedSearchType.description}
             </div>
         </div>

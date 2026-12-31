@@ -2,7 +2,7 @@ import MarkdownProse from "@/components/MarkdownProse";
 import { cn } from "@/lib/utils";
 import { handleExternalLinkClick } from "@/lib/navigation";
 import { cva } from "class-variance-authority";
-import { AlertCircleIcon, AlertOctagonIcon, CheckCircleIcon, ChevronRightCircle, InfoIcon, Loader2Icon, XIcon } from "lucide-react";
+import { AlertCircleIcon, AlertOctagonIcon, CheckCircleIcon, ChevronRightCircle, InfoIcon, Loader2Icon, XIcon } from "@/components/icons";
 import toast, { Toast, Toaster } from "react-hot-toast";
 import { useEffect, useState } from "react";
 import { ApiToastResp } from "@shared/genericApiTypes";
@@ -29,7 +29,7 @@ const toastBarVariants = cva(
     `max-w-xl w-full sm:w-auto sm:min-w-[28rem] relative overflow-hidden z-40
     p-3 pr-10 flex items-center justify-between space-x-4
     rounded-xl border shadow-lg transition-all pointer-events-none
-    text-black/75 dark:text-white/90`,
+    text-foreground`,
     {
         variants: {
             type: {
@@ -48,7 +48,7 @@ const toastBarVariants = cva(
 );
 
 const toastIconMap = {
-    default: <ChevronRightCircle className="stroke-muted-foreground animate-toastbar-icon" />,
+    default: <ChevronRightCircle className="stroke-muted animate-toastbar-icon" />,
     loading: <Loader2Icon className="animate-spin" />,
     info: <InfoIcon className="stroke-info animate-toastbar-icon" />,
     success: <CheckCircleIcon className="stroke-success animate-toastbar-icon" />,
@@ -87,14 +87,14 @@ export const CustomToast = ({ t, type, data }: CustomToastProps) => {
                 t.visible ? "animate-toastbar-enter" : "animate-toastbar-leave"
             )}
         >
-            <div className="flex-shrink-0 flex flex-col gap-2 items-center">
+            <div className="shrink-0 flex flex-col gap-2 items-center">
                 {type === "loading" && elapsedTime > 5 ? (
-                    <div className="min-w-[2.65rem] text-center bg-muted/75 rounded-full">
+                    <div className="min-w-[2.65rem] text-center bg-surface-secondary/75 rounded-full">
                         <span className="text-xs text-secondary-foreground">{elapsedTime}s</span>
                     </div>
                 ) : toastIconMap[type]}
             </div>
-            <div className="flex-grow">
+            <div className="grow">
                 {typeof data === "string" ? (
                     <span className="block whitespace-pre-line">{data}</span>
                 ) : data.md ? (
@@ -109,7 +109,7 @@ export const CustomToast = ({ t, type, data }: CustomToastProps) => {
                     </>
                 )}
                 {type === 'error' && (
-                    <small className="block text-xs tracking-wide text-muted-foreground">
+                    <small className="block text-xs tracking-wide text-muted">
                         For support, visit&nbsp;
                         <a
                             href="https://discord.gg/uAmsGa2"

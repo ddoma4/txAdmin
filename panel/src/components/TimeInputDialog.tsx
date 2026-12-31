@@ -16,7 +16,7 @@ export function StyledHourOption({ value, label24h, label12h }: StyledHourOption
         <SelectItem value={value} className="group/timeOption">
             <div className="flex justify-around gap-2 items-center">
                 <div className="font-medium min-w-[2ch]">{label24h}</div>
-                <div className="text-muted-foreground group-focus/timeOption:text-primary-foreground group-focus/timeOption:dark:text-primary text-sm min-w-[5ch] text-right">{label12h}</div>
+                <div className="text-muted group-focus/timeOption:text-primary-foreground group-focus/timeOption:dark:text-foreground text-sm min-w-[5ch] text-right">{label12h}</div>
             </div>
         </SelectItem>
     )
@@ -79,7 +79,7 @@ export function TimeInputDialog({ title, isOpen, onClose, onSubmit }: TimeInputD
                                 <SelectTrigger id={minuteSelectId}>
                                     <SelectValue placeholder="Select minute" />
                                 </SelectTrigger>
-                                <SelectContent onBlur={(e) => e.preventDefault()}>
+                                <SelectContent>
                                     <SelectItem value={'00'}>00</SelectItem>
                                     <SelectItem value={'05'}>05</SelectItem>
                                     <SelectItem value={'10'}>10</SelectItem>

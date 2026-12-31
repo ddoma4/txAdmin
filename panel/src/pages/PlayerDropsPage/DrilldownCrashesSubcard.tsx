@@ -22,7 +22,7 @@ function CrashTypeRow({ datum, isLast, isOdd }: CrashTypeRowProps) {
     let dataCellNode = null;
     if (datum.prefix) {
         dataCellNode = <>
-            <span className="text-muted-foreground/50">{datum.prefix}</span>
+            <span className="text-muted/50">{datum.prefix}</span>
             <span>{datum.suffix}</span>
         </>
     } else {
@@ -112,7 +112,7 @@ export default function DrilldownCrashesSubcard({
     return (
         <table className="w-full px-4 pt-2">
             <thead>
-                <tr className="border-b text-muted-foreground/75">
+                <tr className="border-b text-muted/75">
                     <th className="min-w-[4ch] px-2 py-1 border-r text-right">%</th>
                     <th className="min-w-[4ch] px-2 py-1 border-r text-right">Count</th>
                     <th className="px-2 py-1">Crash Reason</th>
@@ -132,7 +132,7 @@ export default function DrilldownCrashesSubcard({
                         <td
                             colSpan={3}
                             className={cn(
-                                'text-center px-4 py-2 text-muted-foreground',
+                                'text-center px-4 py-2 text-muted',
                                 crashesData.display.length % 2 === 0 && 'bg-secondary/15',
                                 'hover:bg-secondary/35'
                             )}

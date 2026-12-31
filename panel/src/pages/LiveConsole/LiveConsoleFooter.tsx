@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { openExternalLink } from '@/lib/navigation';
-import { BookMarkedIcon, FileDownIcon, SearchIcon, Trash2Icon } from "lucide-react";
+import { BookMarkedIcon, FileDownIcon, SearchIcon, Trash2Icon } from "@/components/icons";
 import { useAdminPerms } from '@/hooks/auth';
 import { useLiveConsoleHistory } from '@/pages/LiveConsole/liveConsoleHooks';
 import { useAtomValue } from 'jotai';
@@ -21,13 +21,13 @@ function ConsoleFooterButton({ icon: Icon, title, disabled, onClick }: ConsoleFo
         <div
             tabIndex={0}
             className={cn(
-                'group bg-secondary xs:bg-transparent 2xl:hover:bg-secondary w-full rounded-lg px-1.5 py-2 cursor-pointer flex items-center justify-center transition-all ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                'group bg-secondary xs:bg-transparent 2xl:hover:bg-secondary w-full rounded-lg px-1.5 py-2 cursor-pointer flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                 disabled && 'opacity-50 pointer-events-none'
             )}
             onClick={() => !disabled && onClick()}
             onKeyDown={(e) => (e.code === 'Enter' || e.code === 'Space') && !disabled && onClick()}
         >
-            <Icon className="w-6 h-6 2xl:w-5 2xl:h-5 text-muted-foreground group-hover:scale-110 group-hover:text-secondary-foreground inline" />
+            <Icon className="w-6 h-6 2xl:w-5 2xl:h-5 text-muted group-hover:scale-110 group-hover:text-secondary-foreground inline" />
             <span className="hidden 2xl:inline ml-1 align-middle">
                 {title}
             </span>
@@ -42,7 +42,7 @@ type LiveConsoleFooterProps = {
     consoleClear: () => void;
     toggleSaveSheet: () => void;
     toggleSearchBar: () => void;
-    termInputRef: React.RefObject<HTMLInputElement>;
+    termInputRef: React.RefObject<HTMLInputElement | null>;
 }
 
 export default function LiveConsoleFooter(props: LiveConsoleFooterProps) {

@@ -1,4 +1,5 @@
 import type { ReactAuthDataType } from "./authApiTypes";
+import type { DatabaseWhitelistApprovalsType, DatabaseWhitelistRequestsType } from "@core/modules/Database/databaseTypes";
 
 //Config stuff
 export type { TxConfigs, PartialTxConfigs } from "@core/modules/ConfigStore/schema";
@@ -70,3 +71,80 @@ export type PlayerIdsObjectType = {
     steam: string | null;
     xbl: string | null;
 };
+
+
+//Admins page
+export type AdminListResp = {
+    admins: {
+        name: string;
+        identifiers: string[];
+        perms: string;
+        permissions: string[];
+        citizenfxId: string;
+        discordId: string;
+        isSelf: boolean;
+        disableEdit: boolean;
+        disableDelete: boolean;
+    }[];
+    permissions: { id: string; label: string; isDangerous: boolean }[];
+}
+
+//Allowlist page
+export type WhitelistRequestsResp = {
+    cntTotal: number;
+    cntFiltered: number;
+    newest: number; //for the ignore all button not remove any that hasn't been seeing by the admin
+    totalPages: number;
+    currPage: number;
+    requests: DatabaseWhitelistRequestsType[];
+}
+export type WhitelistApprovalsResp = DatabaseWhitelistApprovalsType[];
+
+//Resources page
+export type ResourceListResp = {
+    groups: {
+        subPath: string;
+        resources: { name: string; status: string; version: string; author: string; description: string }[];
+    }[];
+}
+
+//Server log page
+export type ServerLogEvent = {
+    ts: number;
+    type: string;
+    src: { id: string | false; name: string };
+    msg: string;
+}
+export type ServerLogResp = {
+    boundry: boolean;
+    log: ServerLogEvent[];
+}
+
+//Setup and deployer pages
+export type SetupDataResp = {
+    serverName: string;
+    skipServerName: boolean;
+    deployerEngineVersion: number;
+    forceGameName: string | false;
+    dataPath: string;
+    hasCustomDataPath: boolean;
+} | { redirect: string } | { error: string };
+
+export type DeployerDataResp = {
+    step: 'review' | 'input' | 'run' | 'configure';
+    deploymentID: string;
+    requireDBConfig: boolean;
+    recipe?: { isTrustedSource: boolean; name: string; author: string; description: string; raw: string };
+    defaults: {
+        autofilled?: boolean;
+        license?: string;
+        mysqlHost?: string;
+        mysqlPort?: string;
+        mysqlUser?: string;
+        mysqlPassword?: string;
+        mysqlDatabase?: string;
+    };
+    inputVars?: { name: string; value: string; description: string }[];
+    deployPath?: string;
+    serverCFG?: string;
+} | { redirect: string } | { error: string };

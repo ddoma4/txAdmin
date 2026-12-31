@@ -1,6 +1,6 @@
 import DebouncedResizeContainer from "@/components/DebouncedResizeContainer";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DoorOpenIcon } from "lucide-react";
+import { DoorOpenIcon } from "@/components/icons";
 import { memo, useMemo, useState } from "react";
 import type { PlayerDropsSummaryHour } from "@shared/otherTypes";
 import { PlayerDropsLoadingSpinner } from "./PlayerDropsGenericSubcards";

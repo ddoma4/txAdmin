@@ -1,7 +1,7 @@
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import type { ISearchDecorationOptions, ISearchOptions, SearchAddon } from "@xterm/addon-search";
-import { ArrowDownIcon, ArrowUpIcon, CaseSensitiveIcon, RegexIcon, WholeWordIcon, XIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, CaseSensitiveIcon, RegexIcon, WholeWordIcon, XIcon } from "@/components/icons";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { useEventListener } from "usehooks-ts";
 
@@ -21,7 +21,7 @@ function SearchBarButton({ title, onClick, isActive, children }: ButtonProps) {
                 "rounded p-0.5",
                 "hover:bg-secondary-foreground hover:text-secondary",
                 "focus:outline-none focus:ring-1 focus:ring-secondary-foreground focus:ring-offset-1x focus:ring-offset-secondary-foreground",
-                isActive && 'bg-muted-foreground text-secondary'
+                isActive && 'bg-muted text-secondary'
             )}
             onClick={onClick}
         >
@@ -162,7 +162,7 @@ export default function LiveConsoleSearchBar({ show, setShow, searchAddon }: Liv
                     onChange={handleInputChange}
                     onBlur={() => { searchAddon.clearActiveDecoration() }}
                 />
-                <div className="absolute top-1/2 right-1 transform -translate-y-1/2 flex text-muted-foreground gap-2">
+                <div className="absolute top-1/2 right-1 transform -translate-y-1/2 flex text-muted gap-2">
                     <SearchBarButton
                         title="Case Sensitive"
                         isActive={caseSensitive}
@@ -186,10 +186,10 @@ export default function LiveConsoleSearchBar({ show, setShow, searchAddon }: Liv
                     </SearchBarButton>
                 </div>
             </div>
-            <div className="flex grow text-sm text-muted-foreground whitespace-nowrap min-w-[8ch]">
+            <div className="flex grow text-sm text-muted whitespace-nowrap min-w-[8ch]">
                 {resultCount}
             </div>
-            <div className="flex gap-2 text-muted-foreground">
+            <div className="flex gap-2 text-muted">
                 <SearchBarButton
                     title="Previous"
                     onClick={handlePrevious}

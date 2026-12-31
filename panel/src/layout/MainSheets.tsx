@@ -3,7 +3,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { ServerSidebar } from "./ServerSidebar/ServerSidebar";
 import { useGlobalMenuSheet, usePlayerlistSheet, useServerSheet } from "@/hooks/sheets";
 import { MenuNavLink, NavLink } from "@/components/MainPageLink";
-import { ClipboardCheckIcon, DoorOpenIcon, ListIcon, PieChartIcon, ScrollIcon, SettingsIcon, UserSquare2Icon, UsersIcon, ZapIcon } from 'lucide-react';
+import { ClipboardCheckIcon, DoorOpenIcon, ListIcon, PieChartIcon, RobotIcon, ScrollIcon, SettingsIcon, UserSquare2Icon, UsersIcon, ZapIcon } from "@/components/icons";
 import { PlayerlistSidebar } from "./PlayerlistSidebar/PlayerlistSidebar";
 import { useAdminPerms } from "@/hooks/auth";
 import { LogoFullSquareGreen } from "@/components/Logos";
@@ -18,7 +18,6 @@ export function GlobalMenuSheet() {
             <SheetContent
                 side='left'
                 className="p-0 flex flex-col gap-0 w-full xs:w-3/4 select-none"
-                onOpenAutoFocus={(e) => e.preventDefault()}
             >
                 <ScrollArea className="h-full px-6 [&_svg]:shrink-0">
                     <SheetHeader>
@@ -35,22 +34,22 @@ export function GlobalMenuSheet() {
                         </h2>
                         <div className="flex flex-wrap flex-row xs:grid grid-cols-2 gap-4">
                             <MenuNavLink href="/players">
-                                <UsersIcon className="mr-2 h-4 w-4" />Players
+                                <UsersIcon className="h-4 w-4" />Players
                             </MenuNavLink>
                             <MenuNavLink href="/history">
-                                <ScrollIcon className="mr-2 h-4 w-4" />History
+                                <ScrollIcon className="h-4 w-4" />History
                             </MenuNavLink>
                             <MenuNavLink href="/insights/player-drops">
-                                <DoorOpenIcon className="mr-2 h-4 w-4" />Player Drops
+                                <DoorOpenIcon className="h-4 w-4" />Player Drops
                             </MenuNavLink>
                             <MenuNavLink href="/allowlist">
-                                <ClipboardCheckIcon className="mr-2 h-4 w-4" />Allowlist
+                                <ClipboardCheckIcon className="h-4 w-4" />Allowlist
                             </MenuNavLink>
                             <MenuNavLink href="/admins" disabled={!hasPerm('manage.admins')}>
-                                <UserSquare2Icon className="mr-2 h-4 w-4" />Admins
+                                <UserSquare2Icon className="h-4 w-4" />Admins
                             </MenuNavLink>
                             <MenuNavLink href="/settings" disabled={!hasPerm('settings.view')}>
-                                <SettingsIcon className="mr-2 h-4 w-4" />Settings
+                                <SettingsIcon className="h-4 w-4" />Settings
                             </MenuNavLink>
                         </div>
                     </div>
@@ -60,16 +59,19 @@ export function GlobalMenuSheet() {
                         </h2>
                         <div className="flex flex-wrap flex-row xs:grid grid-cols-2 gap-4">
                             <MenuNavLink href="/system/master-actions">
-                                <ZapIcon className="mr-2 h-4 w-4" />Master Actions
+                                <ZapIcon className="h-4 w-4" />Master Actions
+                            </MenuNavLink>
+                            <MenuNavLink href="/system/ai-access" disabled={!hasPerm('master')}>
+                                <RobotIcon className="h-4 w-4" />AI Access
                             </MenuNavLink>
                             <MenuNavLink href="/system/diagnostics">
-                                <PieChartIcon className="mr-2 h-4 w-4" />Diagnostics
+                                <PieChartIcon className="h-4 w-4" />Diagnostics
                             </MenuNavLink>
                             <MenuNavLink href="/system/console-log" disabled={!hasPerm('txadmin.log.view')}>
-                                <ListIcon className="mr-2 h-4 w-4" />Console Log
+                                <ListIcon className="h-4 w-4" />Console Log
                             </MenuNavLink>
                             <MenuNavLink href="/system/action-log" disabled={!hasPerm('txadmin.log.view')}>
-                                <ListIcon className="mr-2 h-4 w-4" />Action Log
+                                <ListIcon className="h-4 w-4" />Action Log
                             </MenuNavLink>
                         </div>
                     </div>
@@ -86,7 +88,6 @@ export function ServerSidebarSheet() {
             <SheetContent
                 side='left'
                 className="w-full xs:w-3/4 p-0"
-                onOpenAutoFocus={(e) => e.preventDefault()}
             >
                 <ScrollArea className="h-full">
                     <ServerSidebar isSheet />
@@ -103,7 +104,6 @@ export function PlayersSidebarSheet() {
             <SheetContent
                 side='right'
                 className="w-full xs:w-3/4 p-0"
-                onOpenAutoFocus={(e) => e.preventDefault()}
             >
                 <ScrollArea className="h-full">
                     <PlayerlistSidebar isSheet />

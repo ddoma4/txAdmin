@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { AvatarFallback, AvatarImage, Avatar as ShadcnAvatar } from "./ui/avatar";
+import { Avatar as HeroAvatar } from "@heroui/react";
 
 // "Optimally distinct colors" from http://medialab.github.io/iwanthue/
 // Params: H 0~360, C 25~90, L 35~80, 128 colors
@@ -51,25 +51,25 @@ type Props = {
     className?: string;
 };
 export default function Avatar({ username, profilePicture, className }: Props) {
-    return <ShadcnAvatar
+    return <HeroAvatar
         className={cn(
-            'bg-zinc-200 dark:bg-zinc-800 transition-colors text-zinc-200',
+            'bg-surface-tertiary transition-colors text-white',
             className
         )}
     >
         {
             profilePicture &&
-            <AvatarImage
+            <HeroAvatar.Image
                 src={profilePicture}
                 alt={username}
             />
         }
-        <AvatarFallback
+        <HeroAvatar.Fallback
             className={className}
             style={{ backgroundColor: getUsernameColor(username) }}
             delayMs={profilePicture ? 1000 : undefined}
         >
             {getInitials(username)}
-        </AvatarFallback>
-    </ShadcnAvatar>;
+        </HeroAvatar.Fallback>
+    </HeroAvatar>;
 }

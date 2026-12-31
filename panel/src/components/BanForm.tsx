@@ -2,7 +2,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useClosePlayerModal } from "@/hooks/playerModal";
-import { ClipboardPasteIcon, ExternalLinkIcon, Loader2Icon } from "lucide-react";
+import { ClipboardPasteIcon, ExternalLinkIcon, Loader2Icon } from "@/components/icons";
 import { forwardRef, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { DropDownSelect, DropDownSelectContent, DropDownSelectItem, DropDownSelectTrigger } from "@/components/dropDownSelect";
 import { banDurationToShortString, banDurationToString, cn } from "@/lib/utils";
@@ -102,7 +102,7 @@ export default forwardRef(function BanForm({ banTemplates, disabled, onNavigateA
                 <DropDownSelectItem
                     key={index}
                     value={template.id}
-                    className="focus:bg-secondary focus:text-secondary-foreground"
+                   
                 >
                     <span
                         className="inline-block pr-1 font-mono opacity-75 min-w-[4ch]"
@@ -131,7 +131,7 @@ export default forwardRef(function BanForm({ banTemplates, disabled, onNavigateA
                         onClick={() => { closeModal(); }}
                     >
                         Add Ban Template
-                        <ExternalLinkIcon className="inline mr-1 h-4" />
+                        <ExternalLinkIcon className="h-4" />
                     </Link>
                 </div>
             );
@@ -143,7 +143,7 @@ export default forwardRef(function BanForm({ banTemplates, disabled, onNavigateA
                     className="font-bold text-warning-inline"
                 >
                     Add Ban Template
-                    <ExternalLinkIcon className="inline mr-1 h-4" />
+                    <ExternalLinkIcon className="h-4" />
                 </DropDownSelectItem>
             </>;
         }
@@ -164,13 +164,13 @@ export default forwardRef(function BanForm({ banTemplates, disabled, onNavigateA
                         disabled={disabled}
                         autoFocus
                     />
-                    <DropDownSelect onValueChange={handleTemplateSelectChange} disabled={disabled}>
-                        <DropDownSelectTrigger className="tracking-wide">
+                    <DropDownSelect>
+                        <DropDownSelectTrigger disabled={disabled}>
                             <button
                                 className={cn(
                                     'size-10 inline-flex justify-center items-center rounded-md shrink-0',
-                                    'ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-                                    'border bg-black/20 shadow-sm',
+                                    ' transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                                    'border bg-surface-secondary shadow-sm',
                                     'hover:bg-primary hover:text-primary-foreground hover:border-primary',
                                     'disabled:opacity-50 disabled:cursor-not-allowed',
                                 )}
@@ -178,7 +178,7 @@ export default forwardRef(function BanForm({ banTemplates, disabled, onNavigateA
                                 <ClipboardPasteIcon className="size-5" />
                             </button>
                         </DropDownSelectTrigger>
-                        <DropDownSelectContent className="tracking-wide w-[calc(100vw-1rem)] sm:max-w-screen-sm" align="end">
+                        <DropDownSelectContent className="tracking-wide w-[calc(100vw-1rem)] sm:max-w-(--breakpoint-sm)" onValueChange={handleTemplateSelectChange}>
                             {banTemplatesContentNode}
                         </DropDownSelectContent>
                     </DropDownSelect>
@@ -219,12 +219,12 @@ export default forwardRef(function BanForm({ banTemplates, disabled, onNavigateA
                         />
                         <Select
                             onValueChange={setCustomUnits}
+                            disabled={currentDuration !== 'custom' || disabled}
                             value={customUnits}
                         >
                             <SelectTrigger
                                 className="tracking-wide"
                                 id="durationUnits"
-                                disabled={currentDuration !== 'custom' || disabled}
                             >
                                 <SelectValue />
                             </SelectTrigger>

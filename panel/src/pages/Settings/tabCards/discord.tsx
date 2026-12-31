@@ -1,7 +1,7 @@
 import { Input } from "@/components/ui/input"
 import { Button } from '@/components/ui/button'
 import TxAnchor from '@/components/TxAnchor'
-import { RotateCcwIcon, XIcon } from 'lucide-react'
+import { RotateCcwIcon, XIcon } from "@/components/icons"
 import SwitchText from '@/components/SwitchText'
 import InlineCode from '@/components/InlineCode'
 import { SettingItem, SettingItemDesc } from '../settingsItems'
@@ -167,7 +167,7 @@ export default function ConfigCardDiscord({ cardCtx, pageCtx }: SettingsCardProp
                         disabled={pageCtx.isReadOnly}
                         // FIXME: implement
                     >
-                        <PencilIcon className='size-4 mr-1.5 inline-block' /> Change Embed JSON
+                        <PencilIcon className='size-4 .5 inline-block' /> Change Embed JSON
                     </Button>
                     <Button
                         size={'sm'}
@@ -175,7 +175,7 @@ export default function ConfigCardDiscord({ cardCtx, pageCtx }: SettingsCardProp
                         disabled={pageCtx.isReadOnly}
                         // FIXME: implement
                     >
-                        <PencilIcon className='size-4 mr-1.5 inline-block' /> Change Config JSON
+                        <PencilIcon className='size-4 .5 inline-block' /> Change Config JSON
                     </Button>
                 </div>
                 <SettingItemDesc>
@@ -202,7 +202,7 @@ export default function ConfigCardDiscord({ cardCtx, pageCtx }: SettingsCardProp
                             onClick={() => cfg.embedJson.state.discard()}
                             disabled={pageCtx.isReadOnly}
                         >
-                            <XIcon className="mr-2 h-4 w-4" /> Discard Changes
+                            <XIcon className="h-4 w-4" /> Discard Changes
                         </Button>
                         <Button
                             className="grow border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground"
@@ -210,7 +210,7 @@ export default function ConfigCardDiscord({ cardCtx, pageCtx }: SettingsCardProp
                             onClick={() => cfg.embedJson.state.default()}
                             disabled={pageCtx.isReadOnly}
                         >
-                            <RotateCcwIcon className="mr-2 h-4 w-4" /> Reset to Default
+                            <RotateCcwIcon className="h-4 w-4" /> Reset to Default
                         </Button>
                     </div>
                 </div>
@@ -238,7 +238,7 @@ export default function ConfigCardDiscord({ cardCtx, pageCtx }: SettingsCardProp
                             onClick={() => cfg.embedConfigJson.state.discard()}
                             disabled={pageCtx.isReadOnly}
                         >
-                            <XIcon className="mr-2 h-4 w-4" /> Discard Changes
+                            <XIcon className="h-4 w-4" /> Discard Changes
                         </Button>
                         <Button
                             className="grow border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground"
@@ -246,7 +246,7 @@ export default function ConfigCardDiscord({ cardCtx, pageCtx }: SettingsCardProp
                             onClick={() => cfg.embedConfigJson.state.default()}
                             disabled={pageCtx.isReadOnly}
                         >
-                            <RotateCcwIcon className="mr-2 h-4 w-4" /> Reset to Default
+                            <RotateCcwIcon className="h-4 w-4" /> Reset to Default
                         </Button>
                     </div>
                 </div>

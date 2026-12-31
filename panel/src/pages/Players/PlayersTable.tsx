@@ -5,7 +5,7 @@ import TxAnchor from '@/components/TxAnchor';
 import { cn } from '@/lib/utils';
 import { convertRowDateTime, msToShortDuration } from '@/lib/dateTime';
 import { TableBody, TableCell, TableHeader, TableRow } from "@/components/ui/table";
-import { Loader2Icon, ShieldCheckIcon, ActivitySquareIcon, FileTextIcon } from 'lucide-react';
+import { Loader2Icon, ShieldCheckIcon, ActivitySquareIcon, FileTextIcon } from "@/components/icons";
 import { useOpenPlayerModal } from "@/hooks/playerModal";
 import { PlayersTableSearchResp, PlayersTableFiltersType, PlayersTableSearchType, PlayersTableSortingType, PlayersTablePlayerType } from '@shared/playerApiTypes';
 import { useBackendApi } from '@/hooks/fetch';
@@ -70,7 +70,7 @@ function LastRow({ playersCount, hasReachedEnd, isFetching, loadError, retryFetc
             <button className='underline' onClick={() => retryFetch()}>Try again?</button>
         </>
     } else if (hasReachedEnd) {
-        content = <span className='font-bold text-muted-foreground'>
+        content = <span className='font-bold text-muted'>
             {playersCount ? 'You have reached the end of the list.' : 'No players found.'}
         </span>
     } else {
@@ -116,7 +116,7 @@ function SortableTableHeader({ label, sortKey, sortingState, setSorting, classNa
         <th
             onClick={onClick}
             className={cn(
-                'py-2 px-4 text-left font-light tracking-wider cursor-pointer hover:bg-zinc-300 hover:dark:bg-zinc-600',
+                'py-2 px-4 text-left font-light tracking-wider cursor-pointer hover:dark:bg-zinc-600',
                 isSorted && 'font-medium dark:bg-zinc-700',
                 className,
             )}
@@ -260,8 +260,8 @@ export default function PlayersTable({ search, filters }: PlayersTableProps) {
             <ScrollArea className="h-full" ref={scrollRef}>
                 <table className='w-full caption-bottom text-sm select-none'>
                     <TableHeader>
-                        <tr className='sticky top-0 z-10 bg-zinc-200 dark:bg-muted text-secondary-foreground text-base shadow-md transition-colors'>
-                            <th className='py-2 px-4 font-light tracking-wider text-left text-muted-foreground'>
+                        <tr className='sticky top-0 z-10 dark:bg-surface-secondary text-secondary-foreground text-base shadow-md transition-colors'>
+                            <th className='py-2 px-4 font-light tracking-wider text-left text-muted'>
                                 Display Name
                             </th>
                             <SortableTableHeader

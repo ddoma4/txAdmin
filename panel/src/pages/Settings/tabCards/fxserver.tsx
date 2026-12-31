@@ -5,7 +5,7 @@ import InlineCode from '@/components/InlineCode'
 import { AdvancedDivider, SettingItem, SettingItemDesc } from '../settingsItems'
 import { useState, useEffect, useRef, useMemo, useReducer } from "react"
 import { getConfigEmptyState, getConfigAccessors, SettingsCardProps, getPageConfig, configsReducer, getConfigDiff, type PageConfigReducerAction } from "../utils"
-import { PlusIcon, TrashIcon, Undo2Icon, XIcon } from "lucide-react"
+import { PlusIcon, TrashIcon, Undo2Icon, XIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { TimeInputDialog } from "@/components/TimeInputDialog"
 import TxAnchor from "@/components/TxAnchor"
@@ -59,7 +59,7 @@ function RestartScheduleBox({ restartTimes, setRestartTimes, disabled }: Restart
     };
 
     const presetSpanClasses = cn(
-        'text-muted-foreground',
+        'text-muted',
         disabled && 'opacity-50 cursor-not-allowed'
     )
 
@@ -68,7 +68,7 @@ function RestartScheduleBox({ restartTimes, setRestartTimes, disabled }: Restart
             <div className={cn("w-full flex items-center gap-2", disabled && 'cursor-not-allowed')}>
                 <div className="flex flex-wrap gap-2 grow" ref={animationParent} >
                     {restartTimes && restartTimes.length === 0 && (
-                        <div className="text-sm text-muted-foreground">
+                        <div className="text-sm text-muted">
                             <span>
                                 No schedule set. Click on the <strong>+</strong> button to add a time.
                             </span>
@@ -76,28 +76,28 @@ function RestartScheduleBox({ restartTimes, setRestartTimes, disabled }: Restart
                                 {'Presets: '}
                                 <a
                                     onClick={() => applyPreset(['00:00'])}
-                                    className="cursor-pointer text-sm text-primary hover:underline"
+                                    className="cursor-pointer text-sm text-foreground hover:underline"
                                 >
                                     1x<span className={presetSpanClasses}>/day</span>
                                 </a>
                                 {', '}
                                 <a
                                     onClick={() => applyPreset(['00:00', '12:00'])}
-                                    className="cursor-pointer text-sm text-primary hover:underline"
+                                    className="cursor-pointer text-sm text-foreground hover:underline"
                                 >
                                     2x<span className={presetSpanClasses}>/day</span>
                                 </a>
                                 {', '}
                                 <a
                                     onClick={() => applyPreset(['00:00', '08:00', '16:00'])}
-                                    className="cursor-pointer text-sm text-primary hover:underline"
+                                    className="cursor-pointer text-sm text-foreground hover:underline"
                                 >
                                     3x<span className={presetSpanClasses}>/day</span>
                                 </a>
                                 {', '}
                                 <a
                                     onClick={() => applyPreset(['00:00', '06:00', '12:00', '18:00'])}
-                                    className="cursor-pointer text-sm text-primary hover:underline"
+                                    className="cursor-pointer text-sm text-foreground hover:underline"
                                 >
                                     4x<span className={presetSpanClasses}>/day</span>
                                 </a>
@@ -363,7 +363,7 @@ export default function ConfigCardFxserver({ cardCtx, pageCtx }: SettingsCardPro
                         disabled={pageCtx.isReadOnly || !hasPerm('all_permissions') || isResettingServerData}
                         onClick={handleResetServerData}
                     >
-                        <Undo2Icon className="mr-2 h-4 w-4" /> Reset
+                        <Undo2Icon className="h-4 w-4" /> Reset
                     </Button>
                 </div>
                 <SettingItemDesc>

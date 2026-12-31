@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { openExternalLink } from '@/lib/navigation';
-import { ExternalLinkIcon } from "lucide-react";
+import { ExternalLinkIcon } from "@/components/icons";
 import { useLocation } from "wouter";
 
 

@@ -3,7 +3,7 @@ import { useAdminPerms } from "@/hooks/auth";
 import { useRef, useState } from "react";
 import { ApiAddLegacyBanReqSchema, GetBanTemplatesSuccessResp, SaveBanTemplatesReq } from "@shared/otherTypes";
 import { useBackendApi } from "@/hooks/fetch";
-import { Loader2Icon } from "lucide-react";
+import { Loader2Icon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -84,7 +84,7 @@ export default function AddLegacyBanPage() {
 
     const canBan = hasPerm('players.ban');
     return (
-        <div className="space-y-4 w-full max-w-screen-lg mx-auto px-2 md:px-0">
+        <div className="space-y-4 w-full max-w-(--breakpoint-lg) mx-auto px-2 md:px-0">
             <div className="px-2 md:px-0">
                 <h1 className="text-3xl mb-2">Ban Identifiers</h1>
                 <p>

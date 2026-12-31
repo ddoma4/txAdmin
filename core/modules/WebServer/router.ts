@@ -26,17 +26,6 @@ export default () => {
         id: (ctx: any) => ctx.txVars.realIP,
     });
 
-    //Rendered Pages
-    router.get('/legacy/adminManager', webAuthMw, routes.adminManager_page);
-    router.get('/legacy/cfgEditor', webAuthMw, routes.cfgEditor_page);
-    router.get('/legacy/masterActions', webAuthMw, routes.masterActions_page);
-    router.get('/legacy/resources', webAuthMw, routes.resources);
-    router.get('/legacy/serverLog', webAuthMw, routes.serverLog);
-    // FIXME:NEXT:UPDATE rename route handler
-    router.get('/legacy/allowlist', webAuthMw, routes.whitelist_page);
-    router.get('/legacy/setup', webAuthMw, routes.setup_get);
-    router.get('/legacy/deployer', webAuthMw, routes.deployer_stepper);
-
     //Authentication
     router.get('/auth/self', apiAuthMw, routes.auth_self);
     router.post('/auth/password', authLimiter, routes.auth_verifyPassword);
@@ -50,12 +39,16 @@ export default () => {
     router.get('/auth/getIdentifiers', apiAuthMw, routes.auth_getIdentifiers);
     router.post('/auth/changeIdentifiers', apiAuthMw, routes.auth_changeIdentifiers);
 
+    router.post('/auth/theme', apiAuthMw, routes.auth_saveTheme);
+
     //Admin Manager
-    router.post('/adminManager/getModal/:modalType', webAuthMw, routes.adminManager_getModal);
+    router.get('/adminManager/list', apiAuthMw, routes.adminManager_page);
     router.post('/adminManager/:action', apiAuthMw, routes.adminManager_actions);
 
     //Settings
+    router.get('/setup/data', apiAuthMw, routes.setup_get);
     router.post('/setup/:action', apiAuthMw, routes.setup_post);
+    router.get('/deployer/data', apiAuthMw, routes.deployer_stepper);
     router.get('/deployer/status', apiAuthMw, routes.deployer_status);
     router.post('/deployer/recipe/:action', apiAuthMw, routes.deployer_actions);
     router.get('/settings/configs', apiAuthMw, routes.settings_getConfigs);
@@ -68,13 +61,19 @@ export default () => {
     router.get('/masterActions/backupDatabase', webAuthMw, routes.masterActions_getBackup);
     router.post('/masterActions/:action', apiAuthMw, routes.masterActions_actions);
 
+    //AI access
+    router.get('/mcp/access', apiAuthMw, routes.mcp_get);
+    router.post('/mcp/access', apiAuthMw, routes.mcp_post);
+
     //FXServer
     router.post('/fxserver/controls', apiAuthMw, routes.fxserver_controls);
     router.post('/fxserver/commands', apiAuthMw, routes.fxserver_commands);
     router.get('/fxserver/downloadLog', webAuthMw, routes.fxserver_downloadLog);
+    router.get('/resources/list', apiAuthMw, routes.resources);
     router.post('/fxserver/schedule', apiAuthMw, routes.fxserver_schedule);
 
     //CFG Editor
+    router.get('/cfgEditor/file', apiAuthMw, routes.cfgEditor_page);
     router.post('/cfgEditor/save', apiAuthMw, routes.cfgEditor_save);
 
     //Control routes
@@ -122,11 +121,6 @@ export default () => {
         router.get('/dev/:scope', routes.dev_get);
         router.post('/dev/:scope', routes.dev_post);
     };
-
-    //Insights page mock
-    // router.get('/insights', (ctx) => {
-    //     return ctx.utils.render('main/insights', { headerTitle: 'Insights' });
-    // });
 
     //Return router
     return router;

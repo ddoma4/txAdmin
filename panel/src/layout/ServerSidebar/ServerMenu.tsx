@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { TxConfigState } from '@shared/enums';
 import { GlobalStatusType } from '@shared/socketioTypes';
 import { useAtomValue } from 'jotai';
-import { BoxIcon, ChevronRightSquareIcon, DnaIcon, EyeIcon, FileEditIcon, HourglassIcon, LayoutDashboardIcon } from 'lucide-react';
+import { BoxIcon, ChevronRightSquareIcon, DnaIcon, EyeIcon, FileEditIcon, HourglassIcon, LayoutDashboardIcon } from "@/components/icons";
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
 
@@ -82,28 +82,23 @@ export default function ServerMenu() {
             </h2>
             <div className="space-y-1 select-none">
                 <MenuNavLink href="/">
-                    <LayoutDashboardIcon className="mr-2 h-4 w-4" />Dashboard
+                    <LayoutDashboardIcon className="h-4 w-4" />Dashboard
                 </MenuNavLink>
                 <MenuNavLink href="/server/console" disabled={!hasPerm('console.view')}>
-                    <ChevronRightSquareIcon className="mr-2 h-4 w-4" />Live Console
+                    <ChevronRightSquareIcon className="h-4 w-4" />Live Console
                 </MenuNavLink>
                 <MenuNavLink href="/server/resources">
-                    <BoxIcon className="mr-2 h-4 w-4" />Resources
+                    <BoxIcon className="h-4 w-4" />Resources
                 </MenuNavLink>
                 <MenuNavLink href="/server/server-log" disabled={!hasPerm('server.log.view')}>
-                    <EyeIcon className="mr-2 h-4 w-4" />Server Log
+                    <EyeIcon className="h-4 w-4" />Server Log
                 </MenuNavLink>
                 <MenuNavLink href="/server/cfg-editor" disabled={!hasPerm('server.cfg.editor')}>
-                    <FileEditIcon className="mr-2 h-4 w-4" />CFG Editor
+                    <FileEditIcon className="h-4 w-4" />CFG Editor
                 </MenuNavLink>
                 {window.txConsts.showAdvanced && (
                     <MenuNavLink href="/advanced" className='text-accent' disabled={!hasPerm('all_permisisons')}>
-                        <DnaIcon className="mr-2 h-4 w-4" />Advanced
-                    </MenuNavLink>
-                )}
-                {import.meta.env.DEV && (
-                    <MenuNavLink href="/test" className='text-accent'>
-                        <DnaIcon className="mr-2 h-4 w-4" />Test
+                        <DnaIcon className="h-4 w-4" />Advanced
                     </MenuNavLink>
                 )}
             </div>

@@ -7,7 +7,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Loader2 } from 'lucide-react';
+import { Loader2 } from "@/components/icons";
 import { ApiTimeout, useBackendApi } from '@/hooks/fetch';
 import InlineCode from '@/components/InlineCode';
 import { cn } from '@/lib/utils';
@@ -96,16 +96,16 @@ const SuccessContent = ({ reportId }: { reportId: string }) => (
     <div className="text-center">
         <div className="mb-4 flex flex-wrap gap-4 items-center justify-center text-2xl">
             <h3 className="font-semibold">Report ID:</h3>
-            <div className="bg-muted p-2 rounded-lg">
+            <div className="bg-surface-secondary p-2 rounded-lg">
                 <span className="font-mono text-accent tracking-[0.35em] -mr-[0.35em] font-bold">
                     {reportId}
                 </span>
             </div>
         </div>
-        <p className="text-muted-foreground pt-2">
+        <p className="text-muted pt-2">
             Please send this ID to the support team in <TxAnchor
                 href="https://discord.gg/uAmsGa2"
-                className="font-semibold tracking-wide text-primary"
+                className="font-semibold tracking-wide text-foreground"
             >
                 discord.gg/txAdmin
             </TxAnchor>.

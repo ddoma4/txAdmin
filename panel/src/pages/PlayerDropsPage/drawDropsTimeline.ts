@@ -34,7 +34,6 @@ type drawDropsTimelineProps = {
         left: number;
         axis: number;
     };
-    isDarkMode: boolean;
     chartName: string;
     data: TimelineDropsChartData,
 };
@@ -48,7 +47,6 @@ export default function drawDropsTimeline({
     rangeSelected,
     rangeSetter,
     margins,
-    isDarkMode,
     chartName,
     data,
 }: drawDropsTimelineProps) {
@@ -124,9 +122,9 @@ export default function drawDropsTimeline({
     const intervalWidth = timeScale(endOfFirstInterval) - timeScale(data.startDate);
     const barCenterOffset = Math.floor(intervalWidth / 2);
     const barPadding = data.displayLod === 'day' ? 12 : 0;
-    const canvasTicksStyle = isDarkMode ? `rgba(255, 255, 255, 0.15)` : `rgba(0, 0, 0, 0.35)`;
-    const canvasBackgroundStyle = isDarkMode ? '#00000035' : '#00000007';
-    const changeIndicatorStyle = isDarkMode ? '#FFFFFFE0' : '#000000D0';
+    const canvasTicksStyle = `rgba(255, 255, 255, 0.15)`;
+    const canvasBackgroundStyle = '#00000035';
+    const changeIndicatorStyle = '#FFFFFFE0';
     const canvasCountScale = (value: number) => countsScale(value) - margins.top;
 
     const drawCanvasTimeline = () => {
@@ -240,7 +238,7 @@ export default function drawDropsTimeline({
 
     //Cursor line
     const cursorLineVert = chartGroup.append('line')
-        .attr('stroke', isDarkMode ? 'rgba(216, 245, 19, 0.75)' : 'rgba(62, 70, 5, 0.75)')
+        .attr('stroke', 'rgba(216, 245, 19, 0.75)')
         .attr('stroke-width', 1)
         .attr('stroke-dasharray', '3,3');
 
@@ -266,7 +264,7 @@ export default function drawDropsTimeline({
     chartGroup.append('rect')
         .attr('width', drawableAreaWidth)
         .attr('height', drawableAreaHeight)
-        .attr('fill', isDarkMode ? 'rgba(0, 0, 0, 0.5)' : 'rgba(0, 0, 0, 0.35)')
+        .attr('fill', 'rgba(0, 0, 0, 0.5)')
         .attr('mask', `url(#${maskElmntId})`);
 
     //Helpers

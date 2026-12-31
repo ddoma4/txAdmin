@@ -3,25 +3,24 @@ import fse from 'fs-extra';
 import { txHostConfig } from '@core/globalData';
 import consoleFactory from '@lib/console';
 import { TxConfigState } from '@shared/enums';
-import { sanitizeSimpleHtml } from '@lib/htmlRenderSafety';
 const console = consoleFactory(modulename);
 
 
 /**
- * Returns the output page containing the deployer stepper page (all 3 stages)
+ * Returns the data of the current step of the deployer
  * @param {import('@modules/WebServer/ctxTypes').AuthedCtx} ctx
  */
 export default async function DeployerStepper(ctx) {
     //Check permissions
     if (!ctx.admin.hasPermission('master')) {
-        return ctx.utils.renderMessage('You need to be the admin master to use the deployer.');
+        return ctx.send({ error: 'You need to be the admin master to use the deployer.' });
     }
 
     //Ensure the correct state for the deployer
     if(txManager.configState === TxConfigState.Setup) {
-        return ctx.utils.legacyNavigateToPage('/server/setup');
+        return ctx.send({ redirect: '/server/setup' });
     } else if(txManager.configState !== TxConfigState.Deployer) {
-        return ctx.utils.legacyNavigateToPage('/');
+        return ctx.send({ redirect: '/' });
     } else if(!txManager.deployer?.step){
         throw new Error(`txManager.configState is Deployer but txManager.deployer is not defined`);
     }
@@ -58,14 +57,14 @@ export default async function DeployerStepper(ctx) {
         };
 
         const knownVarDescriptions = {
-            steam_webApiKey: 'The Steam Web API Key is used to authenticate players when they join.<br/>\nYou can get one at https://steamcommunity.com/dev/apikey.',
+            steam_webApiKey: 'The Steam Web API Key is used to authenticate players when they join.\nYou can get one at https://steamcommunity.com/dev/apikey.',
         }
         const recipeVars = txManager.deployer.getRecipeVars();
         renderData.inputVars = Object.keys(recipeVars).map((name) => {
             return {
                 name: name,
                 value: recipeVars[name],
-                description: sanitizeSimpleHtml(knownVarDescriptions[name] || ''),
+                description: knownVarDescriptions[name] || '',
             };
         });
     } else if (txManager.deployer.step === 'run') {
@@ -89,8 +88,8 @@ Make sure everything is correct in the recipe and try again.`;
             renderData.serverCFG = errorMessage;
         }
     } else {
-        return ctx.utils.renderMessage('Unknown Deployer step, please report this bug and restart txAdmin.');
+        return ctx.send({ error: 'Unknown Deployer step, please report this bug and restart txAdmin.' });
     }
 
-    return ctx.utils.render('standalone/deployer', renderData);
+    return ctx.send(renderData);
 };

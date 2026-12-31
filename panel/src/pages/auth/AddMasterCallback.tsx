@@ -1,16 +1,14 @@
 import Avatar from "@/components/Avatar";
 import { Button } from "@/components/ui/button";
 import { CardContent, CardFooter } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/auth";
-import { Label } from "@radix-ui/react-label";
+import { Label } from "@heroui/react";
 import { ApiAddMasterCallbackFivemData, ApiAddMasterCallbackReq, ApiAddMasterCallbackResp, ApiAddMasterSaveReq, ApiAddMasterSaveResp, ApiOauthCallbackErrorResp } from "@shared/authApiTypes";
 import { useEffect, useRef, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { AuthError, checkCommonOauthErrors, processFetchError, type AuthErrorData } from "./errors";
 import GenericSpinner from "@/components/GenericSpinner";
-import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
 import consts from "@shared/consts";
 import { fetchWithTimeout } from "@/hooks/fetch";
 import { LogoutReasonHash } from "./Login";
@@ -23,7 +21,7 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
     const discordRef = useRef<HTMLInputElement>(null);
     const passwordRef = useRef<HTMLInputElement>(null);
     const password2Ref = useRef<HTMLInputElement>(null);
-    const termsRef = useRef<typeof CheckboxPrimitive.Root>(null);
+    const termsRef = useRef<HTMLInputElement>(null);
     const [errorMessage, setErrorMessage] = useState<string | undefined>();
     const [fullPageError, setFullPageError] = useState<AuthErrorData | undefined>();
     const [isSaving, setIsSaving] = useState(false);
@@ -82,7 +80,7 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
         }
 
         // @ts-ignore - Check terms
-        if (termsRef.current?.value !== 'on') {
+        if (!termsRef.current?.checked) {
             setErrorMessage('You MUST agree to the terms.');
             return;
         }
@@ -124,7 +122,7 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
         <CardContent className="pt-6 flex flex-col gap-4">
             <div>
                 Cfx.re account
-                <div className="rounded-md border bg-zinc-100 dark:bg-zinc-900 p-2 mt-2 flex flex-row justify-start items-center">
+                <div className="rounded-md border bg-surface-secondary p-2 mt-2 flex flex-row justify-start items-center">
                     <Avatar
                         className="h-16 w-16 text-3xl"
                         username={fivemName}
@@ -132,7 +130,7 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
                     />
                     <div className="text-left ml-4 overflow-hidden text-ellipsis">
                         <span className="text-2xl">{fivemName}</span> <br />
-                        <code className="text-muted-foreground">{fivemId}</code>
+                        <code className="text-muted">{fivemId}</code>
                     </div>
                 </div>
             </div>
@@ -141,10 +139,10 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
             <div className="grid gap-2">
                 <div className="flex flex-row justify-between items-center">
                     <Label htmlFor="frm-discord">Discord ID</Label>
-                    <span className="text-muted-foreground text-xs">(optional)</span>
+                    <span className="text-muted text-xs">(optional)</span>
                 </div>
                 <Input
-                    className="dark:placeholder:text-zinc-800"
+                    className="placeholder:text-muted"
                     id="frm-discord" type="text" ref={discordRef}
                     placeholder='000000000000000000' disabled={isSaving}
                 />
@@ -152,10 +150,10 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
             <div className="grid gap-2">
                 <div className="flex flex-row justify-between items-center">
                     <Label htmlFor="frm-password">Backup Password</Label>
-                    <span className="text-muted-foreground text-xs">({consts.adminPasswordMinLength}~{consts.adminPasswordMaxLength} digits)</span>
+                    <span className="text-muted text-xs">({consts.adminPasswordMinLength}~{consts.adminPasswordMaxLength} digits)</span>
                 </div>
                 <Input
-                    className="dark:placeholder:text-zinc-800"
+                    className="placeholder:text-muted"
                     id="frm-password" type="password" ref={passwordRef}
                     placeholder='password' disabled={isSaving}
                     required
@@ -164,15 +162,17 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
             <div className="grid gap-2">
                 <Label htmlFor="frm-password2">Confirm Password</Label>
                 <Input
-                    className="dark:placeholder:text-zinc-800"
+                    className="placeholder:text-muted"
                     id="frm-password2" type="password" ref={password2Ref}
                     placeholder='password' disabled={isSaving}
                     required
                 />
             </div>
             <div className="flex items-center space-x-2 mt-2">
-                {/* @ts-ignore */}
-                <Checkbox id="terms" ref={termsRef} required />
+                <input
+                    id="terms" type="checkbox" ref={termsRef} required
+                    className="size-4 shrink-0 cursor-pointer accent-accent"
+                />
                 <label
                     htmlFor="terms"
                     className="text-sm font-medium leading-4 peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
@@ -186,7 +186,7 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
                 {errorMessage}
             </span>
             <Button className="w-full" disabled={isSaving}>
-                {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
                 Register
             </Button>
         </CardFooter>

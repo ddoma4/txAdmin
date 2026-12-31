@@ -1,4 +1,4 @@
-import { Loader2Icon, OctagonXIcon } from "lucide-react";
+import { Loader2Icon, OctagonXIcon } from "@/components/icons";
 
 type PlayerDropsLoadingSpinnerProps = {
     isError?: boolean;
@@ -13,7 +13,7 @@ export function PlayerDropsLoadingSpinner({ isError }: PlayerDropsLoadingSpinner
         );
     } else {
         return (
-            <div className="h-full min-h-28 flex items-center justify-center text-muted-foreground">
+            <div className="h-full min-h-28 flex items-center justify-center text-muted">
                 <Loader2Icon className="animate-spin size-16 opacity-75" />
             </div>
         );
@@ -25,7 +25,7 @@ type PlayerDropsMessageProps = {
 };
 export function PlayerDropsMessage({ message }: PlayerDropsMessageProps) {
     return (
-        <div className="h-full min-h-28 px-4 py-6 flex items-center justify-center text-xl tracking-wider text-muted-foreground/75">
+        <div className="h-full min-h-28 px-4 py-6 flex items-center justify-center text-xl tracking-wider text-muted/75">
             {message}
         </div>
     )

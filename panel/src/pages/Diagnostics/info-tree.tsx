@@ -15,12 +15,12 @@ function DiagnosticsInfoTreeLine({ label, content, isLast, maxLabelLength }: Dia
     if (typeof content === 'object' && content !== null) {
         textContent = Object.entries(content).map(([key, value], i) => (
             <code key={key} className="inline-block rounded-sm font-mono px-[0.25rem] border bg-secondary/35">
-                <span className="text-muted-foreground">{key}:</span>
-                <span className="text-primary dark:text-warning-inline font-bold">{value}</span>
+                <span className="text-muted">{key}:</span>
+                <span className="text-foreground dark:text-warning-inline font-bold">{value}</span>
             </code>
         ));
     } else {
-        textContent = <code className="font-mono text-primary dark:text-warning-inline font-semibold dark:font-normal">
+        textContent = <code className="font-mono text-foreground dark:text-warning-inline font-semibold dark:font-normal">
             {typeof content === 'number' ? numberToLocaleString(content) : content}
         </code>;
     }
@@ -56,7 +56,7 @@ export function DiagnosticsInfoTree({ title, tree }: DiagnosticsInfoTreeProps) {
     return (
         <div className="attempt-word-wrap">
             <div className="font-bold">{title}:</div>
-            <div className="flex flex-col font-mono text-muted-foreground">
+            <div className="flex flex-col font-mono text-muted">
                 {linesArray.map(([key, value], i) => <DiagnosticsInfoTreeLine
                     key={key}
                     label={key}

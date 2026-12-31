@@ -1,7 +1,7 @@
 import React from 'react'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { ChevronDownIcon, ChevronRightIcon, ChevronUpIcon, Loader2Icon } from "lucide-react"
+import { ChevronDownIcon, ChevronRightIcon, ChevronUpIcon, Loader2Icon } from "@/components/icons"
 import { useAutoAnimate } from '@formkit/auto-animate/react'
 import CardContentOverlay from '@/components/CardContentOverlay'
 import { SettingsCardContext, SettingsPageContext } from './utils'
@@ -34,7 +34,7 @@ export default function SettingsCardShell({
     return (
         <div id={`tab-${cardCtx.cardId}`} data-show-advanced={advancedVisible} className='group/card'>
             <Card className="xs:x bg-transparent max-xs:rounded-none max-xs:shadow-none">
-                <ol className="bg-muted/50 border-b p-4 flex flex-wrap items-center gap-1 sm:gap-2.5 select-none text-sm text-muted-foreground tracking-wide">
+                <ol className="bg-surface-secondary/50 border-b p-4 flex flex-wrap items-center gap-1 sm:gap-2.5 select-none text-sm text-muted tracking-wide">
                     {cardCtx.tabName !== cardCtx.cardName ? (
                         <>
                             <li>{cardCtx.tabName}</li>
@@ -80,8 +80,8 @@ export default function SettingsCardShell({
                                 >
                                     {advancedVisible ? 'Discard' : 'Show'} Advanced
                                     {advancedVisible
-                                        ? <ChevronUpIcon className="size-4 ml-1.5" />
-                                        : <ChevronDownIcon className="size-4 ml-1.5" />}
+                                        ? <ChevronUpIcon className="size-4 .5" />
+                                        : <ChevronDownIcon className="size-4 .5" />}
                                 </Button>
                             ) : null}
                         </div>

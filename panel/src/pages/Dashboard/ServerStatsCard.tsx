@@ -1,4 +1,4 @@
-import { GaugeIcon, Loader2Icon, MemoryStickIcon, TimerIcon, TrendingUpIcon } from 'lucide-react';
+import { GaugeIcon, Loader2Icon, MemoryStickIcon, TimerIcon, TrendingUpIcon } from "@/components/icons";
 import { memo, useMemo } from 'react';
 import { useAtomValue } from 'jotai';
 import { dashPerfCursorAtom, dashServerStatsAtom, dashSvRuntimeAtom, useGetDashDataAge } from './dashboardHooks';
@@ -34,35 +34,35 @@ const HostStatsData = memo(({ uptimePct, medianPlayerCount, fxsMemory, nodeMemor
     }
 
     return (
-        <div className="grid grid-cols-2 sm:grid-cols-1 gap-4 h-full pb-2 text-muted-foreground">
+        <div className="grid grid-cols-2 sm:grid-cols-1 gap-4 h-full pb-2 text-muted">
             <div className="flex items-center">
-                <TimerIcon className="hidden sm:block sm:size-6 md:size-12 mr-2 opacity-75" />
+                <TimerIcon className="hidden sm:block sm:size-6 md:size-12 opacity-75" />
                 <div className="flex flex-col mr-auto ml-auto sm:mr-0 sm:ml-auto">
-                    <span className="text-center sm:text-right text-xl text-primary">{uptimePart}</span>
+                    <span className="text-center sm:text-right text-xl text-foreground">{uptimePart}</span>
                     <span className="text-center sm:text-right text-sm">Uptime 24h</span>
                 </div>
             </div>
             <div className="flex items-center">
-                <TrendingUpIcon className="hidden sm:block sm:size-6 md:size-12 mr-2 opacity-75" />
+                <TrendingUpIcon className="hidden sm:block sm:size-6 md:size-12 opacity-75" />
                 <div className="flex flex-col mr-auto ml-auto sm:mr-0 sm:ml-auto">
-                    <span className="text-center sm:text-right text-xl text-primary">{medianPlayerPart}</span>
+                    <span className="text-center sm:text-right text-xl text-foreground">{medianPlayerPart}</span>
                     <span className="text-center sm:text-right text-sm">Median Players 24h</span>
                 </div>
             </div>
             <div className="flex items-center">
-                <MemoryStickIcon className="hidden sm:block sm:size-6 md:size-12 mr-2 opacity-75" />
+                <MemoryStickIcon className="hidden sm:block sm:size-6 md:size-12 opacity-75" />
                 <div className="flex flex-col mr-auto ml-auto sm:mr-0 sm:ml-auto">
-                    <span className="text-center sm:text-right text-xl text-primary">{fxsPart}</span>
+                    <span className="text-center sm:text-right text-xl text-foreground">{fxsPart}</span>
                     <span className="text-center sm:text-right text-sm">FXServer Memory</span>
                 </div>
             </div>
             <div
-                className={cn("flex items-center", nodeCustomClass ?? 'text-muted-foreground')}
+                className={cn("flex items-center", nodeCustomClass ?? 'text-muted')}
                 title={nodeMemory ? `${nodeMemory.used.toFixed(2)}MB / ${nodeMemory.limit}MB` : ''}
             >
-                <MemoryStickIcon className="hidden sm:block sm:size-6 md:size-12 mr-2 opacity-75" />
+                <MemoryStickIcon className="hidden sm:block sm:size-6 md:size-12 opacity-75" />
                 <div className="flex flex-col mr-auto ml-auto sm:mr-0 sm:ml-auto">
-                    <span className={cn("text-center sm:text-right text-xl", nodeCustomClass ?? 'text-primary')}>
+                    <span className={cn("text-center sm:text-right text-xl", nodeCustomClass ?? 'text-foreground')}>
                         {nodePart}
                     </span>
                     <span className="text-center sm:text-right text-sm">Node.js Memory</span>
@@ -121,14 +121,14 @@ export default function ServerStatsCard() {
     } else {
         contentNode = (
             <div className="size-full flex flex-col items-center justify-center">
-                <Loader2Icon className="animate-spin size-16 text-muted-foreground" />
+                <Loader2Icon className="animate-spin size-16 text-muted" />
             </div>
         )
     }
 
     return (
         <div className="col-span-3 sm:col-span-1 3xl:col-span-2 min-w-52 py-2 px-4 flex flex-col md:rounded-xl border shadow-sm bg-card">
-            <div className="flex flex-row items-center justify-between space-y-0 pb-2 text-muted-foreground">
+            <div className="flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
                 <h3 className="tracking-tight text-sm font-medium line-clamp-1">
                     Server stats {titleNode}
                 </h3>

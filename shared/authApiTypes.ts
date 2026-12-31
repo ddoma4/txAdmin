@@ -1,4 +1,5 @@
 import type { ApiAuthErrorResp } from "./genericApiTypes";
+import type { AdminTheme } from "./theme";
 import type { ApiVerifyPasswordReqSchema } from '@core/routes/authentication/verifyPassword';
 import type { ApiOauthCallbackReqSchema } from "@core/routes/authentication/providerCallback";
 import type { ApiAddMasterPinReqSchema } from "@core/routes/authentication/addMasterPin";
@@ -14,6 +15,7 @@ export type ReactAuthDataType = {
     isTempPassword: boolean;
     profilePicture?: string;
     csrfToken?: string;
+    theme?: AdminTheme;
 }
 
 export type ApiSelfResp = ApiAuthErrorResp | ReactAuthDataType;

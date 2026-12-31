@@ -33,7 +33,7 @@ export default function DrilldownResourcesSubcard({ resKicks }: DrilldownResourc
     }
 
     return (
-        <div className="px-4 py-4 flex flex-wrap justify-evenly gap-4 text-muted-foreground">
+        <div className="px-4 py-4 flex flex-wrap justify-evenly gap-4 text-muted">
             {resources.map(([resName, resData]) => (
                 <div
                     key={resName}

@@ -88,7 +88,7 @@ export default function PromptDialog() {
                                     }}
                                     variant="outline"
                                 >
-                                    <span className="sm:hidden mr-auto text-muted-foreground">Suggestion:</span>
+                                    <span className="sm:hidden mr-auto text-muted">Suggestion:</span>
                                     {suggestion}
                                 </Button>
                             ))}
@@ -104,7 +104,7 @@ export default function PromptDialog() {
                                     >
                                         This kick is a punishment.
                                     </label>
-                                    <p className="text-sm text-muted-foreground">
+                                    <p className="text-sm text-muted">
                                         Show in the player history as a sanction.
                                     </p>
                                 </div>

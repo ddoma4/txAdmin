@@ -14,6 +14,7 @@
  * // result = { name: "test" }
  * ```
  */
+//@ts-ignore - has no types
 import parseJsonError from 'json-parse-even-better-errors';
 import { jsonrepair } from 'jsonrepair';
 

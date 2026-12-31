@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangleIcon, GavelIcon } from 'lucide-react';
+import { AlertTriangleIcon, GavelIcon } from "@/components/icons";
 import PageCalloutRow, { PageCalloutProps } from '@/components/PageCalloutRow';
 import {
     HistorySearchBox,

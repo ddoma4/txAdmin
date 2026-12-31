@@ -87,7 +87,7 @@ function ChangePasswordTab() {
                 {authData.isTempPassword ? (<p className="text-sm text-warning-inline">
                     Your account has a temporary password that needs to be changed before you can use this web panel. <br />
                     <strong>Make sure to take note of your new password before saving.</strong>
-                </p>) : (<p className="text-sm text-muted-foreground">
+                </p>) : (<p className="text-sm text-muted">
                     You can use your password to login to the txAdmin inferface even without using the Cfx.re login button.
                 </p>)}
                 <div className="space-y-3 pt-2 pb-6">
@@ -248,7 +248,7 @@ function ChangeIdentifiersTab() {
     return (
         <TabsContent value="identifiers" tabIndex={undefined}>
             <form onSubmit={handleSubmit}>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted">
                     The identifiers are optional for accessing the <strong>Web Panel</strong> but required for you to be able to use the <strong>In Game Menu</strong> and the <strong>Discord Bot</strong>. <br />
                     <strong>It is recommended that you configure at least one.</strong>
                 </p>
@@ -270,7 +270,7 @@ function ChangeIdentifiersTab() {
                                 setError('');
                             }}
                         />
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-muted">
                             Your identifier can be found by clicking in your name in the playerlist and going to the IDs page. <br />
                             You can also type in your <TxAnchor href="https://forum.cfx.re/">forum.cfx.re</TxAnchor> username and it will be converted automatically. <br />
                             This is required if you want to login using the Cfx.re button.
@@ -292,7 +292,7 @@ function ChangeIdentifiersTab() {
                                 setError('');
                             }}
                         />
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-muted">
                             You can get your Discord User ID by following <TxAnchor href="https://support.discordapp.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID">this guide</TxAnchor>. <br />
                             This is required if you want to use the Discord Bot slash commands.
                         </p>

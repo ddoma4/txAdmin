@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { SendIcon, DownloadIcon, HelpCircleIcon, AlertCircleIcon, DeleteIcon, CommandIcon, SquareTerminalIcon, Loader2Icon } from "lucide-react";
+import { SendIcon, DownloadIcon, HelpCircleIcon, AlertCircleIcon, DeleteIcon, CommandIcon, SquareTerminalIcon, Loader2Icon } from "@/components/icons";
 import { advancedCommands } from "@shared/advancedCommands";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import JsonCodeBlock from "@/components/JsonCodeBlock";
@@ -40,14 +40,14 @@ function HelpPopover({ onCommandClick }: { onCommandClick: (c: string) => void }
             <PopoverContent className="w-[100vw] xs:w-[500px] p-0" align="end">
                 <div className="p-4 border-b">
                     <h3 className="font-semibold">Available Commands</h3>
-                    <p className="text-sm text-muted-foreground">Click a command to autofill it</p>
+                    <p className="text-sm text-muted">Click a command to autofill it</p>
                 </div>
                 <ScrollArea className="h-[500px]">
                     <div className="p-4 space-y-3">
                         {advancedCommands.map((cmd) => (
                             <button
                                 key={cmd.name}
-                                className="w-full text-left p-3 rounded-lg border bg-black/5 border-transparent hover:border-border transition-all"
+                                className="w-full text-left p-3 rounded-lg border bg-surface-secondary border-transparent hover:border-border transition-all"
                                 onClick={() => handleCommandClick(cmd.name)}
                             >
                                 <div className="space-y-2">
@@ -61,7 +61,7 @@ function HelpPopover({ onCommandClick }: { onCommandClick: (c: string) => void }
                                             </Badge>
                                         ))}
                                     </div>
-                                    <p className="text-xs text-muted-foreground leading-relaxed">
+                                    <p className="text-xs text-muted leading-relaxed">
                                         {cmd.desc}
                                     </p>
                                 </div>
@@ -75,7 +75,7 @@ function HelpPopover({ onCommandClick }: { onCommandClick: (c: string) => void }
 }
 
 
-function OutputArea({ output }: { output: RunAdvancedCommandRespSuccess | null }) {
+function OutputArea({ output }: { output: RunAdvancedCommandResp | null }) {
     return (
         <div className="pt-4">
             {output ? (
@@ -86,16 +86,16 @@ function OutputArea({ output }: { output: RunAdvancedCommandRespSuccess | null }
                         <AlertDescription>{output.error}</AlertDescription>
                     </Alert>
                 ) : output.type === 'md' ? (
-                    <div className="bg-muted/40 p-4 rounded-md">
+                    <div className="bg-surface-secondary/40 p-4 rounded-md">
                         <MarkdownProse md={output.data} className="max-w-none" />
                     </div>
                 ) : (
-                    <div className="bg-muted/40 p-4 rounded-md">
+                    <div className="bg-surface-secondary/40 p-4 rounded-md">
                         <JsonCodeBlock value={output.data} />
                     </div>
                 )
             ) : (
-                <p className="text-muted-foreground opacity-50">
+                <p className="text-muted opacity-50">
                     No output yet. Run a command to see the the output here.
                 </p>
             )}
@@ -105,7 +105,7 @@ function OutputArea({ output }: { output: RunAdvancedCommandRespSuccess | null }
 
 export default function AdvancedPage() {
     const inputRef = useRef<HTMLInputElement>(null);
-    const [output, setOutput] = useState<RunAdvancedCommandRespSuccess | null>(null);
+    const [output, setOutput] = useState<RunAdvancedCommandResp | null>(null);
     const [isLoading, setIsLoading] = useState(false);
 
     const runCommandApi = useBackendApi<RunAdvancedCommandResp, RunAdvancedCommandReq>({
@@ -168,7 +168,7 @@ export default function AdvancedPage() {
                     <CardHeader>
                         <CardTitle className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                                <CommandIcon className="size-6 text-muted-foreground" />
+                                <CommandIcon className="size-6 text-muted" />
                                 Advanced Commands
                             </div>
                             <HelpPopover onCommandClick={(c) => {
@@ -200,7 +200,7 @@ export default function AdvancedPage() {
                 {/* Warning Card - appears first when wrapped */}
                 <Alert
                     variant="default"
-                    className="max-2xl:w-full mx-auto 2xl:w-auto 2xl:flex-shrink-0  2xl:max-w-sm relative bg-warning-hint border-warning dark:opacity-75"
+                    className="max-2xl:w-full mx-auto 2xl:w-auto 2xl:shrink-0  2xl:max-w-sm relative bg-warning-hint border-warning dark:opacity-75"
                 >
                     <AlertCircleIcon className="h-4 w-4" />
                     <AlertTitle>Caution</AlertTitle>
@@ -214,7 +214,7 @@ export default function AdvancedPage() {
             <div className="flex-1">
                 <div className="flex items-center justify-between pb-3 border-b">
                     <div className="flex items-center gap-2">
-                        <SquareTerminalIcon className="size-6 text-muted-foreground" />
+                        <SquareTerminalIcon className="size-6 text-muted" />
                         <h2 className="text-lg font-semibold">Output</h2>
                     </div>
                     <div className="flex gap-2">

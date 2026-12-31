@@ -3,28 +3,28 @@ import { Button } from "@/components/ui/button";
 import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2, LogInIcon } from "lucide-react";
+import { Loader2, LogInIcon } from "@/components/icons";
 import { ApiOauthRedirectResp, ApiVerifyPasswordReq, ApiVerifyPasswordResp } from '@shared/authApiTypes';
 import { useAuth } from '@/hooks/auth';
 import './cfxreLoginButton.css';
 import { useLocation } from "wouter";
 import { fetchWithTimeout } from '@/hooks/fetch';
 import { processFetchError } from './errors';
-import { ServerGlowIcon } from '@/components/serverIcon';
+import { LargeServerIcon } from '@/components/serverIcon';
 import { LocalStorageKey } from '@/lib/localStorage';
 
 
 function HeaderNoServer() {
     return (
         <div className="text-center">
-            <div className="text-xl xs:text-2xl text-primary/85 font-semibold line-clamp-1">
+            <div className="text-xl xs:text-2xl text-foreground/85 font-semibold line-clamp-1">
                 {/* Server Unconfigured */}
                 {/* Unconfigured Server */}
                 {/* Server Not Configured */}
                 {/* Server Not Yet Configured */}
                 Welcome to txAdmin!
             </div>
-            <div className="text-sm xs:text-base font-normal tracking-wide text-muted-foreground">
+            <div className="text-sm xs:text-base font-normal tracking-wide text-muted">
                 {/* please login to set it up */}
                 {/* login to configure it */}
                 please login to continue
@@ -39,7 +39,7 @@ function HeaderServerInfo() {
         return <HeaderNoServer />;
     }
     return (<>
-        <ServerGlowIcon
+        <LargeServerIcon
             iconFilename={server.icon}
             serverName={server.name}
             gameName={server.game}
@@ -48,7 +48,7 @@ function HeaderServerInfo() {
             <div className="text-xl xs:text-2xl font-semibold line-clamp-1">
                 {server.name}
             </div>
-            <div className="text-sm xs:text-base text-muted-foreground">
+            <div className="text-sm xs:text-base text-muted">
                 Login to continue
             </div>
         </div>
@@ -219,9 +219,9 @@ export default function Login() {
                 {/* Buttons */}
                 <Button variant='outline' disabled={isFetching}>
                     {isFetching ? (
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                        <LogInIcon className="inline mr-2 h-4 w-4" />
+                        <LogInIcon className="h-4 w-4" />
                     )} Login
                 </Button>
                 <Button
@@ -231,9 +231,9 @@ export default function Login() {
                     onClick={handleRedirect}
                 >
                     {isFetching ? (
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                        <LogInIcon className="inline mr-2 h-4 w-4" />
+                        <LogInIcon className="h-4 w-4" />
                     )} Login with Cfx.re
                 </Button>
             </CardContent>

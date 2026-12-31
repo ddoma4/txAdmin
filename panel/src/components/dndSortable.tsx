@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { GripVerticalIcon } from "lucide-react";
+import { GripVerticalIcon } from "@/components/icons";
 import {
     DndContext,
     closestCenter,
@@ -56,10 +56,10 @@ export function DndSortableItem({ id, disabled, className, children }: DndSortab
                 {...listeners}
                 title="Drag to reorder"
                 className={cn(
-                    "text-muted-foreground my-auto",
+                    "text-muted my-auto",
                     disabled
                         ? "cursor-not-allowed opacity-50"
-                        : "cursor-grab hover:text-primary hover:scale-110"
+                        : "cursor-grab hover:text-foreground hover:scale-110"
                 )}
             >
                 <GripVerticalIcon className="size-6" />

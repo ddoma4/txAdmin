@@ -3,18 +3,21 @@ import { AuthedCtx } from '@modules/WebServer/ctxTypes';
 import consoleFactory from '@lib/console';
 const console = consoleFactory(modulename);
 
+//Permissions that are shown with a warning
+const dangerousPerms = ['all_permissions', 'manage.admins', 'console.write', 'settings.write'];
+
 
 /**
- * Returns the output page containing the admins.
+ * Returns the admins, and the permissions that can be given to them.
  */
 export default async function AdminManagerPage(ctx: AuthedCtx) {
     //Check permission
     if (!ctx.admin.hasPermission('manage.admins')) {
-        return ctx.utils.renderMessage('You don\'t have permission to view this page.');
+        return ctx.send({ error: 'You don\'t have permission to view this page.' });
     }
 
     //Prepare admin array
-    const admins = txCore.adminStore.getAdminsList().map((admin) => {
+    const admins = txCore.adminStore.getAdminsList().map((admin: any) => {
         let perms;
         if (admin.master == true) {
             perms = 'master account';
@@ -39,19 +42,22 @@ export default async function AdminManagerPage(ctx: AuthedCtx) {
         return {
             name: admin.name,
             identifiers,
-            perms: perms,
+            perms,
+            permissions: admin.permissions as string[],
+            citizenfxId: admin.providers.citizenfx?.id ?? '',
+            discordId: admin.providers.discord?.id ?? '',
             isSelf,
             disableEdit: !ctx.admin.isMaster && admin.master,
             disableDelete: (admin.master || isSelf),
         };
     });
 
-    //Set render data
-    const renderData = {
-        headerTitle: 'Admin Manager',
+    return ctx.send({
         admins,
-    };
-
-    //Give output
-    return ctx.utils.render('main/adminManager', renderData);
+        permissions: Object.entries(txCore.adminStore.getPermissionsList()).map(([id, label]) => ({
+            id,
+            label: label as string,
+            isDangerous: dangerousPerms.includes(id),
+        })),
+    });
 };

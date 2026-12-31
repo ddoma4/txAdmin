@@ -1,70 +1,43 @@
-import { cn } from "@/lib/utils";
-import { Switch } from "./ui/switch";
-import { cva, VariantProps } from "class-variance-authority";
-import { forwardRef } from 'react';
+import { Switch, type SwitchProps } from "./ui/switch";
 
-const switchVariants = cva(
-    'peer',
-    {
-        variants: {
-            variant: {
-                default: "",
-                checkedGreen: "data-[state=unchecked]:bg-input data-[state=checked]:bg-success",
-                checkedYellow: "data-[state=unchecked]:bg-input data-[state=checked]:bg-warning",
-                checkedRed: "data-[state=unchecked]:bg-input data-[state=checked]:bg-destructive",
-                uncheckedGreen: "data-[state=unchecked]:bg-success data-[state=checked]:bg-input",
-                uncheckedYellow: "data-[state=unchecked]:bg-warning data-[state=checked]:bg-input",
-                uncheckedRed: "data-[state=unchecked]:bg-destructive data-[state=checked]:bg-input",
-                redGreen: "data-[state=unchecked]:bg-destructive data-[state=checked]:bg-success",
-                greenRed: "data-[state=unchecked]:bg-success data-[state=checked]:bg-destructive",
-            },
-        },
-        defaultVariants: {
-            variant: "default",
-        },
-    }
-);
+//The colors that differ from the ones of HeroUI: [when checked, when unchecked]
+const variants = {
+    default: [undefined, undefined],
+    checkedGreen: ['--success', undefined],
+    checkedYellow: ['--warning', undefined],
+    checkedRed: ['--danger', undefined],
+    uncheckedGreen: ['--default', '--success'],
+    uncheckedYellow: ['--default', '--warning'],
+    uncheckedRed: ['--default', '--danger'],
+    redGreen: ['--success', '--danger'],
+    greenRed: ['--danger', '--success'],
+} as const;
 
-
-type SwitchTextProps = Omit<Parameters<typeof Switch>[0], 'children'> & {
+type SwitchTextProps = Omit<SwitchProps, 'children' | 'style'> & {
     checkedLabel: string;
     uncheckedLabel: string;
-    className?: string;
-    variant?: VariantProps<typeof switchVariants>['variant'];
+    variant?: keyof typeof variants;
 };
 
-const SwitchText = forwardRef<
-    React.ElementRef<typeof Switch>,
-    SwitchTextProps
->(({
-    id,
-    checkedLabel,
-    uncheckedLabel,
-    variant,
-    className,
-    ...props
-}, ref) => {
+export default function SwitchText({ checkedLabel, uncheckedLabel, variant = 'default', ...props }: SwitchTextProps) {
+    const [checked, unchecked] = variants[variant];
     return (
-        <div className="flex items-center space-x-2">
-            <Switch
-                id={id}
-                className={cn(
-                    className,
-                    switchVariants({ variant })
-                )}
-                ref={ref}
-                {...props}
-            />
-            <div className="text-sm font-medium leading-none tracking-wide text-muted-foreground select-none hidden peer-data-[state=checked]:inline">
-                {checkedLabel}
-            </div>
-            <div className="text-sm font-medium leading-none tracking-wide text-muted-foreground select-none hidden peer-data-[state=unchecked]:inline">
-                {uncheckedLabel}
-            </div>
-        </div>
+        <Switch
+            style={{
+                ...(checked && {
+                    '--switch-control-bg-checked': `var(${checked})`,
+                    '--switch-control-bg-checked-hover': `var(${checked}-hover)`,
+                }),
+                ...(unchecked && {
+                    '--switch-control-bg': `var(${unchecked})`,
+                    '--switch-control-bg-hover': `var(${unchecked}-hover)`,
+                }),
+            } as React.CSSProperties}
+            {...props}
+        >
+            <span className="text-sm font-medium leading-none tracking-wide text-muted select-none">
+                {props.checked ? checkedLabel : uncheckedLabel}
+            </span>
+        </Switch>
     )
-});
-
-SwitchText.displayName = 'SwitchText';
-
-export default SwitchText;
+}

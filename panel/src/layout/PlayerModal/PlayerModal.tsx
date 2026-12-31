@@ -1,7 +1,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { setPlayerModalUrlParam, usePlayerModalStateValue } from "@/hooks/playerModal";
-import { InfoIcon, ListIcon, HistoryIcon, GavelIcon } from "lucide-react";
+import { InfoIcon, ListIcon, HistoryIcon, GavelIcon } from "@/components/icons";
 import PlayerInfoTab from "./PlayerInfoTab";
 import { useEffect, useState } from "react";
 import PlayerIdsTab from "./PlayerIdsTab";
@@ -111,7 +111,7 @@ export default function PlayerModal() {
         }
     }
 
-    let pageTitle: JSX.Element;
+    let pageTitle: React.JSX.Element;
     if (modalData) {
         if (modalData.player.netid) {
             pageTitle = <>
@@ -127,7 +127,7 @@ export default function PlayerModal() {
     } else if (modalError) {
         pageTitle = <span className="text-destructive-inline">Error!</span>;
     } else {
-        pageTitle = <span className="text-muted-foreground italic">Loading...</span>;
+        pageTitle = <span className="text-muted italic">Loading...</span>;
     }
 
     return (

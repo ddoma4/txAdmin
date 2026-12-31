@@ -1,7 +1,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useActionModalStateValue } from "@/hooks/actionModal";
-import { EraserIcon, InfoIcon, ListIcon, Trash2Icon, Undo2Icon } from "lucide-react";
+import { EraserIcon, InfoIcon, ListIcon, Trash2Icon, Undo2Icon } from "@/components/icons";
 import { useEffect, useState } from "react";
 import GenericSpinner from "@/components/GenericSpinner";
 import { cn } from "@/lib/utils";
@@ -10,7 +10,6 @@ import { HistoryActionModalResp, HistoryActionModalSuccess } from "@shared/histo
 import ActionIdsTab from "./ActionIdsTab";
 import ActionInfoTab from "./ActionInfoTab";
 import ActionModifyTab from "./ActionModifyTab";
-import ActionDeleteTab from "./ActionDeleteTab";
 import { ModalContent, ModalTabMessage, ModalTabsList, ModalTabWrapper, type ModalTabInfo } from "@/components/modal-tabs";
 
 
@@ -105,7 +104,7 @@ export default function ActionModal() {
         }
     }
 
-    let pageTitle: JSX.Element;
+    let pageTitle: React.JSX.Element;
     if (modalData) {
         const displayName = modalData.action.playerName !== false
             ? <span>{modalData.action.playerName}</span>
@@ -121,12 +120,12 @@ export default function ActionModal() {
                 Warned {displayName}
             </>;
         } else {
-            throw new Error(`Unknown action type: ${modalData.action.type}`);
+            throw new Error(`Unknown action type: ${(modalData.action as any).type}`);
         }
     } else if (modalError) {
         pageTitle = <span className="text-destructive-inline">Error!</span>;
     } else {
-        pageTitle = <span className="text-muted-foreground italic">Loading...</span>;
+        pageTitle = <span className="text-muted italic">Loading...</span>;
     }
 
     return (

@@ -1,7 +1,7 @@
 import { SvRtPerfThreadNamesType } from "@core/modules/Metrics/svRuntime/config";
 import { SvRtNodeMemoryType, SvRtPerfBoundariesType } from "@core/modules/Metrics/svRuntime/perfSchemas";
 import type { ReactAuthDataType } from "./authApiTypes";
-import type { UpdateDataType } from "./otherTypes";
+import type { ServerLogEvent, UpdateDataType } from "./otherTypes";
 import { DiscordBotStatus, TxConfigState, type FxMonitorHealth } from "./enums";
 
 /**
@@ -19,7 +19,7 @@ export type GlobalStatusType = {
         uptime: number;
         health: FxMonitorHealth;
         healthReason: string;
-        whitelist: 'disabled' | 'adminOnly' | 'approvedLicense' | 'discordMember' | 'discordRoles';
+        whitelist: 'disabled' | 'adminOnly' | 'approvedLicense' | 'discordMember' | 'discordRoles' | 'external';
     };
     scheduler: {
         nextRelativeMs: number;
@@ -111,6 +111,7 @@ export type ListenEventsMap = {
     playerlist: (playerlistData: PlayerlistEventType[]) => void;
     updateAuthData: (authData: ReactAuthDataType) => void;
     consoleData: (data: string) => void;
+    logData: (events: ServerLogEvent[]) => void;
     dashboard: (data: DashboardDataEventType) => void;
 
     //Standalone events

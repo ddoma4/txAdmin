@@ -9,14 +9,13 @@ import WarningBar from './WarningBar';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import PromptDialog from '@/components/PromptDialog';
 import TxToaster from '@/components/TxToaster';
+import ThemeDialog from '@/components/ThemeDialog';
 import AccountDialog from './AccountDialog';
 import { useOpenAccountModal } from '@/hooks/dialogs';
 import PlayerModal from './PlayerModal/PlayerModal';
 import { playerModalUrlParam, useOpenPlayerModal } from '@/hooks/playerModal';
 import { navigate as setLocation } from 'wouter/use-browser-location';
 import MainSocket from './MainSocket';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { useToggleTheme } from '@/hooks/theme';
 import { hotkeyEventListener } from '@/lib/hotkeyEventListener';
 import BreakpointDebugger from './BreakpointDebugger';
 import ActionModal from './ActionModal/ActionModal';
@@ -29,7 +28,6 @@ export default function MainShell() {
     const openAccountModal = useOpenAccountModal();
     const openPlayerModal = useOpenPlayerModal();
     const openActionModal = useOpenActionModal();
-    const toggleTheme = useToggleTheme();
 
     //Listener for messages from child iframes (legacy routes) or other sources
     useEventListener('message', (e: TxMessageEvent) => {
@@ -41,8 +39,6 @@ export default function MainShell() {
             openPlayerModal(e.data.ref);
         } else if (e.data.type === 'navigateToPage') {
             setLocation(e.data.href);
-        } else if (e.data.type === 'globalHotkey' && e.data.action === 'toggleLightMode') {
-            toggleTheme();
         }
     });
 
@@ -77,11 +73,10 @@ export default function MainShell() {
     useEventListener('keydown', hotkeyEventListener);
 
     return <>
-        <TooltipProvider delayDuration={300} disableHoverableContent={true}>
             <Header />
             <div className="md:px-3 min-h-full pt-[var(--page-pt)] pb-[var(--page-pb)] w-full max-w-[1920px] mx-auto flex flex-row gap-4">
                 <ServerSidebar />
-                <main className="flex flex-1 min-h-contentvh min-w-[360px]">
+                <main className="flex flex-1 min-h-contentvh min-w-0">
                     <MainRouter />
                 </main>
                 {window.txConsts.isWebInterface && <PlayerlistSidebar />}
@@ -93,6 +88,7 @@ export default function MainShell() {
             <PromptDialog />
             <TxToaster />
             <AccountDialog />
+            <ThemeDialog />
             <PlayerModal />
             <ActionModal />
             <MainSocket />
@@ -102,6 +98,5 @@ export default function MainShell() {
             {/* <div className="fixed inset-0 select-none pointer-events-none z-50">
                 <div className="mx-auto h-[932px] w-[1920px] border-b-[1px] border-red-500/50" />
             </div> */}
-        </TooltipProvider>
     </>;
 }

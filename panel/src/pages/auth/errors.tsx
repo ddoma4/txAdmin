@@ -2,7 +2,7 @@ import InlineCode from "@/components/InlineCode";
 import { Button } from "@/components/ui/button";
 import { CardFooter } from "@/components/ui/card";
 import { ApiOauthCallbackErrorResp } from "@shared/authApiTypes";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon } from "@/components/icons";
 import { Link } from "wouter";
 
 
@@ -74,7 +74,7 @@ export function AuthError({ error }: AuthErrorProps) {
         </ErrorText>
     } else {
         titleNode = 'Unknown Error:';
-        bodyNode = <div className="text-left rounded-sm text-muted-foreground bg-muted p-1">
+        bodyNode = <div className="text-left rounded-sm text-muted bg-surface-secondary p-1">
             <pre className="text-left whitespace-pre-wrap">{JSON.stringify(error, null, 2)}</pre>
         </div>
     }
@@ -88,7 +88,7 @@ export function AuthError({ error }: AuthErrorProps) {
             <CardFooter className="w-full flex justify-center mt-4 pb-0">
                 <Link href={error.returnTo} asChild>
                     <Button className="x">
-                        <ArrowLeftIcon className="inline mr-2 h-4 w-4" />
+                        <ArrowLeftIcon className="h-4 w-4" />
                         Try Again
                     </Button>
                 </Link>

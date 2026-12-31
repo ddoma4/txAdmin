@@ -1,7 +1,7 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Button } from '@/components/ui/button'
 import { Link } from 'wouter'
-import { PencilIcon } from 'lucide-react'
+import { PencilIcon } from "@/components/icons"
 import SwitchText from '@/components/SwitchText'
 import { AdvancedDivider, SettingItem, SettingItemDesc } from '../settingsItems'
 import { AutosizeTextarea, AutosizeTextAreaRef } from "@/components/ui/autosize-textarea"
@@ -105,7 +105,7 @@ export default function ConfigCardBans({ cardCtx, pageCtx }: SettingsCardProps) 
                         variant="secondary"
                         disabled={pageCtx.isReadOnly}
                     >
-                        <PencilIcon className='size-4 mr-1.5 inline-block' /> Edit Ban Templates
+                        <PencilIcon className='size-4 .5 inline-block' /> Edit Ban Templates
                     </Button>
                 </Link>
                 <SettingItemDesc>

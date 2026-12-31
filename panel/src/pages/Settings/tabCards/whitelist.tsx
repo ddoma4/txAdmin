@@ -2,7 +2,7 @@ import { Input } from "@/components/ui/input"
 import TxAnchor from '@/components/TxAnchor'
 import InlineCode from '@/components/InlineCode'
 import { SettingItem, SettingItemDesc, SettingItemWarningLine } from '../settingsItems'
-import { RadioGroup } from "@/components/ui/radio-group"
+import { RadioGroup } from '@heroui/react';
 import BigRadioItem from "@/components/BigRadioItem"
 import { useEffect, useRef, useMemo, useReducer } from "react"
 import { getConfigEmptyState, getConfigAccessors, SettingsCardProps, getPageConfig, configsReducer, getConfigDiff } from "../utils"
@@ -140,11 +140,11 @@ export default function ConfigCardWhitelist({ cardCtx, pageCtx }: SettingsCardPr
             <SettingItem label="Allowlist Mode">
                 <RadioGroup
                     value={states.whitelistMode}
-                    onValueChange={cfg.whitelistMode.state.set as any}
-                    disabled={pageCtx.isReadOnly}
+                    onChange={cfg.whitelistMode.state.set as any}
+                    isDisabled={pageCtx.isReadOnly}
+                    aria-label="Allowlist Mode"
                 >
                     <BigRadioItem
-                        groupValue={states.whitelistMode}
                         value="disabled"
                         title="Disabled"
                         desc={(<>
@@ -152,7 +152,6 @@ export default function ConfigCardWhitelist({ cardCtx, pageCtx }: SettingsCardPr
                         </>)}
                     />
                     <BigRadioItem
-                        groupValue={states.whitelistMode}
                         value="adminOnly"
                         title="Admin-only (maintenance mode)"
                         desc={(<>
@@ -160,7 +159,6 @@ export default function ConfigCardWhitelist({ cardCtx, pageCtx }: SettingsCardPr
                         </>)}
                     />
                     <BigRadioItem
-                        groupValue={states.whitelistMode}
                         value="discordMember"
                         disableReason={
                             !isDiscordBotEnabled
@@ -173,7 +171,6 @@ export default function ConfigCardWhitelist({ cardCtx, pageCtx }: SettingsCardPr
                         </>)}
                     />
                     <BigRadioItem
-                        groupValue={states.whitelistMode}
                         value="discordRoles"
                         disableReason={
                             !isDiscordBotEnabled
@@ -186,7 +183,6 @@ export default function ConfigCardWhitelist({ cardCtx, pageCtx }: SettingsCardPr
                         </>)}
                     />
                     <BigRadioItem
-                        groupValue={states.whitelistMode}
                         value="approvedLicense"
                         title="Approved License"
                         desc={(<>
@@ -194,7 +190,6 @@ export default function ConfigCardWhitelist({ cardCtx, pageCtx }: SettingsCardPr
                         </>)}
                     />
                     <BigRadioItem
-                        groupValue={states.whitelistMode}
                         value="external"
                         title="External Allowlist Resource"
                         // FIXME:NEXT:UPDATE remove

@@ -19,7 +19,7 @@ type ParseResult =
     | { ok: false };
 
 const tokenClass = {
-    bracket: "text-muted-foreground",
+    bracket: "text-muted",
     key: "text-sky-600 dark:text-sky-300",
     string: "text-emerald-600 dark:text-emerald-300",
     number: "text-amber-600 dark:text-amber-300",

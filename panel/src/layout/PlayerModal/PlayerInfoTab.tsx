@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { msToDuration, tsToLocaleDateTimeString } from "@/lib/dateTime";
 import { GenericApiOkResp } from "@shared/genericApiTypes";
 import { PlayerModalPlayerData } from "@shared/playerApiTypes";
-import { ShieldAlertIcon } from "lucide-react";
+import { ShieldAlertIcon } from "@/components/icons";
 import { useMemo, useRef, useState } from "react";
 import { ModalTabInner } from "@/components/modal-tabs";
 
@@ -82,7 +82,7 @@ function PlayerNotesBox({ playerRef, player, refreshModalData }: PlayerNotesBoxP
 
     return <>
         <Label htmlFor="playerNotes">
-            Notes: <span className="text-muted-foreground">{notesLogText}</span>
+            Notes: <span className="text-muted">{notesLogText}</span>
         </Label>
         <Textarea
             ref={textAreaRef}
@@ -200,35 +200,35 @@ export default function PlayerInfoTab({ playerRef, player, serverTime, tsFetch, 
     return (
         <ModalTabInner>
             {playerBannedText ? (
-                <div className="w-full p-2 pr-3 mb-1 flex items-center justify-between space-x-4 rounded-lg border shadow-lg transition-all text-black/75 dark:text-white/90 border-warning/70 bg-warning-hint">
-                    <div className="flex-shrink-0 flex flex-col gap-2 items-center">
+                <div className="w-full p-2 pr-3 mb-1 flex items-center justify-between space-x-4 rounded-lg border shadow-lg transition-all text-foreground border-warning/70 bg-warning-hint">
+                    <div className="shrink-0 flex flex-col gap-2 items-center">
                         <ShieldAlertIcon className="size-5 text-warning" />
                     </div>
-                    <div className="flex-grow text-sm font-medium">
+                    <div className="grow text-sm font-medium">
                         {playerBannedText}
                     </div>
                 </div>
             ) : null}
             <dl className="pb-2">
                 {player.isConnected && <div className="py-0.5 grid grid-cols-3 gap-4 px-0">
-                    <dt className="text-sm font-medium leading-6 text-muted-foreground">Session Time</dt>
+                    <dt className="text-sm font-medium leading-6 text-muted">Session Time</dt>
                     <dd className="text-sm leading-6 col-span-2 mt-0">{sessionTimeText}</dd>
                 </div>}
                 <div className="py-0.5 grid grid-cols-3 gap-4 px-0">
-                    <dt className="text-sm font-medium leading-6 text-muted-foreground">Play Time</dt>
+                    <dt className="text-sm font-medium leading-6 text-muted">Play Time</dt>
                     <dd className="text-sm leading-6 col-span-2 mt-0">{playTimeText}</dd>
                 </div>
                 <div className="py-0.5 grid grid-cols-3 gap-4 px-0">
-                    <dt className="text-sm font-medium leading-6 text-muted-foreground">Join Date</dt>
+                    <dt className="text-sm font-medium leading-6 text-muted">Join Date</dt>
                     <dd className="text-sm leading-6 col-span-2 mt-0">{joinDateText}</dd>
                 </div>
                 {!player.isConnected && <div className="py-0.5 grid grid-cols-3 gap-4 px-0">
-                    <dt className="text-sm font-medium leading-6 text-muted-foreground">Last Connection</dt>
+                    <dt className="text-sm font-medium leading-6 text-muted">Last Connection</dt>
                     <dd className="text-sm leading-6 col-span-2 mt-0">{lastConnectionText}</dd>
                 </div>}
 
                 <div className="py-0.5 grid grid-cols-3 gap-4 px-0">
-                    <dt className="text-sm font-medium leading-6 text-muted-foreground">ID Allowlisted</dt>
+                    <dt className="text-sm font-medium leading-6 text-muted">ID Allowlisted</dt>
                     <dd className="text-sm leading-6 mt-0">{whitelistedText}</dd>
                     <dd className="text-right">
                         <Button
@@ -243,7 +243,7 @@ export default function PlayerInfoTab({ playerRef, player, serverTime, tsFetch, 
                     </dd>
                 </div>
                 <div className="py-0.5 grid grid-cols-3 gap-4 px-0">
-                    <dt className="text-sm font-medium leading-6 text-muted-foreground">Sanctions</dt>
+                    <dt className="text-sm font-medium leading-6 text-muted">Sanctions</dt>
                     <dd className="text-sm leading-6 mt-0 flex flex-wrap gap-2">
                         <LogActionCounter type="Ban" count={banCount} />
                         <LogActionCounter type="Warn" count={warnCount} />

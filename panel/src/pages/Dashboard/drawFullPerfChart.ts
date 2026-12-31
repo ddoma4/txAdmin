@@ -28,7 +28,6 @@ type drawFullPerfChartProps = {
         left: number;
         axis: number;
     };
-    isDarkMode: boolean;
     bucketLabels: string[];
     dataStart: Date;
     dataEnd: Date;
@@ -42,7 +41,6 @@ export default function drawFullPerfChart({
     setRenderError,
     size: { width, height },
     margins,
-    isDarkMode,
     bucketLabels,
     dataStart,
     dataEnd,
@@ -94,7 +92,7 @@ export default function drawFullPerfChart({
         .domain(bucketLabels)
         .range([height - margins.bottom, 0]);
 
-    const histColor = d3.scaleSequential(isDarkMode ? d3.interpolateViridis : d3.interpolateCool)
+    const histColor = d3.scaleSequential(d3.interpolateViridis)
         .domain([0, 1]);
 
 
@@ -176,7 +174,7 @@ export default function drawFullPerfChart({
         //Setup
         isFirstRender && console.time('drawing canvas heatmap');
         ctx.clearRect(0, 0, drawableAreaWidth, drawableAreaHeight);
-        ctx.fillStyle = isDarkMode ? '#281C2B' : '#E4D4FA';
+        ctx.fillStyle = '#281C2B';
         ctx.fillRect(0, 0, drawableAreaWidth, drawableAreaHeight);
         snapshotsDrawn = [];
 

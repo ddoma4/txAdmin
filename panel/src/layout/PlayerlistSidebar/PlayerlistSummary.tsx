@@ -1,6 +1,6 @@
 import { playerCountAtom } from "@/hooks/playerlist";
 import { useAtomValue } from "jotai";
-import { UsersIcon } from "lucide-react";
+import { UsersIcon } from "@/components/icons";
 
 
 export default function PlayerlistSummary() {
@@ -9,8 +9,8 @@ export default function PlayerlistSummary() {
 
     return (
         <div className="w-full flex justify-between items-center">
-            <div className="w-16 h-16 dark:bg-zinc-600/50 bg-zinc-300/75 rounded-full flex items-center justify-center">
-                <UsersIcon className="w-10 h-10 dark:text-zinc-400 text-zinc-500 text-opacity-80 stroke-1" />
+            <div className="w-16 h-16 dark:bg-zinc-600/50 /75 rounded-full flex items-center justify-center">
+                <UsersIcon className="w-10 h-10 dark:text-zinc-400 text-zinc-500  stroke-1" />
             </div>
             <div className="flex flex-col items-end">
                 <div className="text-4xl font-mono font-extralight">{playerCountFormatted}</div>

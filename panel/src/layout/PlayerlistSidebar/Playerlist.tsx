@@ -5,7 +5,7 @@ import { VirtualItem, useVirtualizer } from '@tanstack/react-virtual';
 import { memo, useMemo, useRef, useState } from "react";
 import { PlayerlistPlayerType } from "@shared/socketioTypes";
 import { Input } from "@/components/ui/input";
-import { FilterXIcon, SlidersHorizontalIcon, XIcon } from "lucide-react";
+import { FilterXIcon, SlidersHorizontalIcon, XIcon } from "@/components/icons";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import {
@@ -66,7 +66,7 @@ function PlayerlistFilter({ filterString, setFilterString }: PlayerlistFilterPro
                 />
                 {filterString ? (
                     <button
-                        className="absolute right-2 inset-y-0 text-zinc-500 dark:text-zinc-400 ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
+                        className="absolute right-2 inset-y-0 text-zinc-500 dark:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
                         onClick={() => setFilterString('')}
                     >
                         <XIcon />
@@ -77,71 +77,6 @@ function PlayerlistFilter({ filterString, setFilterString }: PlayerlistFilterPro
                     </div>
                 )}
             </div>
-            {/* <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <button
-                        className={cn(
-                            'h-8 w-8 inline-flex justify-center items-center rounded-md shrink-0',
-                            'ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-                            'border bg-muted shadow-sm',
-                            'hover:bg-primary hover:text-primary-foreground hover:border-primary',
-                        )}
-                    >
-                        <SlidersHorizontalIcon className="h-5" />
-                    </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                    <DropdownMenuLabel>Filter by Tag</DropdownMenuLabel>
-                    <DropdownMenuCheckboxItem
-                        checked={true}
-                        className="cursor-pointer hover:!bg-secondary hover:!text-current focus:!bg-secondary focus:!text-current"
-                    >
-                        <div className="flex justify-around min-w-full">
-                            <span className="grow pr-4">Admin</span>
-                            <TagColor color="#EF4444" />
-                        </div>
-                    </DropdownMenuCheckboxItem>
-                    <DropdownMenuCheckboxItem
-                        checked={true}
-                        className="cursor-pointer hover:!bg-secondary hover:!text-current focus:!bg-secondary focus:!text-current"
-                    >
-                        <div className="flex justify-around min-w-full">
-                            <span className="grow pr-4">Newcomer</span>
-                            <TagColor color="#A3E635" />
-                        </div>
-                    </DropdownMenuCheckboxItem>
-                    <DropdownMenuCheckboxItem
-                        checked={false}
-                        className="cursor-pointer hover:!bg-secondary hover:!text-current focus:!bg-secondary focus:!text-current"
-                    >
-                        <div className="flex justify-around min-w-full">
-                            <span className="grow pr-4">Watch List</span>
-                            <TagColor color="#FB923C" />
-                        </div>
-                    </DropdownMenuCheckboxItem>
-                    <DropdownMenuItem
-                        onClick={undefined}
-                        className="cursor-pointer hover:!bg-secondary hover:!text-current focus:!bg-secondary focus:!text-current"
-                    >
-                        <FilterXIcon className="mr-2 h-4 w-4" />
-                        Clear Filter
-                    </DropdownMenuItem>
-
-                    <DropdownMenuSeparator />
-
-                    <DropdownMenuLabel>Sort by</DropdownMenuLabel>
-                    <DropdownMenuRadioGroup value="id">
-                        <DropdownMenuRadioItem
-                            value="id"
-                            className="cursor-pointer hover:!bg-secondary hover:!text-current focus:!bg-secondary focus:!text-current"
-                        >Join Order</DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem
-                            value="tag"
-                            className="cursor-pointer hover:!bg-secondary hover:!text-current focus:!bg-secondary focus:!text-current"
-                        >Tag Priority</DropdownMenuRadioItem>
-                    </DropdownMenuRadioGroup>
-                </DropdownMenuContent>
-            </DropdownMenu> */}
         </div>
     );
 }
@@ -229,7 +164,7 @@ export default function Playerlist() {
             </div>
             <div
                 className={cn(
-                    'text-center m-6 text-muted-foreground tracking-wider italic',
+                    'text-center m-6 text-muted tracking-wider italic',
                     virtualItems.length ? 'hidden' : 'block'
                 )}
             >

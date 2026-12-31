@@ -1,4 +1,4 @@
-import { CalendarIcon, ChevronRightIcon, SaveIcon, UserIcon } from "lucide-react";
+import { CalendarIcon, ChevronRightIcon, SaveIcon, UserIcon } from "@/components/icons";
 import { ConfigChangelogEntry } from "@shared/otherTypes";
 import { useMemo, useState } from "react";
 import { dateToLocaleDateString, dateToLocaleTimeString, isDateToday, tsToLocaleDateTimeString } from "@/lib/dateTime";
@@ -38,10 +38,10 @@ export function PageHeaderChangelog({ changelogData }: PageHeaderChangelogProps)
     const placeholder = Array.isArray(changelogData) ? 'No changes yet' : 'loading...';
 
     return (<>
-        <div className='flex xs:flex-col max-xs:items-center max-xs:gap-2 max-xs:w-full px-2 py-1 rounded-lg text-muted-foreground group relative'>
+        <div className='flex xs:flex-col max-xs:items-center max-xs:gap-2 max-xs:w-full px-2 py-1 rounded-lg text-muted group relative'>
             {reversedChangelog?.length ? (
                 <div
-                    className="absolute inset-0 flex items-center justify-center rounded-[inherit] bg-card opacity-0 border group-hover:opacity-100 transition-opacity text-primary group-active:bg-primary group-active:text-primary-foreground group-active:border-none select-none cursor-pointer"
+                    className="absolute inset-0 flex items-center justify-center rounded-[inherit] bg-card opacity-0 border group-hover:opacity-100 transition-opacity text-foreground group-active:bg-primary group-active:text-primary-foreground group-active:border-none select-none cursor-pointer"
                     onClick={handleOpenChangelog}
                 >
                     View Changelog
@@ -77,13 +77,13 @@ export function PageHeaderChangelog({ changelogData }: PageHeaderChangelogProps)
 
 function ChangelogEntry({ entry }: { entry: ConfigChangelogEntry }) {
     return (
-        <div className='flex flex-col gap-2 px-3 py-2 rounded-md border odd:bg-card/75'>
+        <div className='flex flex-col gap-2 px-3 py-2 rounded-md border odd:bg-card'>
             <div className="flex justify-between items-center">
                 <div className='font-semibold text-accent'>
                     <UserIcon className='size-5 mr-2 inline-block align-text-bottom opacity-65' />
                     {entry.author}
                 </div>
-                <div className='text-sm text-muted-foreground'>
+                <div className='text-sm text-muted'>
                     {tsToLocaleDateTimeString(entry.ts, 'short', 'short')}
                 </div>
             </div>
@@ -142,7 +142,7 @@ export function PageHeader(props: PageHeaderProps) {
     return (
         <header className='border-b mb-4'>
             <div className='xbg-blue-700 max-xs:pb-2 xs:min-h-16 flex max-xs:flex-col gap-2 xs:gap-4 max-xs:items-start justify-between items-center px-4 py-2'>
-                <ol className='xbg-green-500 flex flex-wrap items-center gap-1 sm:gap-2.5 text-2xl text-muted-foreground leading-none'>
+                <ol className='xbg-green-500 flex flex-wrap items-center gap-1 sm:gap-2.5 text-2xl text-muted leading-none'>
                     <span className='opacity-75'>{props.icon}</span>
                     {titleNodes}
                 </ol>

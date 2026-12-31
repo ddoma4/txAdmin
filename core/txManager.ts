@@ -95,7 +95,7 @@ export default class TxManager {
             const module = txCore[moduleName as keyof typeof txCore] as GenericTxModuleInstance;
             if (Array.isArray(module.timers)) {
                 for (const interval of module.timers) {
-                    clearInterval(interval);
+                    clearInterval(interval as NodeJS.Timeout);
                 }
             }
         }

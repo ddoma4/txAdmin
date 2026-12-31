@@ -1,4 +1,4 @@
-import { BoxIcon, FolderOpenIcon, ShapesIcon, SkullIcon } from "lucide-react";
+import { BoxIcon, FolderOpenIcon, ShapesIcon, SkullIcon } from "@/components/icons";
 import { memo, useState } from "react";
 import type { PlayerDropsApiSuccessResp } from "@shared/otherTypes";
 import { cn } from "@/lib/utils";
@@ -17,20 +17,20 @@ import { DynamicNewItem } from "@/components/DynamicNewBadge";
 export function DrilldownCardLoading({ isError }: { isError?: boolean }) {
     return (
         <div className="space-y-1">
-            <div className="text-center space-x-2 text-sm text-muted-foreground">
+            <div className="text-center space-x-2 text-sm text-muted">
                 <span>Loading...</span>
             </div>
             <div className="pb-2 md:rounded-xl border bg-cardx shadow-sm flex flex-col">
-                <div className="flex flex-col flex-shrink px-1 sm:px-4 py-2 space-y-4 border-b md:rounded-t-[inherit] bg-secondary/35">
+                <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-b md:rounded-t-[inherit] bg-secondary/35">
                     <div className="flex items-center space-x-2">
                         <div className='hidden xs:block'><FolderOpenIcon className="size-4" /></div>
                         <h2 className="font-mono text-sm">Overview</h2>
                     </div>
                 </div>
-                <div className="px-4 py-2 flex flex-wrap justify-evenly gap-4 text-muted-foreground">
+                <div className="px-4 py-2 flex flex-wrap justify-evenly gap-4 text-muted">
                     <PlayerDropsLoadingSpinner isError={isError} />
                 </div>
-                <div className="flex flex-col flex-shrink px-1 sm:px-4 py-2 space-y-4 border-t border-b bg-secondary/35">
+                <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-b bg-secondary/35">
                     <div className="flex items-center space-x-2">
                         <div className='hidden xs:block'><ShapesIcon className="size-4" /></div>
                         <h2 className="font-mono text-sm">Environment Changes</h2>
@@ -39,7 +39,7 @@ export function DrilldownCardLoading({ isError }: { isError?: boolean }) {
                 <div className="px-4 pt-2 pb-4">
                     <PlayerDropsLoadingSpinner isError={isError} />
                 </div>
-                <div className="flex flex-col flex-shrink px-1 sm:px-4 py-2 space-y-4 border-t border-b bg-secondary/35">
+                <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-b bg-secondary/35">
                     <div className="flex items-center space-x-2">
                         <div className='hidden xs:block'><SkullIcon className="size-4" /></div>
                         <h2 className="font-mono text-sm">Crash Reasons</h2>
@@ -83,14 +83,14 @@ const DrilldownCardInner = function DrilldownCard({
     return (
         <div className="space-y-1">
             <div className={cn(
-                "text-center space-x-2 text-sm text-muted-foreground",
-                rangeSelected && 'font-semibold text-primary'
+                "text-center space-x-2 text-sm text-muted",
+                rangeSelected && 'font-semibold text-foreground'
             )}>
                 <span>Period from <InlineCode title={windowStartDate.toISOString()}>{windowStartStr}</InlineCode> to <InlineCode title={windowEndDate.toISOString()}>{windowEndStr}</InlineCode>.</span>
             </div>
             <div className="md:rounded-xl border shadow-sm flex flex-col">
                 <div className="rounded-t-[inherit]">
-                    <div className="flex flex-col flex-shrink px-1 sm:px-4 py-2 space-y-4 border-b rounded-t-[inherit] bg-secondary/35">
+                    <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-b rounded-t-[inherit] bg-secondary/35">
                         <div className="flex items-center space-x-2">
                             <div className='hidden xs:block'><FolderOpenIcon className="size-4" /></div>
                             <h2 className="font-mono text-sm">Period Overview</h2>
@@ -100,7 +100,7 @@ const DrilldownCardInner = function DrilldownCard({
                 </div>
 
                 <div className="pb-4">
-                    <div className="flex flex-col flex-shrink px-1 sm:px-4 py-2 space-y-4 border-t border-b bg-secondary/35">
+                    <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-b bg-secondary/35">
                         <div className="flex items-center space-x-2">
                             <div className='hidden xs:block'><BoxIcon className="size-4" /></div>
                             <h2 className="font-mono text-sm">Resource Kicks</h2>
@@ -110,7 +110,7 @@ const DrilldownCardInner = function DrilldownCard({
                 </div>
 
                 <div className="pb-4">
-                    <div className="flex flex-col flex-shrink px-1 sm:px-4 py-2 space-y-4 border-t border-b bg-secondary/35">
+                    <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-b bg-secondary/35">
                         <div className="flex items-center space-x-2">
                             <div className='hidden xs:block'><ShapesIcon className="size-4" /></div>
                             <h2 className="font-mono text-sm">Environment Changes</h2>
@@ -123,7 +123,7 @@ const DrilldownCardInner = function DrilldownCard({
                 </div>
 
                 <div className="">
-                    <div className="flex flex-row items-center justify-between flex-shrink px-1 sm:px-4 border-t border-b bg-secondary/35">
+                    <div className="flex flex-row items-center justify-between shrink px-1 sm:px-4 border-t border-b bg-secondary/35">
                         <div className="flex items-center py-2 space-x-2">
                             <div className='hidden xs:block'><SkullIcon className="size-4" /></div>
                             <h2 className="font-mono text-sm">Crash Reasons</h2>

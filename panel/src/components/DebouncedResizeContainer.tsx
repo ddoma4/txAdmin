@@ -1,6 +1,6 @@
 import { debounce } from 'throttle-debounce';
 import { useRef, useEffect, useCallback, memo } from 'react';
-import { Loader2Icon } from 'lucide-react';
+import { Loader2Icon } from "@/components/icons";
 
 type SizeType = {
     width: number;
@@ -77,7 +77,7 @@ function DebouncedResizeContainerInner({
                 ref={loaderRef}
                 className="absolute inset-0 flex items-center justify-center"
             >
-                <Loader2Icon className="animate-spin size-16 text-muted-foreground" />
+                <Loader2Icon className="animate-spin size-16 text-muted" />
             </div>
             <div
                 className="absolute inset-0"

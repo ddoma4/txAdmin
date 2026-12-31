@@ -2,7 +2,7 @@ import { useState } from "react";
 import useSWR from "swr";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { setUrlHash as setUrlHashOriginal } from "@/lib/navigation";
-import { Settings2Icon } from "lucide-react";
+import { Settings2Icon } from "@/components/icons";
 
 import { ApiTimeout, useBackendApi } from "@/hooks/fetch";
 import { useOpenConfirmDialog } from "@/hooks/dialogs";
@@ -19,7 +19,6 @@ import ConfigCardGameMenu from "./tabCards/gameMenu";
 import ConfigCardGameNotifications from "./tabCards/gameNotifications";
 import ConfigCardGeneral from "./tabCards/general";
 import ConfigCardWhitelist from "./tabCards/whitelist";
-import SettingsCardTemplate from "./tabCards/_template";
 import SettingsCardBlank from "./tabCards/_blank";
 import { PageHeader, PageHeaderChangelog } from "@/components/page-header";
 
@@ -230,12 +229,12 @@ export default function SettingsPage() {
                             <TabsTrigger
                                 key={tab.ctx.tabId}
                                 value={tab.ctx.tabId}
-                                className="hover:text-primary"
+                                className="hover:text-foreground"
                             >
                                 {/* FIXME:NEXT:UPDATE remove */}
                                 {tab.ctx.tabName === 'Whitelist' ? 'Allowlist' : tab.ctx.tabName}
 
-                                {/* <TriangleAlertIcon className="inline-block size-4 mt-0.5 ml-1 text-destructive self-center" /> */}
+                                {/* <TriangleAlertIcon className="inline-block size-4 mt-0.5 text-destructive self-center" /> */}
                                 {/* <DynamicNewBadge size='xs' featName="ignore" /> */}
                             </TabsTrigger>
                         ))}

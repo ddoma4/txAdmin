@@ -7,7 +7,7 @@ import { useGlobalStatus } from '@/hooks/status';
 import { useBackendApi } from '@/hooks/fetch';
 import { cn } from '@/lib/utils';
 import { msToDuration } from '@/lib/dateTime';
-import { PenLineIcon, PlayCircleIcon, PlusCircleIcon, XCircleIcon } from 'lucide-react';
+import { PenLineIcon, PlayCircleIcon, PlusCircleIcon, XCircleIcon } from "@/components/icons";
 import { useAdminPerms } from '@/hooks/auth';
 
 //Prompt props
@@ -78,14 +78,14 @@ export default function ServerSchedule() {
             <h2 className="mb-1 text-lg font-semibold tracking-tight">
                 Next Restart:
             </h2>
-            <span className='font-light text-muted-foreground italic'>loading...</span>
+            <span className='font-light text-muted italic'>loading...</span>
         </div>
     }
 
     //Processing status
     const { scheduler } = globalStatus;
     let nextScheduledText = 'nothing scheduled';
-    let nextScheduledClasses = 'text-muted-foreground italic';
+    let nextScheduledClasses = 'text-muted italic';
     let disableAddEditBtn = false;
     let showCancelBtn = false;
     let showEnableBtn = false;
@@ -102,7 +102,7 @@ export default function ServerSchedule() {
         }
 
         if (scheduler.nextSkip) {
-            nextScheduledClasses = 'text-muted-foreground line-through';
+            nextScheduledClasses = 'text-muted line-through';
             if (!isLessThanMinute) {
                 showEnableBtn = true;
             }
@@ -175,43 +175,43 @@ export default function ServerSchedule() {
                 <Button
                     size='xs'
                     variant='ghost'
-                    className='flex-grow bg-muted border shadow'
+                    className='grow bg-surface-secondary border shadow'
                     disabled={!hasSchedulePerms || disableAddEditBtn}
                     onClick={handleEdit}
                 >
-                    <PenLineIcon className='h-4 w-4 mr-1' /> Edit
+                    <PenLineIcon className='h-4 w-4 ' /> Edit
                 </Button>
             ) : (
                 <Button
                     size='xs'
                     variant='ghost'
-                    className='flex-grow bg-muted border shadow'
+                    className='grow bg-surface-secondary border shadow'
                     disabled={!hasSchedulePerms || disableAddEditBtn}
                     onClick={handleAddSchedule}
                 >
-                    <PlusCircleIcon className='h-4 w-4 mr-1' /> Schedule Restart
+                    <PlusCircleIcon className='h-4 w-4 ' /> Schedule Restart
                 </Button>
             )}
             {showCancelBtn && (
                 <Button
                     size='xs'
                     variant='ghost'
-                    className='flex-grow bg-muted border shadow'
+                    className='grow bg-surface-secondary border shadow'
                     onClick={handleCancel}
                     disabled={!hasSchedulePerms}
                 >
-                    <XCircleIcon className='h-4 w-4 mr-1' /> Cancel
+                    <XCircleIcon className='h-4 w-4 ' /> Cancel
                 </Button>
             )}
             {showEnableBtn && (
                 <Button
                     size='xs'
                     variant='ghost'
-                    className='flex-grow bg-muted border'
+                    className='grow bg-surface-secondary border'
                     onClick={handleEnable}
                     disabled={!hasSchedulePerms}
                 >
-                    <PlayCircleIcon className='h-4 w-4 mr-1' /> Enable
+                    <PlayCircleIcon className='h-4 w-4 ' /> Enable
                 </Button>
             )}
         </div>

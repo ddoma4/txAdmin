@@ -3,7 +3,7 @@ import type { DatabaseActionType } from "../../../../core/modules/Database/datab
 import { Button } from "@/components/ui/button";
 import { GenericApiOkResp } from "@shared/genericApiTypes";
 import { useAdminPerms } from "@/hooks/auth";
-import { Loader2Icon } from "lucide-react";
+import { Loader2Icon } from "@/components/icons";
 import { useBackendApi } from "@/hooks/fetch";
 import type { ApiRevokeActionReqSchema } from "../../../../core/routes/history/actions";
 
@@ -50,7 +50,7 @@ export default function ActionModifyTab({ action, refreshModalData }: ActionModi
         <div className="flex flex-col gap-4 px-1 mb-1 md:mb-4">
             <div className="space-y-2">
                 <h3 className="text-xl">Revoke {upperCasedType}</h3>
-                <p className="text-muted-foreground text-sm">
+                <p className="text-muted text-sm">
                     This is generally done when the player successfully appeals the {action.type} or the admin regrets issuing it.
                     <ul className="list-disc list-inside pt-1">
                         {action.type === 'ban' && <li>The player will be able to rejoin the server.</li>}

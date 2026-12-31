@@ -77,7 +77,7 @@ const envConfigs = {
  */
 export const parseTxDevEnv = () => {
     //@ts-ignore will be filled below
-    const txDevEnv: TxDevEnvType = {};
+    const txDevEnv: any = {};
     for (const key of Object.keys(envConfigs)) {
         const keyConfig = envConfigs[key as keyof TxDevEnvType];
         const value = process.env[`TXDEV_` + key];

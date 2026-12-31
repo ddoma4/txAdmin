@@ -1,5 +1,4 @@
-import { buttonVariants } from "@/components/ui/button";
-import { VariantProps } from "class-variance-authority";
+import type { ButtonProps } from "@/components/ui/button";
 import { atom, useAtom, useAtomValue, useSetAtom } from "jotai";
 import { atomWithReset } from 'jotai/utils';
 import { ReactElement } from "react";
@@ -21,6 +20,8 @@ export const useAccountModal = () => {
         setAccountModalTab,
     }
 }
+
+export const themeDialogOpenAtom = atom(false);
 
 export const useOpenAccountModal = () => {
     const setAccountModalOpen = useSetAtom(accountModalOpenAtom);
@@ -47,7 +48,7 @@ type ConfirmDialogType = {
     message?: ReactElement | string;
     cancelLabel?: string;
     actionLabel?: string;
-    confirmBtnVariant?: VariantProps<typeof buttonVariants>['variant'];
+    confirmBtnVariant?: ButtonProps['variant'];
     onConfirm: () => void;
     onCancel?: () => void;
 }
@@ -100,7 +101,7 @@ type PromptDialogType = {
     isMultiline?: boolean;
     cancelLabel?: string;
     submitLabel?: string;
-    submitBtnVariant?: VariantProps<typeof buttonVariants>['variant'];
+    submitBtnVariant?: ButtonProps['variant'];
     onSubmit: (input: string) => void;
     onCancel?: () => void;
 }

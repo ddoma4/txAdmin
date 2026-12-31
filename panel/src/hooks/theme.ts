@@ -1,145 +1,41 @@
-import consts from '@shared/consts';
-import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useEffect } from 'react';
+import { useAtomValue, useSetAtom } from 'jotai';
+import { type AdminTheme, DEFAULT_THEME, themeToCssVars } from '@shared/theme';
+import { authDataAtom } from './auth';
+import { useBackendApi } from './fetch';
+import type { GenericApiOkResp } from '@shared/genericApiTypes';
 
 
-/**
- * Constants
- */
-const root = window.document.documentElement;
-const availableCustomThemes = window.txConsts.customThemes.map((theme) => theme.name);
-const customThemesClasses = window.txConsts.customThemes.map((theme) => `theme-${theme.name}`);
-const defaultThemes = ['dark', 'light'];
-const initialAtomValue = availableCustomThemes.find((name) => root.classList.contains(`theme-${name}`))
-    ?? defaultThemes.find((name) => root.classList.contains(name))
-    ?? window.txConsts.defaultTheme;
-
-
-/**
- * Helpers
- */
-const setThemeCookieValue = (value: string) => {
-    document.cookie = `${consts.cookies.theme}=${value};path=/;SameSite=Lax;max-age=31536000;`;
-}
-
-const parseTheme = (themeName: string) => {
-    if (defaultThemes.includes(themeName)) {
-        return {
-            isInvalid: false,
-            isDefault: true,
-            isDarkScheme: themeName === 'dark',
-            lightDarkClass: themeName,
-            customClass: undefined,
-        }
-    } else if (availableCustomThemes.includes(themeName)) {
-        const customTheme = window.txConsts.customThemes.find((theme) => theme.name === themeName);
-        if (customTheme) {
-            const isDarkScheme = customTheme.isDark;
-            return {
-                isInvalid: false,
-                isDefault: false,
-                isDarkScheme,
-                lightDarkClass: isDarkScheme ? 'dark' : 'light',
-                customClass: `theme-${themeName}`,
-            }
-        }
-    }
-
-    console.warn(`Could not find theme'${themeName}', defaulting to dark.`);
-    return {
-        isInvalid: true,
-        isDefault: false,
-        isDarkScheme: true,
-        lightDarkClass: 'dark',
-        customClass: undefined,
+const applyTheme = (theme: AdminTheme) => {
+    for (const [name, value] of Object.entries(themeToCssVars(theme))) {
+        document.documentElement.style.setProperty(name, value);
     }
 }
 
+//Before the first render, so that the page does not start in another color
+applyTheme((window.txConsts.preAuth && window.txConsts.preAuth.theme) || DEFAULT_THEME);
 
 /**
- * Atom
- */
-const themeAtom = atom(initialAtomValue);
-const isDarkModeAtom = atom((get) => {
-    const currTheme = get(themeAtom);
-    return parseTheme(currTheme).isDarkScheme;
-});
-
-//Resetting cookie to a valid value + refreshing expiration
-setThemeCookieValue(initialAtomValue);
-
-
-/**
- * Theme changer
- */
-const applyNewTheme = (oldTheme: string, newTheme: string) => {
-    const { isInvalid, isDefault, isDarkScheme, lightDarkClass, customClass } = parseTheme(newTheme);
-    if (isInvalid) {
-        throw new Error(`invalid theme ${newTheme}`);
-    }
-
-    //Applying classes
-    root.classList.remove(...defaultThemes, ...customThemesClasses);
-    root.classList.add(lightDarkClass);
-    if (customClass) {
-        root.classList.add(customClass);
-    }
-
-    //Changing iframe theme
-    const iframeBody = (document.getElementById('legacyPageIframe') as HTMLObjectElement)?.contentDocument?.body;
-    if (iframeBody) {
-        if (isDarkScheme) {
-            iframeBody.classList.add('theme--dark');
-        } else {
-            iframeBody.classList.remove('theme--dark');
-        }
-    }
-
-    setThemeCookieValue(newTheme);
-    console.log(`Changed theme from '${oldTheme}' to '${newTheme}'.`);
-}
-
-
-/**
- * Hooks
+ * The theme of the admin that is logged in. It is saved on the server, so it follows the admin to any device.
  */
 export const useTheme = () => {
-    const [atomTheme, setAtomTheme] = useAtom(themeAtom);
-
-    //Theme setter
-    const setTheme = (newTheme: string) => {
-        if (newTheme === atomTheme) return;
-        applyNewTheme(atomTheme, newTheme);
-        setAtomTheme(newTheme);
-    }
+    const authData = useAtomValue(authDataAtom);
+    const setAuthData = useSetAtom(authDataAtom);
+    const saveThemeApi = useBackendApi<GenericApiOkResp, AdminTheme>({
+        method: 'POST',
+        path: '/auth/theme',
+        throwGenericErrors: true,
+    });
 
     return {
-        theme: atomTheme,
-        setTheme,
+        theme: (authData && authData.theme) || DEFAULT_THEME,
+        setTheme: (theme: AdminTheme) => setAuthData((curr) => curr && { ...curr, theme }),
+        saveTheme: (theme: AdminTheme) => saveThemeApi({ data: theme }),
     }
-};
-
-export const useToggleTheme = () => {
-    const setTheme = useSetAtom(themeAtom);
-    return () => setTheme((curr) => {
-        if (curr === 'dark') {
-            applyNewTheme(curr, 'light');
-            return 'light';
-        } else if (curr === 'light') {
-            applyNewTheme(curr, 'dark');
-            return 'dark';
-        } else {
-            console.log('invalid theme', curr);
-            return curr;
-        }
-    });
 }
 
-export const useIsDarkMode = () => {
-    return useAtomValue(isDarkModeAtom);
-}
-
-export const useThemedImage = (baseImageUrl?: string) => {
-    const isDarkMode = useAtomValue(isDarkModeAtom);
-    if(typeof baseImageUrl !== 'string') return;
-    return baseImageUrl.replace(/{theme}/g, isDarkMode ? 'dark' : 'light');
+/** Keeps the page in the theme of whoever is logged in */
+export const useApplyTheme = () => {
+    const { theme } = useTheme();
+    useEffect(() => applyTheme(theme), [theme.accent, theme.radius]);
 }

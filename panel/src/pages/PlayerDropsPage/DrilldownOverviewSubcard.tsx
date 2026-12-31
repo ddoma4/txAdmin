@@ -40,7 +40,7 @@ export default function DrilldownOverviewSubcard({ dropTypes }: DrilldownOvervie
     }
 
     return (
-        <div className="px-4 py-4 flex flex-wrap justify-evenly gap-4 text-muted-foreground">
+        <div className="px-4 py-4 flex flex-wrap justify-evenly gap-4 text-muted">
             {categories.map(([reasonId, reasonData]) => (
                 <Tooltip key={reasonId}>
                     <TooltipTrigger asChild>

@@ -76,9 +76,9 @@ export default async function SendDiagnosticsReport(ctx: AuthedCtx) {
         if (!envValue) continue;
 
         if (maskedKeywords.some((kw) => envKey.toLowerCase().includes(kw))) {
-            envVars[envKey] = maskString(envValue);
+            envVars[envKey] = maskString(String(envValue));
         } else {
-            envVars[envKey] = envValue;
+            envVars[envKey] = String(envValue);
         }
     }
 
@@ -88,7 +88,7 @@ export default async function SendDiagnosticsReport(ctx: AuthedCtx) {
     const rawTxActionLog = await txCore.logger.admin.getRecentBuffer();
     const txActionLog = (typeof rawTxActionLog !== 'string')
         ? 'error reading log file'
-        : maskIps(rawTxActionLog).split('\n').slice(-500).join('\n');
+        : maskIps(String(rawTxActionLog)).split('\n').slice(-500).join('\n');
 
     const serverLog = (txCore.logger.server.getRecentBuffer(500) as ServerLogType[])
         .map((l) => ({ ...l, msg: maskIps(l.msg) }));
@@ -152,8 +152,8 @@ export default async function SendDiagnosticsReport(ctx: AuthedCtx) {
 
     //Making HTTP Request
     try {
-        type ResponseType = { reportId: string } | { error: string, message?: string };
-        const apiResp = await got.post(requestOptions).json() as ResponseType;
+        const apiResp = await got.post(requestOptions).json() as any;
+
         if ('reportId' in apiResp) {
             reportIdCache.set(apiResp.reportId);
             console.warn(`Diagnostics data report ID ${apiResp.reportId} sent by ${ctx.admin.name}`);

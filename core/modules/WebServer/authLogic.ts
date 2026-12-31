@@ -2,6 +2,7 @@ const modulename = 'WebServer:AuthLogic';
 import { z } from "zod";
 import { txEnv } from '@core/globalData';
 import consoleFactory from '@lib/console';
+import { getAdminTheme } from '@lib/adminThemes';
 import type { SessToolsType } from "./middlewares/sessionMws";
 import { ReactAuthDataType } from "@shared/authApiTypes";
 const console = consoleFactory(modulename);
@@ -84,6 +85,7 @@ export class AuthedAdmin {
             isTempPassword: this.isTempPassword,
             profilePicture: this.profilePicture,
             csrfToken: this.csrfToken ?? 'not_set',
+            theme: getAdminTheme(this.name),
         }
     }
 }

@@ -3,7 +3,7 @@ import { fxRunnerStateAtom, txConfigStateAtom } from '@/hooks/status';
 import { cn } from '@/lib/utils';
 import { cva } from 'class-variance-authority';
 import { useAtomValue } from 'jotai';
-import { MegaphoneIcon, PowerIcon, PowerOffIcon, RotateCcwIcon } from 'lucide-react';
+import { MegaphoneIcon, PowerIcon, PowerOffIcon, RotateCcwIcon } from "@/components/icons";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useOpenConfirmDialog, useOpenPromptDialog } from '@/hooks/dialogs';
 import { ApiTimeout, useBackendApi } from '@/hooks/fetch';
@@ -14,10 +14,10 @@ import { TxConfigState } from '@shared/enums';
 
 const controlButtonsVariants = cva(
     `h-10 sm:h-8 rounded-md transition-colors
-    flex flex-grow items-center justify-center flex-shrink-0
-    border bg-muted shadow-sm
+    flex grow items-center justify-center shrink-0
+    border bg-surface-secondary shadow-sm
 
-    focus:outline-none disabled:opacity-50 ring-offset-background  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2`,
+    focus:outline-none disabled:opacity-50  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2`,
     {
         variants: {
             type: {
@@ -133,7 +133,7 @@ export default function ServerControls() {
             <Tooltip>
                 <TooltipTrigger asChild>
                     {fxRunnerState.isIdle ? (
-                        <div className="relative flex flex-grow inset-0">
+                        <div className="relative flex grow inset-0">
                             <div className='absolute inset-0 bg-success animate-pulse rounded blur-sm'></div>
                             <button
                                 onClick={handleStartStop}

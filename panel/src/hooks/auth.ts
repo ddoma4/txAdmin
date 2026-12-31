@@ -18,7 +18,7 @@ import consts from '@shared/consts';
 /**
  * Atoms
  */
-const authDataAtom = atom<ReactAuthDataType | false>(window.txConsts.preAuth);
+export const authDataAtom = atom<ReactAuthDataType | false>(window.txConsts.preAuth);
 const isAuthenticatedAtom = atom((get) => !!get(authDataAtom))
 const csrfTokenAtom = atom((get) => {
     const authData = get(authDataAtom);

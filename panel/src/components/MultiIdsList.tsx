@@ -1,6 +1,6 @@
 import { txToast } from "@/components/TxToaster";
 import { cn, copyToClipboard } from "@/lib/utils";
-import { CopyIcon, ListTodoIcon, Trash2Icon, UndoIcon, XIcon } from "lucide-react";
+import { CopyIcon, ListTodoIcon, Trash2Icon, UndoIcon, XIcon } from "@/components/icons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useOpenPromptDialog } from "@/hooks/dialogs";
 import { shortenId } from "@shared/utils";
@@ -111,7 +111,7 @@ function IdLine({
                     title='Copy to clipboard'
                     disabled={disableButtons}
                 >
-                    <CopyIcon className="h-4 opacity-75 group-hover/copy:opacity-100 group-hover/copy:text-primary" />
+                    <CopyIcon className="h-4 opacity-75 group-hover/copy:opacity-100 group-hover/copy:text-foreground" />
                 </button>
             )}
         </div>
@@ -148,7 +148,7 @@ function IdListControls({
                         >
                             <Trash2Icon className={cn(
                                 'h-5 opacity-50',
-                                canRemoveIds ? 'hover:opacity-100 hover:text-primary' : 'opacity-35'
+                                canRemoveIds ? 'hover:opacity-100 hover:text-foreground' : 'opacity-35'
                             )} />
                         </button>
                     </TooltipTrigger>
@@ -167,7 +167,7 @@ function IdListControls({
             <Tooltip>
                 <TooltipTrigger asChild>
                     <button onClick={handleCompareIds}>
-                        <ListTodoIcon className="h-6 opacity-50 hover:opacity-100 hover:text-primary" />
+                        <ListTodoIcon className="h-6 opacity-50 hover:opacity-100 hover:text-foreground" />
                     </button>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -177,7 +177,7 @@ function IdListControls({
             <Tooltip>
                 <TooltipTrigger asChild>
                     <button onClick={handleCopyAllIds}>
-                        <CopyIcon className="h-5 opacity-50 hover:opacity-100 hover:text-primary" />
+                        <CopyIcon className="h-5 opacity-50 hover:opacity-100 hover:text-foreground" />
                     </button>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -427,7 +427,7 @@ export default function MultiIdsList({ idsOnline, idsOffline, type, src, onRemov
             </div>
         </div>
         <div className="relative border rounded">
-            <p className='font-mono break-all whitespace-pre-wrap rounded-[inherit] overflow-hidden divide-y divide-border/50 text-muted-foreground text-xs leading-6 tracking-wider'>
+            <p className='font-mono break-all whitespace-pre-wrap rounded-[inherit] overflow-hidden divide-y divide-border/50 text-muted text-xs leading-6 tracking-wider'>
                 {!hasAnyIdAvailable && <span className="block px-1 opacity-50 italic">{emptyMessage}</span>}
                 {allIds.map((id) => (
                     <IdLine
@@ -473,7 +473,7 @@ export default function MultiIdsList({ idsOnline, idsOffline, type, src, onRemov
             </p>
             {isInCompareMode && !compareMatches.length && (
                 <>
-                    <div className="absolute inset-0 dark:bg-black/25 rounded-[inherit] backdrop-blur-sm flex items-center justify-center p-4">
+                    <div className="absolute inset-0 bg-surface-secondary rounded-[inherit] flex items-center justify-center p-4">
                         <span className="text-xl tracking-wider text-warning-inline">No matching {typeStr} found.</span>
                     </div>
                 </>

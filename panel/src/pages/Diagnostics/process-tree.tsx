@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { useMemo } from "react";
-import { CpuIcon, MemoryStickIcon } from "lucide-react";
+import { CpuIcon, MemoryStickIcon } from "@/components/icons";
 import type { ProcessInfo } from "@shared/diagnosticsTypes";
 
 
@@ -18,7 +18,7 @@ function ProcessTreeItem({ process, level }: ProcessTreeItemProps) {
         <div className={cn(level > 0 ? "ml-6 -mt-[1px] mb-0" : "mb-2")}>
             <div className={cn(
                 "border rounded-lg p-3 text-sm",
-                level > 0 ? "bg-muted" : "bg-secondary/50"
+                level > 0 ? "bg-surface-secondary" : "bg-secondary/50"
             )}>
                 <div className="flex items-start justify-between">
                     {/* Left side - Process info */}
@@ -26,7 +26,7 @@ function ProcessTreeItem({ process, level }: ProcessTreeItemProps) {
                         <div className="font-semibold text-foreground truncate">
                             {process.name}
                         </div>
-                        <div className="text-xs text-muted-foreground font-mono">
+                        <div className="text-xs text-muted font-mono">
                             ID:{process.pid}
                         </div>
                     </div>
@@ -35,16 +35,16 @@ function ProcessTreeItem({ process, level }: ProcessTreeItemProps) {
                     <div className="flex ml-4">
                         <div className="flex flex-col gap-1 items-end pr-3">
                             <div className="flex items-center gap-1">
-                                <MemoryStickIcon className="w-4 h-4 text-muted-foreground" />
-                                <span className="text-muted-foreground text-xs">RAM:</span>
+                                <MemoryStickIcon className="w-4 h-4 text-muted" />
+                                <span className="text-muted text-xs">RAM:</span>
                             </div>
                             <span className="font-mono font-medium text-xs">{process.memory.toFixed(1)} MB</span>
                         </div>
                         <div className="w-px bg-border mx-3"></div>
                         <div className="flex flex-col gap-1 items-end pl-3">
                             <div className="flex items-center gap-1">
-                                <CpuIcon className="w-4 h-4 text-muted-foreground" />
-                                <span className="text-muted-foreground text-xs">CPU:</span>
+                                <CpuIcon className="w-4 h-4 text-muted" />
+                                <span className="text-muted text-xs">CPU:</span>
                             </div>
                             <span className="font-mono font-medium text-xs">{process.cpu.toFixed(1)}%</span>
                         </div>

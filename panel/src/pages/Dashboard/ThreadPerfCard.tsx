@@ -1,7 +1,6 @@
 import { Bar, BarTooltipProps } from '@nivo/bar';
-import { BarChartHorizontalIcon, Loader2Icon } from 'lucide-react';
+import { BarChartHorizontalIcon, Loader2Icon } from "@/components/icons";
 import { memo, useMemo, useState } from 'react';
-import { useIsDarkMode } from '@/hooks/theme';
 import { formatTickBoundary, getBucketTicketsEstimatedTime, getMinTickIntervalMarker, getTimeWeightedHistogram } from './chartingUtils';
 import DebouncedResizeContainer from "@/components/DebouncedResizeContainer";
 import { useAtomValue } from 'jotai';
@@ -54,7 +53,6 @@ const PERF_MIN_TICK_TIME = {
  * Memoized nivo bar chart component
  */
 const ThreadPerfChart = memo(({ data, minTickIntervalMarker, width, height }: ThreadPerfChartProps) => {
-    const isDarkMode = useIsDarkMode();
 
     const CustomToolbar = (datum: BarTooltipProps<ThreadPerfChartDatum>) => {
         const lowerLimit = data.find((_, index) => index === datum.index - 1)?.bucket ?? 0;
@@ -85,7 +83,7 @@ const ThreadPerfChart = memo(({ data, minTickIntervalMarker, width, height }: Th
             width={width}
             data={data}
             theme={{
-                tooltip: { wrapper: { zIndex: 10000 } },
+                tooltip: { container: { zIndex: 10000 } },
                 text: {
                     fontSize: '12px',
                     fontWeight: 600,
@@ -95,7 +93,7 @@ const ThreadPerfChart = memo(({ data, minTickIntervalMarker, width, height }: Th
                     line: {
                         strokeDasharray: '8 6',
                         stroke: '#3F4146', //secondary
-                        strokeOpacity: isDarkMode ? 1 : 0.25,
+                        strokeOpacity: 1,
                         strokeWidth: 1,
                     },
                 },
@@ -107,10 +105,6 @@ const ThreadPerfChart = memo(({ data, minTickIntervalMarker, width, height }: Th
             colors={{ datum: 'data.color' }}
             colorBy='indexValue'
             borderWidth={0.5}
-            borderColor={isDarkMode ? undefined : {
-                from: 'color',
-                modifiers: [['darker', 1]]
-            }}
             axisBottom={{
                 format: '.0%',
                 legend: 'percent of total time',
@@ -264,7 +258,7 @@ export default function ThreadPerfCard() {
         cursorThreadLabel = chartData.threadName;
         contentNode = <ThreadPerfChart {...chartData} width={chartSize.width} height={chartSize.height} />;
     } else if (typeof chartData === 'string') {
-        contentNode = <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground text-center">
+        contentNode = <div className="absolute inset-0 flex flex-col items-center justify-center text-muted text-center">
             <p className='max-w-80'>
                 Data not yet available. <br />
                 The thread performance chart will appear soon after the server is online.
@@ -272,14 +266,14 @@ export default function ThreadPerfCard() {
         </div>;
     } else {
         contentNode = <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <Loader2Icon className="animate-spin size-16 text-muted-foreground" />
+            <Loader2Icon className="animate-spin size-16 text-muted" />
         </div>;
     }
 
 
     return (
         <div className="py-2 md:rounded-xl border bg-card shadow-sm flex flex-col col-span-3 fill-primary h-[20rem] max-h-[20rem]">
-            <div className="px-4 flex flex-row items-center justify-between space-y-0 pb-2 text-muted-foreground">
+            <div className="px-4 flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
                 <h3 className="tracking-tight text-sm font-medium line-clamp-1">
                     {cursorThreadLabel ?? selectedThread} performance {titleTimeIndicator}
                 </h3>

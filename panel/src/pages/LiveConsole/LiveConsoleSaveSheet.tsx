@@ -3,7 +3,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useOpenPromptDialog } from "@/hooks/dialogs";
 import { useLiveConsoleBookmarks, useLiveConsoleHistory } from "@/pages/LiveConsole/liveConsoleHooks";
 import { cn } from "@/lib/utils";
-import { PlusIcon, StarIcon, StarOffIcon, XIcon } from "lucide-react";
+import { PlusIcon, StarIcon, StarOffIcon, XIcon } from "@/components/icons";
 
 
 type SheetProps = {
@@ -17,7 +17,7 @@ function SheetBackdrop({ isOpen, closeSheet }: Omit<SheetProps, 'toTermInput'>) 
         <div
             className={cn(
                 'absolute inset-0 z-20',
-                'bg-black/60 duration-300',
+                'bg-backdrop duration-300',
                 'data-[state=open]:pointer-events-auto data-[state=closed]:pointer-events-none',
                 'data-[state=open]:opacity-100',
                 'data-[state=closed]:opacity-0',
@@ -58,9 +58,9 @@ function SheetCommand({ cmd, type, onClick, onFavAction }: SheetCommandProps) {
     return (
         <div
             onClick={onClick}
-            className="px-2 py-1 flex justify-between items-center rounded-lg bg-card hover:bg-muted cursor-pointer group"
+            className="px-2 py-1 flex justify-between items-center rounded-lg bg-card hover:bg-surface-secondary cursor-pointer group"
         >
-            <span className="py-1 line-clamp-4 font-mono group-hover:text-primary">
+            <span className="py-1 line-clamp-4 font-mono group-hover:text-foreground">
                 {cmd}
             </span>
             <div className="min-w-max">
@@ -103,9 +103,9 @@ function SheetContent({ toTermInput }: Pick<SheetProps, 'toTermInput'>) {
     }
     return (
         <div className="flex flex-row gap-4 max-h-full">
-            <div className="flex flex-col flex-grow gap-2 w-1/2">
+            <div className="flex flex-col grow gap-2 w-1/2">
                 <h2 className="text-xl font-bold">History</h2>
-                <ScrollArea className="max-h-full w-full pr-3 text-sm text-muted-foreground" style={{ wordBreak: 'break-word' }}>
+                <ScrollArea className="max-h-full w-full pr-3 text-sm text-muted" style={{ wordBreak: 'break-word' }}>
                     <button
                         onClick={handleWipeHistory}
                         className="w-full py-2 rounded-lg bg-secondary hover:bg-primary hover:text-primary-foreground font-sans tracking-wider mb-2"
@@ -133,9 +133,9 @@ function SheetContent({ toTermInput }: Pick<SheetProps, 'toTermInput'>) {
                     )}
                 </ScrollArea>
             </div>
-            <div className="flex flex-col flex-grow gap-2 w-1/2">
+            <div className="flex flex-col grow gap-2 w-1/2">
                 <h2 className="text-xl font-bold">Saved</h2>
-                <ScrollArea className="max-h-full w-full pr-3 text-sm text-muted-foreground" style={{ wordBreak: 'break-word' }}>
+                <ScrollArea className="max-h-full w-full pr-3 text-sm text-muted" style={{ wordBreak: 'break-word' }}>
                     <button
                         onClick={handleSaveCommand}
                         className="w-full py-2 rounded-lg bg-secondary hover:bg-primary hover:text-primary-foreground font-sans tracking-wider mb-2"

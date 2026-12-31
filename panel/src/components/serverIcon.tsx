@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { AvatarFallback, AvatarImage, Avatar as ShadcnAvatar } from "./ui/avatar";
+import { Avatar as HeroAvatar } from "@heroui/react";
 
 
 type ServerIconProps = {
@@ -26,23 +26,18 @@ export function ServerIcon({ serverName, gameName, iconFilename, className, extr
     }
     
     return (
-        <ShadcnAvatar className={cn(className, extraClasses)}>
-            <AvatarImage
+        <HeroAvatar className={cn(className, extraClasses)}>
+            <HeroAvatar.Image
                 src={iconUrl}
                 alt={serverName}
             />
-            <AvatarFallback asChild>
-                <img src={fallbackUrl} className="aspect-square rounded-md h-full w-full" />
-            </AvatarFallback>
-        </ShadcnAvatar>
+            <HeroAvatar.Fallback className="rounded-[inherit]">
+                <img src={fallbackUrl} alt="" className="aspect-square h-full w-full" />
+            </HeroAvatar.Fallback>
+        </HeroAvatar>
     );
 }
 
-export function ServerGlowIcon(props: Omit<ServerIconProps, 'extraClasses'>) {
-    return (
-        <div className="relative flex shrink-0">
-            <ServerIcon {...props} extraClasses="size-14 xs:size-16 rounded-md z-10" />
-            <ServerIcon {...props} extraClasses="size-14 xs:size-16 absolute blur-lg z-0 scale-90" />
-        </div>
-    );
+export function LargeServerIcon(props: Omit<ServerIconProps, 'extraClasses'>) {
+    return <ServerIcon {...props} extraClasses="size-14 xs:size-16 rounded-md" />;
 }

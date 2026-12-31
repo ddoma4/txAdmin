@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { ApiAddMasterPinReq, ApiAddMasterPinResp } from "@shared/authApiTypes";
 import { useEffect, useRef, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { LogoutReasonHash } from "./Login";
 import { fetchWithTimeout } from "@/hooks/fetch";
 import { AuthError, processFetchError, type AuthErrorData } from "./errors";
@@ -76,7 +76,7 @@ export default function AddMasterPin() {
         >
             <CardHeader className="space-y-1">
                 <CardTitle className="text-3xl">No Cfx.re account linked</CardTitle>
-                <CardDescription className="text-base text-muted-foreground">
+                <CardDescription className="text-base text-muted">
                     Type in the PIN from the terminal.
                 </CardDescription>
             </CardHeader>
@@ -118,7 +118,7 @@ export default function AddMasterPin() {
             </CardContent>
             <CardFooter>
                 <Button className="w-full" disabled={disableInput}>
-                    {disableInput && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {disableInput && <Loader2 className="h-4 w-4 animate-spin" />}
                     Link Account
                 </Button>
             </CardFooter>

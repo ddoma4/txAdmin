@@ -16,7 +16,7 @@ const statusBadgeVariants = cva(
                 warning: "bg-warning text-warning-foreground",
                 success: "bg-success text-success-foreground",
                 info: "bg-info text-info-foreground",
-                muted: "bg-muted text-muted-foreground",
+                muted: "bg-surface-secondary text-muted",
             },
         },
         defaultVariants: {
@@ -54,7 +54,7 @@ function StatusBadge({ children, tooltip, type }: StatusBadgeProps) {
             ) : (<>
                 <h3>{tooltip.title}</h3>
                 <p className={cn(
-                    'text-xs tracking-wider text-muted-foreground whitespace-pre-wrap',
+                    'text-xs tracking-wider text-muted whitespace-pre-wrap',
                     type === 'warning' && 'text-warning-inline',
                 )}>
                     {tooltip.description}
@@ -171,7 +171,7 @@ export default function ServerStatus() {
 
     return (
         <div className="flex flex-col gap-[0.375rem]">
-            <div className="flex justify-between items-center text-muted-foreground text-sm gap-1.5">
+            <div className="flex justify-between items-center text-muted text-sm gap-1.5">
                 Server:
                 <StatusBadge
                     tooltip={{
@@ -181,20 +181,20 @@ export default function ServerStatus() {
                     type={serverHealthColor}
                 >{serverHealthText}</StatusBadge>
             </div>
-            <div className="flex justify-between items-center text-muted-foreground text-sm gap-1.5">
+            <div className="flex justify-between items-center text-muted text-sm gap-1.5">
                 Uptime:
                 <StatusBadge
                     tooltip={serverUptimeDesc}
                 >{serverUptimeText}</StatusBadge>
             </div>
-            <div className="flex justify-between items-center text-muted-foreground text-sm gap-1.5">
+            <div className="flex justify-between items-center text-muted text-sm gap-1.5">
                 Allowlist:
                 <StatusBadge
                     tooltip={allowlistDesc}
                     type={allowlistColor}
                 >{allowlistText}</StatusBadge>
             </div>
-            <div className="flex justify-between items-center text-muted-foreground text-sm gap-1.5">
+            <div className="flex justify-between items-center text-muted text-sm gap-1.5">
                 Discord Bot:
                 <StatusBadge
                     tooltip={discordStatusDesc}

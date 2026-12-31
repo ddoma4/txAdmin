@@ -9,30 +9,29 @@ const console = consoleFactory(modulename);
 
 
 /**
- * Returns the output page containing the live console
+ * Returns the data for the setup page
  */
 export default async function SetupGet(ctx: AuthedCtx) {
     //Check permissions
     if (!ctx.admin.hasPermission('master')) {
-        return ctx.utils.renderMessage('You need to be the admin master to use the setup page.');
+        return ctx.send({ error: 'You need to be the admin master to use the setup page.' });
     }
 
     // Ensure correct state for the setup page
     if(txManager.configState === TxConfigState.Deployer) {
-        return ctx.utils.legacyNavigateToPage('/server/deployer');
+        return ctx.send({ redirect: '/server/deployer' });
     } else if(txManager.configState !== TxConfigState.Setup) {
-        return ctx.utils.legacyNavigateToPage('/');
+        return ctx.send({ redirect: '/' });
     }
 
     //Output
     const storedConfig = txCore.configStore.getStoredConfig();
-    const renderData = {
-        headerTitle: 'Setup',
+    return ctx.send({
+        serverName: txConfig.general.serverName,
         skipServerName: !!(storedConfig.general?.serverName),
         deployerEngineVersion: RECIPE_DEPLOYER_VERSION,
-        forceGameName: txHostConfig.forceGameName ?? '', //ejs injection works better with strings
+        forceGameName: txHostConfig.forceGameName ?? false,
         dataPath: txHostConfig.dataPath,
         hasCustomDataPath: txHostConfig.hasCustomDataPath,
-    };
-    return ctx.utils.render('standalone/setup', renderData);
+    });
 };

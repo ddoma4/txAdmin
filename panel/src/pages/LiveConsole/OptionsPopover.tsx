@@ -23,7 +23,7 @@ export default function LiveConsoleOptionsPopover({
                 {/* Header */}
                 <div className="space-y-1.5">
                     <h4 className="font-medium leading-none">Live Console Settings</h4>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted">
                         Customize the appearance and behavior of your live console. These settings will be saved.
                     </p>
                 </div>

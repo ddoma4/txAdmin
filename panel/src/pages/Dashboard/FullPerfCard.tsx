@@ -1,4 +1,4 @@
-import { LineChartIcon, Loader2Icon } from 'lucide-react';
+import { LineChartIcon, Loader2Icon } from "@/components/icons";
 import React, { ReactNode, memo, useEffect, useMemo, useRef, useState } from 'react';
 import DebouncedResizeContainer from '@/components/DebouncedResizeContainer';
 import drawFullPerfChart from './drawFullPerfChart';
@@ -7,7 +7,6 @@ import type { PerfChartApiResp, PerfChartApiSuccessResp } from "@shared/otherTyp
 import useSWR from 'swr';
 import { PerfSnapType, formatTickBoundary, getBucketTicketsEstimatedTime, getServerStatsData, getTimeWeightedHistogram, processPerfLog } from './chartingUtils';
 import { dashServerStatsAtom, useThrottledSetCursor } from './dashboardHooks';
-import { useIsDarkMode } from '@/hooks/theme';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { useSetAtom } from 'jotai';
@@ -19,10 +18,9 @@ type FullPerfChartProps = {
     apiDataAge: number;
     width: number;
     height: number;
-    isDarkMode: boolean;
 };
 
-const FullPerfChart = memo(({ threadName, apiData, apiDataAge, width, height, isDarkMode }: FullPerfChartProps) => {
+const FullPerfChart = memo(({ threadName, apiData, apiDataAge, width, height }: FullPerfChartProps) => {
     const setServerStats = useSetAtom(dashServerStatsAtom);
     const svgRef = useRef<SVGSVGElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -60,7 +58,7 @@ const FullPerfChart = memo(({ threadName, apiData, apiDataAge, width, height, is
                 });
             },
         }
-    }, [apiData, apiDataAge, threadName, isDarkMode, renderError]);
+    }, [apiData, apiDataAge, threadName, renderError]);
 
     //Update server stats when data changes
     useEffect(() => {
@@ -86,7 +84,6 @@ const FullPerfChart = memo(({ threadName, apiData, apiDataAge, width, height, is
                 setRenderError,
                 size: { width, height },
                 margins,
-                isDarkMode,
                 ...processedData,
             });
             setErrorRetry(0);
@@ -108,7 +105,7 @@ const FullPerfChart = memo(({ threadName, apiData, apiDataAge, width, height, is
             <Button
                 size={'sm'}
                 variant={'outline'}
-                className='text-primary'
+                className='text-foreground'
                 onClick={() => {
                     setErrorRetry(c => c + 1);
                     setRenderError('');
@@ -159,7 +156,7 @@ function ChartErrorMessage({ error }: { error: Error | string }) {
 
     if (typeof error === 'string') {
         return (
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-2xl text-muted-foreground">
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-2xl text-muted">
                 {errorMessageMaps[error] ?? 'Unknown BackendApiError'}
             </div>
         );
@@ -178,7 +175,6 @@ export default function FullPerfCard() {
     const [selectedThread, setSelectedThread] = useState('svMain');
     const [apiFailReason, setApiFailReason] = useState('');
     const [apiDataAge, setApiDataAge] = useState(0);
-    const isDarkMode = useIsDarkMode();
 
     const chartApi = useBackendApi<PerfChartApiResp>({
         method: 'GET',
@@ -213,11 +209,11 @@ export default function FullPerfCard() {
             apiDataAge={apiDataAge}
             width={chartSize.width}
             height={chartSize.height}
-            isDarkMode={isDarkMode}
+          
         />;
     } else if (swrChartApiResp.isLoading) {
         contentNode = <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <Loader2Icon className="animate-spin size-16 text-muted-foreground" />
+            <Loader2Icon className="animate-spin size-16 text-muted" />
         </div>;
     } else if (apiFailReason || swrChartApiResp.error) {
         contentNode = <ChartErrorMessage error={apiFailReason || swrChartApiResp.error} />;
@@ -225,7 +221,7 @@ export default function FullPerfCard() {
 
     return (
         <div className="w-full h-[28rem] pt-2 md:rounded-xl border bg-card shadow-sm flex flex-col fill-primary">
-            <div className="px-4 flex flex-row items-center justify-between space-y-0 pb-2 text-muted-foreground">
+            <div className="px-4 flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
                 <h3 className="tracking-tight text-sm font-medium line-clamp-1">
                     Server performance
                 </h3>

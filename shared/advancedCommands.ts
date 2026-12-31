@@ -4,7 +4,7 @@ export type {
     RunAdvancedCommandResp,
     RunAdvancedCommandRespSuccess,
     RunAdvancedCommandReq,
-} from '@shared/advancedCommands';
+} from '@core/routes/advanced/runCommand';
 
 
 type AdvancedCommand = {

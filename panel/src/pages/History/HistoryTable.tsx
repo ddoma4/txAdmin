@@ -5,7 +5,7 @@ import TxAnchor from '@/components/TxAnchor';
 import { cn } from '@/lib/utils';
 import { convertRowDateTime } from '@/lib/dateTime';
 import { TableBody, TableCell, TableHeader, TableRow } from "@/components/ui/table";
-import { Loader2Icon, GavelIcon, AlertTriangleIcon, Undo2Icon, TimerOffIcon, TimerIcon, HourglassIcon } from 'lucide-react';
+import { Loader2Icon, GavelIcon, AlertTriangleIcon, Undo2Icon, TimerOffIcon, TimerIcon, HourglassIcon } from "@/components/icons";
 import { useBackendApi } from '@/hooks/fetch';
 import { HistoryTableActionType, HistoryTableSearchResp, HistoryTableSearchType, HistoryTableSortingType } from '@shared/historyApiTypes';
 import { useOpenActionModal } from '@/hooks/actionModal';
@@ -67,7 +67,7 @@ function HistoryRow({ action, modalOpener }: HistoryRowProps) {
                     <div className='p-2 font-mono'>
                         {rowId}
                     </div>
-                    <div className='flex-grow flex justify-end items-center my-auto pr-2 text-muted-foreground'>
+                    <div className='grow flex justify-end items-center my-auto pr-2 text-muted'>
                         {statusIcon}
                     </div>
                 </div>
@@ -75,7 +75,7 @@ function HistoryRow({ action, modalOpener }: HistoryRowProps) {
             <TableCell className='px-4 py-2 border-r'>
                 <span className='text-ellipsis overflow-hidden line-clamp-1 break-all'>
                     {action.playerName ? action.playerName : (
-                        <span className='text-muted-foreground italic'>unknown</span>
+                        <span className='text-muted italic'>unknown</span>
                     )}
                 </span>
             </TableCell>
@@ -120,7 +120,7 @@ function LastRow({ playersCount, hasReachedEnd, isFetching, loadError, retryFetc
             <button className='underline' onClick={() => retryFetch()}>Try again?</button>
         </>
     } else if (hasReachedEnd) {
-        content = <span className='font-bold text-muted-foreground'>
+        content = <span className='font-bold text-muted'>
             {playersCount ? 'You have reached the end of the list.' : 'No actions found.'}
         </span>
     } else {
@@ -166,7 +166,7 @@ function SortableTableHeader({ label, sortKey, sortingState, setSorting, classNa
         <th
             onClick={onClick}
             className={cn(
-                'py-2 px-4 text-left font-light tracking-wider cursor-pointer hover:bg-zinc-300 hover:dark:bg-zinc-600',
+                'py-2 px-4 text-left font-light tracking-wider cursor-pointer hover:dark:bg-zinc-600',
                 isSorted && 'font-medium dark:bg-zinc-700',
                 className,
             )}
@@ -180,7 +180,7 @@ function SortableTableHeader({ label, sortKey, sortingState, setSorting, classNa
 function NonSortableTableHeader({ label, className }: { label: string, className?: string }) {
     return (
         <th className={cn(
-            'py-2 px-4 font-light tracking-wider text-left text-muted-foreground',
+            'py-2 px-4 font-light tracking-wider text-left text-muted',
             className,
         )} >
             {label}
@@ -325,7 +325,7 @@ export default function HistoryTable({ search, filterbyType, filterbyAdmin }: Hi
             <ScrollArea className="h-full" ref={scrollRef}>
                 <table className='w-full caption-bottom text-sm select-none'>
                     <TableHeader>
-                        <tr className='sticky top-0 z-10 bg-zinc-200 dark:bg-muted text-secondary-foreground text-base shadow-md transition-colors'>
+                        <tr className='sticky top-0 z-10 dark:bg-surface-secondary text-secondary-foreground text-base shadow-md transition-colors'>
                             <NonSortableTableHeader label='Action' />
                             <NonSortableTableHeader label='Player' />
                             <NonSortableTableHeader label='Reason' />

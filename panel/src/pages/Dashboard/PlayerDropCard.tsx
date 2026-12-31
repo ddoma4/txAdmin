@@ -1,8 +1,7 @@
 import { memo, useCallback, useMemo, useState } from 'react';
 import { Pie, DatumId, PieCustomLayerProps, ComputedDatum } from '@nivo/pie';
 import { numberToLocaleString } from '@/lib/utils';
-import { DoorOpenIcon, Loader2Icon } from 'lucide-react';
-import { useIsDarkMode } from '@/hooks/theme';
+import { DoorOpenIcon, Loader2Icon } from "@/components/icons";
 import DebouncedResizeContainer from "@/components/DebouncedResizeContainer";
 import { useAtomValue } from 'jotai';
 import { dashPlayerDropAtom, useGetDashDataAge } from './dashboardHooks';
@@ -60,7 +59,7 @@ const PieCenterText = ({ centerX, centerY, dataWithArc, innerRadius, active }: P
                 y={centerY - 15}
                 textAnchor="middle"
                 dominantBaseline="central"
-                className='text-2xl font-bold fill-muted-foreground'
+                className='text-2xl font-bold fill-muted'
             >
                 Total:
             </text>
@@ -69,7 +68,7 @@ const PieCenterText = ({ centerX, centerY, dataWithArc, innerRadius, active }: P
                 y={centerY + 15}
                 textAnchor="middle"
                 dominantBaseline="central"
-                className='text-2xl font-bold fill-muted-foreground'
+                className='text-2xl font-bold fill-muted'
             >
                 {numberToLocaleString(totalDrops)}
             </text>
@@ -87,7 +86,6 @@ type PlayerDropChartProps = {
 };
 
 const PlayerDropChart = memo(({ data, activeId, setActiveId, width, height }: PlayerDropChartProps) => {
-    const isDarkMode = useIsDarkMode();
     const [hasClicked, setHasClicked] = useState(false);
     const CenterLayer = useCallback((allArgs: PieCustomLayerProps<PlayerDropChartDatum>) => {
         if (!activeId) return PieCenterText(allArgs);
@@ -115,10 +113,6 @@ const PlayerDropChart = memo(({ data, activeId, setActiveId, width, height }: Pl
             cornerRadius={4}
             activeOuterRadiusOffset={6}
             borderWidth={1}
-            borderColor={isDarkMode ? undefined : {
-                from: 'data.border',
-                // modifiers: [['darker', 0.8]]
-            }}
             valueFormat={'.1%'}
             enableArcLinkLabels={false}
             layers={['arcs', 'arcLabels', 'arcLinkLabels', CenterLayer]}
@@ -191,20 +185,20 @@ export default function PlayerDropCard() {
             height={chartSize.height}
         />;
     } else if (typeof chartData === 'string') {
-        contentNode = <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground text-center">
+        contentNode = <div className="absolute inset-0 flex flex-col items-center justify-center text-muted text-center">
             <p className='max-w-80'>
                 No players have disconnected from the server in the last 6 hours.
             </p>
         </div>;
     } else {
         contentNode = <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <Loader2Icon className="animate-spin size-16 text-muted-foreground" />
+            <Loader2Icon className="animate-spin size-16 text-muted" />
         </div>;
     }
 
     return (
         <div className="col-span-3 sm:col-span-2 3xl:col-span-3 py-2 md:rounded-xl border bg-card shadow-sm flex flex-col min-w-64 h-[20rem] max-h-[20rem]">
-            <div className="px-4 flex flex-row items-center justify-between space-y-0 pb-2 text-muted-foreground">
+            <div className="px-4 flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
                 <h3 className="tracking-tight text-sm font-medium line-clamp-1">Player drop cause (last 6h)</h3>
                 <div className='hidden sm:block'><DoorOpenIcon /></div>
             </div>
