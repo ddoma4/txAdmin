@@ -73,7 +73,7 @@ function PlayerlistFilter({ filterString, setFilterString }: PlayerlistFilterPro
                     </button>
                 ) : (
                     <div className="absolute right-2 inset-y-0 flex items-center text-zinc-500 dark:text-zinc-400 select-none pointer-events-none">
-                        <InlineCode className="text-xs tracking-wide">ctrl+k</InlineCode>
+                        <InlineCode className="text-xs ">ctrl+k</InlineCode>
                     </div>
                 )}
             </div>
@@ -156,7 +156,7 @@ export default function Playerlist() {
 
             <div
                 className={cn(
-                    'text-center m-1 text-warning-inline tracking-wider italic text-xs',
+                    'text-center m-1 text-warning-inline italic text-xs',
                     filteredPlayerlist.length !== playerlist.length && virtualItems.length ? 'block' : 'hidden'
                 )}
             >
@@ -164,7 +164,7 @@ export default function Playerlist() {
             </div>
             <div
                 className={cn(
-                    'text-center m-6 text-muted tracking-wider italic',
+                    'text-center m-6 text-muted italic',
                     virtualItems.length ? 'hidden' : 'block'
                 )}
             >

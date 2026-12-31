@@ -1,3 +1,4 @@
+import { Check } from "@/components/icons";
 import { useState } from "react";
 import { Checkbox } from "@heroui/react";
 import useSWR from "swr";
@@ -62,7 +63,7 @@ function TokenDialog({ token, isSaving, onSave, onClose }: TokenDialogProps) {
                                 onChange={(isOn) => setActions(isOn ? [...actions, id] : actions.filter((x) => x !== id))}
                             >
                                 <Checkbox.Content>
-                                    <Checkbox.Control><Checkbox.Indicator /></Checkbox.Control>
+                                    <Checkbox.Control><Checkbox.Indicator>{({ isSelected }) => isSelected ? <Check /> : null}</Checkbox.Indicator></Checkbox.Control>
                                     <span className="text-sm">{label}</span>
                                 </Checkbox.Content>
                             </Checkbox>

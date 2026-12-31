@@ -68,11 +68,11 @@ const TimelineCard = memo(({
     }, [summaryData, displayLod]);
 
     return (
-        <div className="md:rounded-xl border bg-card shadow-sm flex flex-col">
-            <div className="flex flex-row items-center justify-between px-1 sm:px-4 border-b rounded-t-[inherit] bg-secondary/35">
+        <div className="tx-panel flex flex-col">
+            <div className="flex flex-row items-center justify-between px-1 sm:px-4 rounded-t-[inherit]">
                 <div className="flex items-center py-2 space-x-2">
                     <div className='hidden xs:block'><DoorOpenIcon className="size-4" /></div>
-                    <h2 className="font-mono text-sm">Expected Player Drops</h2>
+                    <h2 className="text-sm font-medium">Expected Player Drops</h2>
                 </div>
                 <Select defaultValue={displayLod} onValueChange={setDisplayLod}>
                     <SelectTrigger
@@ -107,10 +107,10 @@ const TimelineCard = memo(({
                 </DebouncedResizeContainer>
             </div>
 
-            <div className="flex flex-row items-center justify-between px-1 sm:px-4 border-t border-b bg-secondary/35">
+            <div className="flex flex-row items-center justify-between px-1 sm:px-4 border-t border-separator">
                 <div className="flex items-center py-2 gap-2">
                     <div className='hidden xs:block'><DoorOpenIcon className="size-4" /></div>
-                    <h2 className="font-mono text-sm">Unexpected Player Drops</h2>
+                    <h2 className="text-sm font-medium">Unexpected Player Drops</h2>
                 </div>
             </div>
             <div className="h-52 max-h-52">

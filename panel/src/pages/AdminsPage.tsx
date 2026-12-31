@@ -1,3 +1,4 @@
+import { Check } from "@/components/icons";
 import { useEffect, useState } from "react";
 import { Checkbox } from "@heroui/react";
 import useSWR from "swr";
@@ -56,7 +57,7 @@ function PermissionList({ title, list, selected, onChange }: PermissionListProps
                     onChange={(isSelected) => onChange(isSelected ? [...selected, id] : selected.filter((x) => x !== id))}
                 >
                     <Checkbox.Content>
-                        <Checkbox.Control><Checkbox.Indicator /></Checkbox.Control>
+                        <Checkbox.Control><Checkbox.Indicator>{({ isSelected }) => isSelected ? <Check /> : null}</Checkbox.Indicator></Checkbox.Control>
                         <span className={isDangerous ? 'text-sm text-danger-soft-foreground' : 'text-sm'}>{label}</span>
                     </Checkbox.Content>
                 </Checkbox>
@@ -219,7 +220,7 @@ export default function AdminsPage() {
                             {data.admins.map((admin) => (
                                 <TableRow key={admin.name}>
                                     <TableCell className="font-medium">{admin.name}</TableCell>
-                                    <TableCell className="font-mono text-xs text-muted">
+                                    <TableCell className="text-xs text-muted">
                                         {admin.identifiers.length ? admin.identifiers.map((id) => <div key={id}>{id}</div>) : '--'}
                                     </TableCell>
                                     <TableCell>{admin.perms}</TableCell>

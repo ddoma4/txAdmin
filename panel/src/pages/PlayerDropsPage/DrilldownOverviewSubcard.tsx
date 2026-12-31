@@ -46,7 +46,7 @@ export default function DrilldownOverviewSubcard({ dropTypes }: DrilldownOvervie
                     <TooltipTrigger asChild>
                         <div className="px-4 flex flex-col gap-1 items-center justify-center">
                             <span
-                                className="text-xl tracking-wider border-b-2 font-semibold"
+                                className="text-xl border-b-2 font-semibold"
                                 style={{ borderColor: reasonData.color }}
                             >{reasonData.label}</span>
                             <span>

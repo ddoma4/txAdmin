@@ -41,7 +41,7 @@ function HistoryItem({ action, serverTime, modalOpener }: HistoryItemProps) {
             <div className="flex w-full justify-between">
                 <strong className="text-sm text-muted">{actionMessage}</strong>
                 <small className="text-right text-2xs space-x-1">
-                    <InlineCode className="tracking-widest">{action.id}</InlineCode>
+                    <InlineCode className="">{action.id}</InlineCode>
                     <span
                         className="opacity-75 cursor-help"
                         title={tsToLocaleDateTimeString(action.ts, 'long', 'long')}

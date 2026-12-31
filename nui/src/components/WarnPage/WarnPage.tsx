@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { cn } from "@heroui/react";
-import { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
+import { TriangleAlert } from "lucide-react";
 import { Icon } from "../ui";
 import { useNuiEvent } from "../../hooks/useNuiEvent";
 import { useTranslate } from "react-polyglot";
@@ -32,16 +32,16 @@ const WarnInnerComp: React.FC<WarnInnerComp> = ({
   return (<>
     <div className="max-w-3xl space-y-5 rounded-2xl border-3 border-dashed border-white p-8">
       <h1 className="flex items-center justify-center gap-4 text-5xl font-semibold">
-        <Icon icon={faTriangleExclamation} className="size-10 text-warning" />
+        <Icon icon={TriangleAlert} className="size-10 text-warning" />
         {t("nui_warning.title")}
-        <Icon icon={faTriangleExclamation} className="size-10 text-warning" />
+        <Icon icon={TriangleAlert} className="size-10 text-warning" />
       </h1>
       <p className="text-center text-2xl tracking-wide break-words">{message}</p>
       <p className="text-right text-sm tracking-wide">{t("nui_warning.warned_by")} {warnedBy}</p>
     </div>
     {!isWarningNew && <p className="text-center font-semibold tracking-wide">{t("nui_warning.stale_message")}</p>}
     <p style={{ fontSize: `${instructionFontSize}rem` }}>
-      {iHead} <kbd className="rounded bg-white px-2 py-0.5 font-mono text-[1.25em] font-semibold text-[#5c0202]">{t("nui_warning.dismiss_key")}</kbd> {iTail}
+      {iHead} <kbd className="rounded bg-white px-2 py-0.5 tabular-nums text-[1.25em] font-semibold text-[#5c0202]">{t("nui_warning.dismiss_key")}</kbd> {iTail}
     </p>
   </>);
 };

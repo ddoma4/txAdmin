@@ -1,6 +1,6 @@
 import { cn, CloseButton, Modal } from "@heroui/react";
-import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
-import { faBan, faBolt, faBook, faList, faUser } from "@fortawesome/free-solid-svg-icons";
+import type { LucideIcon } from "lucide-react";
+import { Ban, Zap, Book, List, User, X } from "lucide-react";
 import { Icon, Loading } from "../ui";
 import {
   useAssociatedPlayerValue,
@@ -37,7 +37,7 @@ const PlayerModal: React.FC<PlayerModalProps> = ({onClose}) => {
           <span className="text-muted">[{assocPlayer.id}]</span>{" "}
           {(playerDetails as PlayerModalSuccess)?.player?.displayName ?? assocPlayer.displayName}
         </Modal.Heading>
-        <CloseButton aria-label="Close" onPress={onClose} />
+        <CloseButton aria-label="Close" onPress={onClose}><X /></CloseButton>
       </Modal.Header>
       <div className="flex min-h-0 flex-1 gap-4">
         <PlayerModalErrorBoundary>
@@ -61,7 +61,7 @@ interface DialogTabProps {
   title: string;
   tab: PlayerModalTabs;
   curTab: PlayerModalTabs;
-  icon: IconDefinition;
+  icon: LucideIcon;
   isDisabled?: boolean;
 }
 
@@ -83,7 +83,7 @@ const DialogTab: React.FC<DialogTabProps> = ({
       disabled={isDisabled}
       onClick={() => setTab(tab)}
       className={cn(
-        "flex h-10 cursor-pointer items-center gap-3 rounded-lg px-3 text-left text-sm transition-colors",
+        "flex h-11 cursor-pointer items-center gap-3 rounded-2xl px-3 text-left text-sm font-medium transition-colors",
         "hover:bg-surface-tertiary focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40",
         isSelected && (tab === PlayerModalTabs.BAN
           ? "bg-danger text-danger-foreground hover:bg-danger"
@@ -107,31 +107,31 @@ const DialogList: React.FC = () => {
         title={t("nui_menu.player_modal.tabs.actions")}
         tab={PlayerModalTabs.ACTIONS}
         curTab={curTab}
-        icon={faBolt}
+        icon={Zap}
       />
       <DialogTab
         title={t("nui_menu.player_modal.tabs.info")}
         tab={PlayerModalTabs.INFO}
         curTab={curTab}
-        icon={faUser}
+        icon={User}
       />
       <DialogTab
         title={t("nui_menu.player_modal.tabs.ids")}
         tab={PlayerModalTabs.IDENTIFIERS}
         curTab={curTab}
-        icon={faList}
+        icon={List}
       />
       <DialogTab
         title={t("nui_menu.player_modal.tabs.history")}
         tab={PlayerModalTabs.HISTORY}
         curTab={curTab}
-        icon={faBook}
+        icon={Book}
       />
       <DialogTab
         title={t("nui_menu.player_modal.tabs.ban")}
         tab={PlayerModalTabs.BAN}
         curTab={curTab}
-        icon={faBan}
+        icon={Ban}
         isDisabled={!userHasPerm("players.ban", playerPerms)}
       />
     </nav>

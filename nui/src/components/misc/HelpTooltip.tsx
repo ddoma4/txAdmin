@@ -9,7 +9,7 @@ export const HelpTooltip: React.FC = () => {
     <div
       role="status"
       className={cn(
-        "tx-panel pointer-events-none absolute inset-x-0 top-full mt-2 px-4 py-3 text-center text-xs transition-opacity duration-500",
+        "tx-panel pointer-events-none absolute inset-x-0 top-full mt-2 rounded-2xl px-4 py-3 text-sm text-muted transition-opacity duration-500",
         tooltipOpen ? "opacity-100" : "opacity-0"
       )}
     >

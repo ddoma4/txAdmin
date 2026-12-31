@@ -91,7 +91,7 @@ export default function MarkdownProse({ md, isSmall, isTitle, isToast, className
             className={cn(
                 'prose dark:prose-invert prose-zinc',
                 isSmall && 'prose-sm',
-                isTitle && 'tracking-wide',
+                isTitle && '',
                 isToast && 'prose-toast',
                 className,
             )}

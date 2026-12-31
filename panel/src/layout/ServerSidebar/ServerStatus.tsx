@@ -1,60 +1,36 @@
 import { useGlobalStatus } from '@/hooks/status';
-import { VariantProps, cva } from 'class-variance-authority';
+import { Chip } from '@heroui/react';
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { DiscordBotStatus, FxMonitorHealth } from '@shared/enums';
 import { msToShortDuration } from '@/lib/dateTime';
 import { cn } from '@/lib/utils';
 
 
-const statusBadgeVariants = cva(
-    `rounded-sm text-xs font-semibold px-1 py-[0.125rem] tracking-widest text-center cursor-help`,
-    {
-        variants: {
-            type: {
-                default: "bg-secondary text-secondary-foreground",
-                destructive: "bg-destructive text-destructive-foreground",
-                warning: "bg-warning text-warning-foreground",
-                success: "bg-success text-success-foreground",
-                info: "bg-info text-info-foreground",
-                muted: "bg-surface-secondary text-muted",
-            },
-        },
-        defaultVariants: {
-            type: "default",
-        },
-    }
-);
-type StatusBadgeTypesVars = VariantProps<typeof statusBadgeVariants>['type'];
+const chipColors = { default: 'default', destructive: 'danger', warning: 'warning', success: 'success' } as const;
+type StatusBadgeTypesVars = keyof typeof chipColors;
 type StatusBadgeProps = {
     tooltip?: string | {
         title: string;
         description: string;
     };
     type?: StatusBadgeTypesVars;
-    children: React.ReactNode;
+    children: string;
 };
 
-function StatusBadge({ children, tooltip, type }: StatusBadgeProps) {
+function StatusBadge({ children, tooltip, type = 'default' }: StatusBadgeProps) {
+    const chip = <Chip size="sm" variant="soft" color={chipColors[type]} className={cn(tooltip && 'cursor-help')}>{children}</Chip>;
     //If no tooltip is provided, just show the text
-    if (!tooltip) {
-        return <span className={statusBadgeVariants({ type })}>
-            {children}
-        </span>
-    }
+    if (!tooltip) return chip;
 
     return <Tooltip>
-        <TooltipTrigger asChild>
-            <span className={statusBadgeVariants({ type })}>
-                {children}
-            </span>
-        </TooltipTrigger>
+        <TooltipTrigger>{chip}</TooltipTrigger>
         <TooltipContent side='right'>
             {typeof tooltip === 'string' ? (
                 <p>{tooltip}</p>
             ) : (<>
                 <h3>{tooltip.title}</h3>
                 <p className={cn(
-                    'text-xs tracking-wider text-muted whitespace-pre-wrap',
+                    'text-xs text-muted whitespace-pre-wrap',
                     type === 'warning' && 'text-warning-inline',
                 )}>
                     {tooltip.description}
@@ -67,22 +43,22 @@ function StatusBadge({ children, tooltip, type }: StatusBadgeProps) {
 
 const discordStatusMap = {
     [DiscordBotStatus.Disabled]: {
-        text: 'DISABLED',
+        text: 'Disabled',
         color: 'default',
         description: 'Discord bot is disabled.',
     },
     [DiscordBotStatus.Starting]: {
-        text: 'STARTING',
+        text: 'Starting',
         color: 'warning',
         description: 'Discord bot is starting.',
     },
     [DiscordBotStatus.Ready]: {
-        text: 'READY',
+        text: 'Ready',
         color: 'default',
         description: 'Discord bot is ready.',
     },
     [DiscordBotStatus.Error]: {
-        text: 'ERROR',
+        text: 'Error',
         color: 'destructive',
         description: 'Discord bot is in an error state.',
     },
@@ -119,7 +95,7 @@ export default function ServerStatus() {
         }
 
         //Server status
-        serverHealthText = globalStatus.server.health;
+        serverHealthText = globalStatus.server.health.charAt(0) + globalStatus.server.health.slice(1).toLowerCase();
         serverHealthDescInfo = globalStatus.server.healthReason;
         if (globalStatus.server.health === FxMonitorHealth.ONLINE) {
             serverHealthColor = 'success';
@@ -137,23 +113,23 @@ export default function ServerStatus() {
 
         //Allowlist - FIXME:NEXT:UPDATE: rename backend var
         if (globalStatus.server.whitelist === 'disabled') {
-            allowlistText = 'DISABLED';
+            allowlistText = 'Disabled';
             allowlistDesc = 'Anyone can join.';
         } else if (globalStatus.server.whitelist === 'adminOnly') {
-            allowlistText = 'ADMIN';
+            allowlistText = 'Admin';
             allowlistColor = 'warning';
             allowlistDesc = 'Only admins can join.';
         } else if (globalStatus.server.whitelist === 'discordMember') {
-            allowlistText = 'MEMBER';
+            allowlistText = 'Member';
             allowlistDesc = 'Only Discord server members can join.';
         } else if (globalStatus.server.whitelist === 'discordRoles') {
-            allowlistText = 'ROLES';
+            allowlistText = 'Roles';
             allowlistDesc = 'Only Discord server members with the specified roles can join.';
         } else if (globalStatus.server.whitelist === 'approvedLicense') {
-            allowlistText = 'LICENSE';
+            allowlistText = 'License';
             allowlistDesc = 'Only players with an approved license can join.';
         } else if (globalStatus.server.whitelist === 'external') {
-            allowlistText = 'EXTERNAL';
+            allowlistText = 'External';
             allowlistDesc = 'Player joins are handled by an external resource.';
         }
 
@@ -163,7 +139,7 @@ export default function ServerStatus() {
             discordStatusColor = discordStatusMap[globalStatus.discord].color;
             discordStatusDesc = discordStatusMap[globalStatus.discord].description;
         } else {
-            discordStatusText = `CODE-${globalStatus.discord}`;
+            discordStatusText = `Code ${globalStatus.discord}`;
             discordStatusColor = 'destructive';
             discordStatusDesc = 'Unknown status code';
         }
@@ -172,7 +148,7 @@ export default function ServerStatus() {
     return (
         <div className="flex flex-col gap-[0.375rem]">
             <div className="flex justify-between items-center text-muted text-sm gap-1.5">
-                Server:
+                Server
                 <StatusBadge
                     tooltip={{
                         title: serverHealthDescTitle,
@@ -182,20 +158,20 @@ export default function ServerStatus() {
                 >{serverHealthText}</StatusBadge>
             </div>
             <div className="flex justify-between items-center text-muted text-sm gap-1.5">
-                Uptime:
+                Uptime
                 <StatusBadge
                     tooltip={serverUptimeDesc}
                 >{serverUptimeText}</StatusBadge>
             </div>
             <div className="flex justify-between items-center text-muted text-sm gap-1.5">
-                Allowlist:
+                Allowlist
                 <StatusBadge
                     tooltip={allowlistDesc}
                     type={allowlistColor}
                 >{allowlistText}</StatusBadge>
             </div>
             <div className="flex justify-between items-center text-muted text-sm gap-1.5">
-                Discord Bot:
+                Discord bot
                 <StatusBadge
                     tooltip={discordStatusDesc}
                     type={discordStatusColor}

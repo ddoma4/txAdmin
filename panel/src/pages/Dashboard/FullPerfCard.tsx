@@ -99,7 +99,7 @@ const FullPerfChart = memo(({ threadName, apiData, apiDataAge, width, height }: 
 
     if (!width || !height) return null;
     if (renderError) {
-        return <div className="absolute inset-0 p-4 flex flex-col gap-4 items-center justify-center text-center text-lg font-mono text-destructive-inline">
+        return <div className="absolute inset-0 p-4 flex flex-col gap-4 items-center justify-center text-center text-lg tabular-nums text-destructive-inline">
             Render Error: {renderError}
             <br />
             <Button
@@ -220,7 +220,7 @@ export default function FullPerfCard() {
     }
 
     return (
-        <div className="w-full h-[28rem] pt-2 md:rounded-xl border bg-card shadow-sm flex flex-col fill-foreground">
+        <div className="w-full h-[28rem] pt-2 tx-panel flex flex-col fill-foreground">
             <div className="px-4 flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
                 <h3 className="tracking-tight text-sm font-medium line-clamp-1">
                     Server performance

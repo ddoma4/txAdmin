@@ -32,7 +32,7 @@ export default function ThemeDialog() {
             <DialogContent className="max-w-md">
                 <DialogHeader>
                     <DialogTitle>Theme</DialogTitle>
-                    <DialogDescription>Only changes how txAdmin looks for you, on every device.</DialogDescription>
+                    <DialogDescription>Only changes how it looks for you, on every device and in the game.</DialogDescription>
                 </DialogHeader>
                 <div className="flex flex-col gap-6">
                     <div className="flex flex-col gap-3">

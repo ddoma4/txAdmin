@@ -6,7 +6,7 @@ import { useTabDisabledValue } from "../../state/keys.state";
 import { useIsMenuVisibleValue } from "../../state/visibility.state";
 import { useServerCtxValue } from "../../state/server.state";
 
-const pages = ["Main", "Players", "txAdmin"];
+const pages = ["Main", "Players", "Panel"];
 
 export const PageTabs: React.FC = () => {
   const [page, setPage] = usePage();

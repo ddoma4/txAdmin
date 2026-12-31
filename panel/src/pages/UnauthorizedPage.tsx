@@ -7,7 +7,7 @@ import { Link } from "wouter";
 function PermissionTooltip({ permission }: { permission: string }) {
     return (
         <Tooltip>
-            <TooltipTrigger className="underline decoration-dotted cursor-help tracking-wider">
+            <TooltipTrigger className="underline decoration-dotted cursor-help ">
                 permission
             </TooltipTrigger>
             <TooltipContent>
@@ -43,7 +43,7 @@ export default function UnauthorizedPage({ pageName, permission }: UnauthorizedP
                     <ShieldAlertIcon className="size-6 mt-0.5 inline align-text-top" />
                     Access Denied
                 </h1>
-                <p className="mt-4 text-sm text-foreground/90 tracking-wide">
+                <p className="mt-4 text-sm text-foreground/90 ">
                     {messageNode}
                 </p>
                 <Button variant="outline" size='sm' asChild>

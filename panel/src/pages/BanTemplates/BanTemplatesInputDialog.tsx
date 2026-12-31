@@ -142,10 +142,10 @@ export default function BanTemplatesInputDialog({
                                     onValueChange={setSelectedDuration}
                                     defaultValue={selectedDuration}
                                 >
-                                    <SelectTrigger id="banTemplateDuration" className="tracking-wide">
+                                    <SelectTrigger id="banTemplateDuration" className="">
                                         <SelectValue placeholder="Select Duration" />
                                     </SelectTrigger>
-                                    <SelectContent className="tracking-wide">
+                                    <SelectContent className="">
                                         <SelectItem value="custom" className="font-bold">Custom (set below)</SelectItem>
                                         <SelectItem value="2 hours">2 HOURS</SelectItem>
                                         <SelectItem value="8 hours">8 HOURS</SelectItem>
@@ -175,11 +175,11 @@ export default function BanTemplatesInputDialog({
                                     >
                                         <SelectTrigger
                                             id="durationUnits"
-                                            className="tracking-wide"
+                                            className=""
                                         >
                                             <SelectValue />
                                         </SelectTrigger>
-                                        <SelectContent className="tracking-wide">
+                                        <SelectContent className="">
                                             <SelectItem value="hours">HOURS</SelectItem>
                                             <SelectItem value="days">DAYS</SelectItem>
                                             <SelectItem value="weeks">WEEKS</SelectItem>

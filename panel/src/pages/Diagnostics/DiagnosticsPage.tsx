@@ -57,7 +57,7 @@ export default function DiagnosticsPage() {
                             Support Team. <br />
                             After that, share the report ID with the support team in <TxAnchor
                                 href="https://discord.gg/uAmsGa2"
-                                className="font-semibold tracking-wide text-foreground"
+                                className="font-semibold text-foreground"
                             >
                                 discord.gg/txAdmin
                             </TxAnchor>.

@@ -47,7 +47,7 @@ export function PageHeaderChangelog({ changelogData }: PageHeaderChangelogProps)
                     View Changelog
                 </div>
             ) : null}
-            <div className='tracking-wider leading-3 font-semibold text-sm'>
+            <div className='leading-3 font-semibold text-sm'>
                 <SaveIcon className='max-xs:hidden size-3 mr-1' /> Last Updated
                 <span className="xs:hidden">:</span>
             </div>
@@ -90,7 +90,7 @@ function ChangelogEntry({ entry }: { entry: ConfigChangelogEntry }) {
             <div className='flex gap-1 flex-wrap text-sm'>
                 {entry.keys.length ? entry.keys.map((cfg, index) => (
                     <span>
-                        <div key={cfg} className='inline px-1 py-0.5 font-mono tracking-wide rounded bg-secondary/50'>{cfg}</div>
+                        <div key={cfg} className='inline px-1 py-0.5 tabular-nums rounded bg-secondary/50'>{cfg}</div>
                         {index < entry.keys.length - 1 && ','}
                     </span>
                 )) : (
@@ -140,9 +140,9 @@ export function PageHeader(props: PageHeaderProps) {
         }
     }, [props]);
     return (
-        <header className='border-b mb-4'>
-            <div className='xbg-blue-700 max-xs:pb-2 xs:min-h-16 flex max-xs:flex-col gap-2 xs:gap-4 max-xs:items-start justify-between items-center px-4 py-2'>
-                <ol className='xbg-green-500 flex flex-wrap items-center gap-1 sm:gap-2.5 text-2xl text-muted leading-none'>
+        <header className='mb-3'>
+            <div className='max-xs:pb-2 xs:min-h-12 flex max-xs:flex-col gap-2 xs:gap-4 max-xs:items-start justify-between items-center px-2 py-1'>
+                <ol className='flex flex-wrap items-center gap-1 sm:gap-2.5 text-xl font-medium text-muted leading-none'>
                     <span className='opacity-75'>{props.icon}</span>
                     {titleNodes}
                 </ol>

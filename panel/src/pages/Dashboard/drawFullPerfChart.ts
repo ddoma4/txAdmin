@@ -413,7 +413,7 @@ export default function drawFullPerfChart({
         .attr('stroke', 'rgba(216, 245, 19, 0.35)')
         .attr('stroke-width', 1);
     const cursorText = chartGroup.append('text')
-        .attr('class', 'cursorText font-mono')
+        .attr('class', 'cursorText')
         .attr('fill', 'rgba(216, 245, 19)')
         .attr('font-size', 16);
     const cursorTextNode = cursorText.node();

@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useRef, useState } from "react";
 import { cn } from "@heroui/react";
-import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
-import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
+import type { LucideIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Icon } from "../ui";
 import { useKeyboardNavigation } from "../../hooks/useKeyboardNavigation";
 import { fetchNui } from "../../utils/fetchNui";
@@ -15,7 +15,7 @@ import { useSnackbar } from "@nui/src/provider/SnackbarProvider";
 import { useTooltip } from "../../provider/TooltipProvider";
 
 const itemClasses = (selected: boolean, isUserAllowed: boolean) => cn(
-  "flex h-10 items-center gap-3 rounded-lg px-3 text-sm",
+  "flex min-h-12 shrink-0 items-center gap-3 rounded-2xl px-3 py-2 text-sm font-medium",
   selected && "bg-accent text-accent-foreground",
   !isUserAllowed && "opacity-40"
 );
@@ -24,7 +24,7 @@ export interface MenuListItemProps {
   title: string;
   label: string;
   requiredPermission?: ResolvablePermission;
-  icon: IconDefinition;
+  icon: LucideIcon;
   selected: boolean;
   onSelect: () => void;
 }
@@ -77,8 +77,8 @@ export const MenuListItem: React.FC<MenuListItemProps> = memo(
 
     return (
       <div ref={divRef} role="menuitem" aria-current={selected} className={itemClasses(selected, isUserAllowed)}>
-        <Icon icon={icon} className="w-5" />
-        {title}
+        <Icon icon={icon} className={cn("w-5 text-base", !selected && "text-muted")} />
+        <span className="truncate">{title}</span>
       </div>
     );
   }
@@ -88,7 +88,7 @@ interface MenuListItemMultiAction {
   name?: string;
   label: string;
   value: string | number | boolean;
-  icon?: IconDefinition;
+  icon?: LucideIcon;
   onSelect: () => void;
 }
 
@@ -97,7 +97,7 @@ export interface MenuListItemMultiProps {
   requiredPermission?: ResolvablePermission;
   initialValue?: MenuListItemMultiAction;
   selected: boolean;
-  icon: IconDefinition;
+  icon: LucideIcon;
   actions: MenuListItemMultiAction[];
 }
 
@@ -186,13 +186,10 @@ export const MenuListItemMulti: React.FC<MenuListItemMultiProps> = memo(
 
     return (
       <div ref={divRef} role="menuitem" aria-current={selected} className={itemClasses(selected, Boolean(isUserAllowed))}>
-        <Icon icon={actions[curState]?.icon ?? icon} className="w-5" />
-        <span className="flex-1">
-          {title}: <span className={cn(!selected && "text-muted")}>{actions[curState]?.name ?? "???"}</span>
-        </span>
-        <span className={cn("flex gap-1.5", !selected && "text-muted")}>
-          <Icon icon={faChevronLeft} className="size-2.5" />
-          <Icon icon={faChevronRight} className="size-2.5" />
+        <Icon icon={actions[curState]?.icon ?? icon} className={cn("w-5 text-base", !selected && "text-muted")} />
+        <span className="min-w-0 flex-1 truncate">{title}</span>
+        <span className={cn("flex min-w-0 items-center gap-2 text-xs", !selected && "text-muted")}>
+          <Icon icon={ChevronLeft} /><span className="max-w-32 truncate">{actions[curState]?.name ?? "???"}</span><Icon icon={ChevronRight} />
         </span>
       </div>
     );

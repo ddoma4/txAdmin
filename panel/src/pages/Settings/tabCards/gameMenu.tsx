@@ -105,7 +105,7 @@ export default function ConfigCardGameMenu({ cardCtx, pageCtx }: SettingsCardPro
                     value={states.pageKey}
                     placeholder='click here and use the key to change'
                     onKeyDown={handlePageKey}
-                    className="font-mono"
+                    className="tabular-nums"
                     readOnly
                     onInput={updatePageState}
                     disabled={pageCtx.isReadOnly}

@@ -26,7 +26,7 @@ function ProcessTreeItem({ process, level }: ProcessTreeItemProps) {
                         <div className="font-semibold text-foreground truncate">
                             {process.name}
                         </div>
-                        <div className="text-xs text-muted font-mono">
+                        <div className="text-xs text-muted tabular-nums">
                             ID:{process.pid}
                         </div>
                     </div>
@@ -38,7 +38,7 @@ function ProcessTreeItem({ process, level }: ProcessTreeItemProps) {
                                 <MemoryStickIcon className="w-4 h-4 text-muted" />
                                 <span className="text-muted text-xs">RAM:</span>
                             </div>
-                            <span className="font-mono font-medium text-xs">{process.memory.toFixed(1)} MB</span>
+                            <span className="tabular-nums font-medium text-xs">{process.memory.toFixed(1)} MB</span>
                         </div>
                         <div className="w-px bg-border mx-3"></div>
                         <div className="flex flex-col gap-1 items-end pl-3">
@@ -46,7 +46,7 @@ function ProcessTreeItem({ process, level }: ProcessTreeItemProps) {
                                 <CpuIcon className="w-4 h-4 text-muted" />
                                 <span className="text-muted text-xs">CPU:</span>
                             </div>
-                            <span className="font-mono font-medium text-xs">{process.cpu.toFixed(1)}%</span>
+                            <span className="tabular-nums font-medium text-xs">{process.cpu.toFixed(1)}%</span>
                         </div>
                     </div>
                 </div>

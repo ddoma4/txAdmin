@@ -1,3 +1,4 @@
+import { ChevronRightIcon } from "@/components/icons";
 import React, { useEffect, useRef, useState } from 'react';
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -125,23 +126,11 @@ export default function LiveConsoleFooter(props: LiveConsoleFooterProps) {
     return (
         <div className="flex flex-col xs:flex-row xs:items-center gap-2 px-1 sm:px-4 py-2 border-t justify-center">
             <div className="flex items-center grow">
-                <svg
-                    className="hidden sm:block w-4 h-4 mr-2 text-warning-inline shrink-0"
-                    fill="none"
-                    height="24"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                    width="24"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <path d="m9 18 6-6-6-6" />
-                </svg>
+                <ChevronRightIcon className="hidden sm:block w-4 h-4 mr-2 text-warning-inline shrink-0" />
                 <Input
                     ref={termInputRef}
                     className={cn(
+                        "font-mono",
                         "w-full",
                         !!inputError && 'placeholder:text-destructive placeholder:opacity-100'
                     )}

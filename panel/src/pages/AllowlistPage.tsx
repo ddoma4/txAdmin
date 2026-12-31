@@ -109,7 +109,7 @@ function RequestsCard({ canEdit }: { canEdit: boolean }) {
                         <TableBody>
                             {data.requests.map((req) => (
                                 <TableRow key={req.id}>
-                                    <TableCell className="px-3 py-2 font-mono">{req.id}</TableCell>
+                                    <TableCell className="px-3 py-2 tabular-nums">{req.id}</TableCell>
                                     <TableCell className="max-w-32 truncate px-3 py-2" title={`${req.playerDisplayName}\nlicense:${req.license}`}>
                                         {req.playerDisplayName}
                                     </TableCell>

@@ -5,7 +5,8 @@ A fork of [citizenfx/txAdmin](https://github.com/citizenfx/txAdmin) v8.1.3, the 
 ![The dashboard](docs/panel.jpg)
 
 ## What is different
-- **Interface:** the panel, the old server-rendered pages and the in-game menu are rebuilt with [HeroUI](https://heroui.com) and Font Awesome icons. There is only a dark theme.
+- **Interface:** the panel, the old server-rendered pages and the in-game menu are rebuilt with [HeroUI](https://heroui.com), with Lucide and Font Awesome icons, in the style of the ox_lib interface: floating dark panels, one menu for all pages, and the name of your server instead of a logo.
+- **Fonts:** Poppins, and Krom Mono for the console and logs. Krom Mono is a paid font and is not included: it shows where it is installed, and Kode Mono shows everywhere else.
 - **Themes:** every admin picks their own accent color and corner radius.
 - **AI access:** a built-in [MCP](https://modelcontextprotocol.io) server. AI apps can read the live console and do only what the master account allows.
 
@@ -39,12 +40,12 @@ node scripts/install.js "C:/path/to/artifact" --restore "C:/path/to/artifact/txA
 - FxServer-Rust is supported too. It prints `Warning: Monitor resource was edited!` on start, which is expected.
 
 ## Theme changer
-Click your name at the top right, then **Theme**. Pick an accent color and a corner radius. It is saved on the server for your account, so it follows you to every device and into the in-game menu. Other admins keep their own.
+Click your name at the bottom left, then **Theme**. Pick an accent color and a corner radius. It is saved on the server for your account, so it follows you to every device and into the in-game menu. Other admins keep their own.
 
 ## AI access
 ![The AI Access page](docs/ai-access.jpg)
 
-1. Log in to the web panel with the **master account** and open **System > AI Access**.
+1. Log in to the web panel with the **master account** and open **AI access** in the menu.
 2. Turn on **Enabled**.
 3. Click **New Token**, give it a name, and choose what it may do. Use one token for each AI app.
 4. Copy the token. It is shown only once.

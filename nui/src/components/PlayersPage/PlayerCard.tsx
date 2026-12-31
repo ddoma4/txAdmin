@@ -1,8 +1,8 @@
 import React, { memo } from "react";
 import { cn } from "@heroui/react";
 import {
-  faCar, faHelicopter, faMotorcycle, faPersonWalking, faQuestion, faShip, faShieldHalved,
-} from "@fortawesome/free-solid-svg-icons";
+  Car, Helicopter, Motorbike, Footprints, CircleQuestionMark, Ship, ShieldCheck,
+} from "lucide-react";
 import { useSetAssociatedPlayer } from "../../state/playerDetails.state";
 import { formatDistance } from "../../utils/miscUtils";
 import { useTranslate } from "react-polyglot";
@@ -11,12 +11,12 @@ import { useSetPlayerModalVisibility } from "@nui/src/state/playerModal.state";
 import { Icon } from "../ui";
 
 const statusIcons = {
-  unknown: faQuestion,
-  walking: faPersonWalking,
-  driving: faCar,
-  boating: faShip,
-  biking: faMotorcycle,
-  flying: faHelicopter,
+  unknown: CircleQuestionMark,
+  walking: Footprints,
+  driving: Car,
+  boating: Ship,
+  biking: Motorbike,
+  flying: Helicopter,
 };
 
 const getHealthColor = (health: number) => {
@@ -40,15 +40,15 @@ const PlayerCard: React.FC<{ playerData: PlayerData }> = ({ playerData }) => {
   return (
     <button
       type="button"
-      className="flex cursor-pointer flex-col gap-3 rounded-xl bg-surface-secondary p-4 text-left transition-colors hover:bg-surface-tertiary focus-visible:outline-2 focus-visible:outline-accent"
+      className="flex cursor-pointer flex-col gap-3 rounded-2xl bg-surface-secondary p-4 text-left transition-colors hover:bg-surface-tertiary focus-visible:outline-2 focus-visible:outline-accent"
       onClick={handlePlayerClick}
     >
       <span className="flex w-full items-center gap-2">
         <span title={vType.charAt(0).toUpperCase() + vType.slice(1)}>
-          <Icon icon={statusIcons[vType] ?? faQuestion} className="w-5 text-accent" />
+          <Icon icon={statusIcons[vType] ?? CircleQuestionMark} className="w-5 text-accent" />
         </span>
         <span className="text-muted tabular-nums">{id}</span>
-        {admin && <Icon icon={faShieldHalved} className="size-3.5 text-accent" />}
+        {admin && <Icon icon={ShieldCheck} className="size-3.5 text-accent" />}
         <span className="min-w-0 flex-1 truncate font-medium">{displayName}</span>
         <span className="whitespace-nowrap text-muted">{dist < 0 ? `?? m` : formatDistance(dist)}</span>
       </span>

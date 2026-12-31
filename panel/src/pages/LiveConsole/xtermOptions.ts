@@ -59,7 +59,7 @@ export const xtermOptions: ITerminalOptions | ITerminalInitOnlyOptions = {
     cursorStyle: 'bar',
     disableStdin: true,
     drawBoldTextInBrightColors: false,
-    fontFamily: "JetBrains Mono Variable, monospace",
+    fontFamily: '"Krom Mono", "Kode Mono Variable", "JetBrains Mono Variable", monospace',
     fontWeight: "300",
     fontWeightBold: "600",
     allowProposedApi: true,

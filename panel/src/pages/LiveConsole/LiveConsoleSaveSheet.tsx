@@ -108,14 +108,14 @@ function SheetContent({ toTermInput }: Pick<SheetProps, 'toTermInput'>) {
                 <ScrollArea className="max-h-full w-full pr-3 text-sm text-muted" style={{ wordBreak: 'break-word' }}>
                     <button
                         onClick={handleWipeHistory}
-                        className="w-full py-2 rounded-lg bg-secondary hover:bg-primary hover:text-primary-foreground font-sans tracking-wider mb-2"
+                        className="w-full py-2 rounded-lg bg-secondary hover:bg-primary hover:text-primary-foreground font-sans mb-2"
                     >
                         <div className="flex items-center justify-center gap-2">
                             <XIcon className="w-4 h-4 inline" />
                             Clear History
                         </div>
                     </button>
-                    <div className="space-y-2 line-clamp-1 text-sm font-mono tracking-wide  pb-4">
+                    <div className="space-y-2 line-clamp-1 text-sm font-mono  pb-4">
                         {history.map((cmd, index) => (
                             <SheetCommand
                                 key={index}
@@ -127,7 +127,7 @@ function SheetContent({ toTermInput }: Pick<SheetProps, 'toTermInput'>) {
                         ))}
                     </div>
                     {history.length === 0 && (
-                        <div className="w-full h-auto text-center italic tracking-wider">
+                        <div className="w-full h-auto text-center italic ">
                             The command history is empty.
                         </div>
                     )}
@@ -138,14 +138,14 @@ function SheetContent({ toTermInput }: Pick<SheetProps, 'toTermInput'>) {
                 <ScrollArea className="max-h-full w-full pr-3 text-sm text-muted" style={{ wordBreak: 'break-word' }}>
                     <button
                         onClick={handleSaveCommand}
-                        className="w-full py-2 rounded-lg bg-secondary hover:bg-primary hover:text-primary-foreground font-sans tracking-wider mb-2"
+                        className="w-full py-2 rounded-lg bg-secondary hover:bg-primary hover:text-primary-foreground font-sans mb-2"
                     >
                         <div className="flex items-center justify-center gap-2">
                             <PlusIcon className="w-4 h-4 inline" />
                             Add New
                         </div>
                     </button>
-                    <div className="space-y-2 line-clamp-1 text-sm font-mono tracking-wide  pb-4">
+                    <div className="space-y-2 line-clamp-1 text-sm font-mono  pb-4">
                         {bookmarks.map((cmd, index) => (
                             <SheetCommand
                                 key={index}
@@ -157,7 +157,7 @@ function SheetContent({ toTermInput }: Pick<SheetProps, 'toTermInput'>) {
                         ))}
                     </div>
                     {bookmarks.length === 0 && (
-                        <div className="w-full h-auto text-center italic tracking-wider">
+                        <div className="w-full h-auto text-center italic ">
                             There are no saved commands. <br />
                             To save a command, click the star icon next to it.
                         </div>

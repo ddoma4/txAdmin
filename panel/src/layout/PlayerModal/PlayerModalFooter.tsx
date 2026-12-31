@@ -2,7 +2,7 @@ import { DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { PlayerModalRefType, useClosePlayerModal } from "@/hooks/playerModal";
 import { AlertTriangleIcon, MailIcon, ShieldCheckIcon } from "@/components/icons";
-import { KickOneIcon } from '@/components/KickIcons';
+import { KickOneIcon } from '@/components/icons';
 import { useBackendApi } from "@/hooks/fetch";
 import { useAdminPerms } from "@/hooks/auth";
 import { useOpenPromptDialog } from "@/hooks/dialogs";
@@ -156,12 +156,7 @@ export default function PlayerModalFooter({ playerRef, player }: PlayerModalFoot
                 onClick={handleKick}
                 className="pl-2"
             >
-                <KickOneIcon style={{
-                    height: '1.25rem',
-                    width: '1.75rem',
-                    marginRight: '0.25rem',
-                    fill: 'currentcolor'
-                }} /> Kick
+                <KickOneIcon className="size-4" /> Kick
             </Button>
             <Button
                 variant='outline'

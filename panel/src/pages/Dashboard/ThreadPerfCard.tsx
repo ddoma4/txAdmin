@@ -243,7 +243,7 @@ export default function ThreadPerfCard() {
             const dateStr = dateToLocaleDateString(perfCursorData.snap.end, 'short');
             const fullStr = isDateToday(perfCursorData.snap.end) ? timeStr : `${timeStr} - ${dateStr}`;
             return (<>
-                (<span className="text-xs text-warning-inline font-mono">{fullStr}</span>)
+                (<span className="text-xs text-warning-inline tabular-nums">{fullStr}</span>)
             </>);
         } else {
             return dataAge.isStale ? '(minutes ago)' : '(last minute)';
@@ -272,7 +272,7 @@ export default function ThreadPerfCard() {
 
 
     return (
-        <div className="py-2 md:rounded-xl border bg-card shadow-sm flex flex-col col-span-3 fill-foreground h-[20rem] max-h-[20rem]">
+        <div className="py-2 tx-panel flex flex-col col-span-3 fill-foreground h-[20rem] max-h-[20rem]">
             <div className="px-4 flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
                 <h3 className="tracking-tight text-sm font-medium line-clamp-1">
                     {cursorThreadLabel ?? selectedThread} performance {titleTimeIndicator}

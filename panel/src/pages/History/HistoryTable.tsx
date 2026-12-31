@@ -1,3 +1,4 @@
+import { ChevronDownIcon, ChevronUpIcon } from "@/components/icons";
 import { useEffect, useRef, useState } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -32,12 +33,12 @@ function HistoryRow({ action, modalOpener }: HistoryRowProps) {
         rowPrefix = <div className='flex items-center px-1 bg-warning-hint text-warning'>
             <AlertTriangleIcon className='size-5' />
         </div>
-        rowId = <span className='tracking-wider text-warning'>{action.id}</span>
+        rowId = <span className='text-warning'>{action.id}</span>
     } else if (action.type === 'ban') {
         rowPrefix = <div className='flex items-center px-1 bg-destructive-hint text-destructive'>
             <GavelIcon className='size-5' />
         </div>
-        rowId = <span className='tracking-wider text-destructive'>{action.id}</span>
+        rowId = <span className='text-destructive'>{action.id}</span>
     } else {
         throw new Error(`Invalid action type: ${action.type}`);
     }
@@ -64,7 +65,7 @@ function HistoryRow({ action, modalOpener }: HistoryRowProps) {
             )}>
                 <div className='flex justify-start gap-2'>
                     {rowPrefix}
-                    <div className='p-2 font-mono'>
+                    <div className='p-2 tabular-nums'>
                         {rowId}
                     </div>
                     <div className='grow flex justify-end items-center my-auto pr-2 text-muted'>
@@ -154,7 +155,7 @@ type SortableTableHeaderProps = {
 function SortableTableHeader({ label, sortKey, sortingState, setSorting, className }: SortableTableHeaderProps) {
     const isSorted = sortingState.key === sortKey;
     const isDesc = sortingState.desc;
-    const sortIcon = isSorted ? (isDesc ? '▼' : '▲') : <></>;
+    const sortIcon = isSorted ? (isDesc ? <ChevronDownIcon /> : <ChevronUpIcon />) : <></>;
     const onClick = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
         e.preventDefault();
         setSorting({
@@ -166,7 +167,7 @@ function SortableTableHeader({ label, sortKey, sortingState, setSorting, classNa
         <th
             onClick={onClick}
             className={cn(
-                'py-2 px-4 text-left font-light tracking-wider cursor-pointer hover:dark:bg-zinc-600',
+                'py-2 px-4 text-left cursor-pointer hover:dark:bg-zinc-600',
                 isSorted && 'font-medium dark:bg-zinc-700',
                 className,
             )}
@@ -180,7 +181,7 @@ function SortableTableHeader({ label, sortKey, sortingState, setSorting, classNa
 function NonSortableTableHeader({ label, className }: { label: string, className?: string }) {
     return (
         <th className={cn(
-            'py-2 px-4 font-light tracking-wider text-left text-muted',
+            'py-2 px-4 text-left text-muted',
             className,
         )} >
             {label}
@@ -315,7 +316,7 @@ export default function HistoryTable({ search, filterbyType, filterbyAdmin }: Hi
 
     return (
         <div
-            className="w-full max-h-full min-h-96 overflow-auto border md:rounded-lg"
+            className="w-full max-h-full min-h-96 overflow-auto tx-panel"
             style={{ overflowAnchor: "none" }}
         >
             {/* <div

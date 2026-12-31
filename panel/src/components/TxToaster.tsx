@@ -109,7 +109,7 @@ export const CustomToast = ({ t, type, data }: CustomToastProps) => {
                     </>
                 )}
                 {type === 'error' && (
-                    <small className="block text-xs tracking-wide text-muted">
+                    <small className="block text-xs text-muted">
                         For support, visit&nbsp;
                         <a
                             href="https://discord.gg/uAmsGa2"

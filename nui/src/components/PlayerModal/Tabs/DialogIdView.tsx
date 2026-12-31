@@ -1,6 +1,6 @@
 import React from "react";
 import { Button } from "@heroui/react";
-import { faCopy } from "@fortawesome/free-solid-svg-icons";
+import { Copy } from "lucide-react";
 import { Icon } from "../../ui";
 import { usePlayerDetailsValue } from "../../../state/playerDetails.state";
 import { copyToClipboard } from "../../../utils/copyToClipboard";
@@ -26,7 +26,7 @@ const DialogIdView: React.FC = () => {
     <div key={id} className="flex items-center gap-2 rounded-lg bg-surface-secondary py-1 pr-1 pl-3">
       <code className="flex-1 text-sm break-all">{id}</code>
       <Button isIconOnly size="sm" variant="ghost" aria-label="Copy" onPress={() => handleCopyToClipboard(id)}>
-        <Icon icon={faCopy} />
+        <Icon icon={Copy} />
       </Button>
     </div>
   )) : <em className="text-muted">{emptyText}</em>;

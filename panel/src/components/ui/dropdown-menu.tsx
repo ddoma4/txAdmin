@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from "react"
 import { Dropdown, Header, Pressable, Separator } from "@heroui/react"
+import { Check } from "@/components/icons"
 
 export const DropdownMenu = Dropdown
 
@@ -33,7 +34,7 @@ export const DropdownMenuCheckboxItem = ({ checked, onCheckedChange, children, c
     onSelectionChange={() => onCheckedChange?.(!checked)}
   >
     <Dropdown.Item id="on" textValue={String(children)} className={className}>
-      <Dropdown.ItemIndicator />
+      <Dropdown.ItemIndicator>{({ isSelected }) => isSelected ? <Check /> : null}</Dropdown.ItemIndicator>
       {children}
     </Dropdown.Item>
   </Dropdown.Section>
@@ -54,7 +55,7 @@ export const DropdownMenuRadioGroup = ({ value, onValueChange, children, "aria-l
 type RadioItemProps = { value: string; className?: string; children: ReactNode }
 export const DropdownMenuRadioItem = ({ value, className, children }: RadioItemProps) => (
   <Dropdown.Item id={value} textValue={String(children)} className={className}>
-    <Dropdown.ItemIndicator />
+    <Dropdown.ItemIndicator>{({ isSelected }) => isSelected ? <Check /> : null}</Dropdown.ItemIndicator>
     {children}
   </Dropdown.Item>
 )

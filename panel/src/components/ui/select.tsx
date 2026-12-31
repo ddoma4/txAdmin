@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { Check, ChevronDownIcon } from "@/components/icons"
 import { ListBox, Select as HeroSelect, Separator } from "@heroui/react"
 
 type SelectProps = {
@@ -34,7 +35,7 @@ type SelectTriggerProps = { id?: string; className?: string; children: ReactNode
 export const SelectTrigger = ({ id, className, children }: SelectTriggerProps) => (
   <HeroSelect.Trigger id={id} className={className}>
     {children}
-    <HeroSelect.Indicator />
+    <HeroSelect.Indicator><ChevronDownIcon /></HeroSelect.Indicator>
   </HeroSelect.Trigger>
 )
 
@@ -54,7 +55,7 @@ type SelectItemProps = { value: string; className?: string; disabled?: boolean; 
 export const SelectItem = ({ value, className, disabled, children }: SelectItemProps) => (
   <ListBox.Item id={value} textValue={typeof children === "string" ? children : value} className={className} isDisabled={disabled}>
     {children}
-    <ListBox.ItemIndicator />
+    <ListBox.ItemIndicator>{({ isSelected }) => isSelected ? <Check /> : null}</ListBox.ItemIndicator>
   </ListBox.Item>
 )
 

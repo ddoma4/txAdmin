@@ -427,7 +427,7 @@ export default function MultiIdsList({ idsOnline, idsOffline, type, src, onRemov
             </div>
         </div>
         <div className="relative border rounded">
-            <p className='font-mono break-all whitespace-pre-wrap rounded-[inherit] overflow-hidden divide-y divide-border/50 text-muted text-xs leading-6 tracking-wider'>
+            <p className='tabular-nums break-all whitespace-pre-wrap rounded-[inherit] overflow-hidden divide-y divide-border/50 text-muted text-xs leading-6 '>
                 {!hasAnyIdAvailable && <span className="block px-1 opacity-50 italic">{emptyMessage}</span>}
                 {allIds.map((id) => (
                     <IdLine
@@ -446,7 +446,7 @@ export default function MultiIdsList({ idsOnline, idsOffline, type, src, onRemov
                     />
                 ))}
                 {isInRemovalMode && (
-                    <div className="px-2 py-1 flex flex-wrap justify-center xs:justify-between items-center gap-2 bg-destructive text-destructive-foreground font-sans text-xs leading-6 tracking-wider select-none">
+                    <div className="px-2 py-1 flex flex-wrap justify-center xs:justify-between items-center gap-2 bg-destructive text-destructive-foreground font-sans text-xs leading-6 select-none">
                         <span
                             className={cn(
                                 'block font-semibold my-[1px]'
@@ -474,7 +474,7 @@ export default function MultiIdsList({ idsOnline, idsOffline, type, src, onRemov
             {isInCompareMode && !compareMatches.length && (
                 <>
                     <div className="absolute inset-0 bg-surface-secondary rounded-[inherit] flex items-center justify-center p-4">
-                        <span className="text-xl tracking-wider text-warning-inline">No matching {typeStr} found.</span>
+                        <span className="text-xl text-warning-inline">No matching {typeStr} found.</span>
                     </div>
                 </>
             )}

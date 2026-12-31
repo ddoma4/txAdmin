@@ -8,7 +8,6 @@
 @import "@fontsource/poppins/latin-ext-600.css";
 /* Poppins has no Greek or Cyrillic letters: those come from Inter. */
 @import "@fontsource-variable/inter";
-@import "@fortawesome/fontawesome-svg-core/styles.css" layer(base);
 
 @theme {
   --font-sans: "Poppins", "Inter Variable", system-ui, sans-serif;
@@ -19,6 +18,15 @@
 }
 
 @layer base {
+  /* Icons follow the size of the text, unless a class changes it */
+  .lucide {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.2em;
+  }
+
   /* HeroUI mixes its soft colors with transparency, but every panel here is solid */
   .dark {
     --fill: var(--surface-secondary);
@@ -45,7 +53,7 @@ body {
 
 body {
   margin: 0;
-  padding: 1.25rem 2.5rem;
+  padding: 1rem;
   height: 100vh;
   box-sizing: border-box;
   overflow: hidden;

@@ -34,7 +34,7 @@ const variants = {
 
 const sizes = {
   default: "",
-  inline: "h-5 md:h-5 px-1.5 gap-1 text-xs tracking-wider rounded-md",
+  inline: "h-5 md:h-5 px-1.5 gap-1 text-xs rounded-md",
   xs: "h-7 md:h-7 px-2 rounded-lg",
   sm: "h-9 md:h-8 px-3",
   lg: "h-11 md:h-10 px-8",

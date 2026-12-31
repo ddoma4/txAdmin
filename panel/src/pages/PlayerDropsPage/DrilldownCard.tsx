@@ -20,29 +20,29 @@ export function DrilldownCardLoading({ isError }: { isError?: boolean }) {
             <div className="text-center space-x-2 text-sm text-muted">
                 <span>Loading...</span>
             </div>
-            <div className="pb-2 md:rounded-xl border bg-cardx shadow-sm flex flex-col">
-                <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-b md:rounded-t-[inherit] bg-secondary/35">
+            <div className="pb-2 tx-panel flex flex-col">
+                <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 md:rounded-t-[inherit]">
                     <div className="flex items-center space-x-2">
                         <div className='hidden xs:block'><FolderOpenIcon className="size-4" /></div>
-                        <h2 className="font-mono text-sm">Overview</h2>
+                        <h2 className="text-sm font-medium">Overview</h2>
                     </div>
                 </div>
                 <div className="px-4 py-2 flex flex-wrap justify-evenly gap-4 text-muted">
                     <PlayerDropsLoadingSpinner isError={isError} />
                 </div>
-                <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-b bg-secondary/35">
+                <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-separator">
                     <div className="flex items-center space-x-2">
                         <div className='hidden xs:block'><ShapesIcon className="size-4" /></div>
-                        <h2 className="font-mono text-sm">Environment Changes</h2>
+                        <h2 className="text-sm font-medium">Environment Changes</h2>
                     </div>
                 </div>
                 <div className="px-4 pt-2 pb-4">
                     <PlayerDropsLoadingSpinner isError={isError} />
                 </div>
-                <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-b bg-secondary/35">
+                <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-separator">
                     <div className="flex items-center space-x-2">
                         <div className='hidden xs:block'><SkullIcon className="size-4" /></div>
-                        <h2 className="font-mono text-sm">Crash Reasons</h2>
+                        <h2 className="text-sm font-medium">Crash Reasons</h2>
                     </div>
                 </div>
                 <div className="px-4 pt-2 pb-4 space-y-4">
@@ -88,32 +88,32 @@ const DrilldownCardInner = function DrilldownCard({
             )}>
                 <span>Period from <InlineCode title={windowStartDate.toISOString()}>{windowStartStr}</InlineCode> to <InlineCode title={windowEndDate.toISOString()}>{windowEndStr}</InlineCode>.</span>
             </div>
-            <div className="md:rounded-xl border shadow-sm flex flex-col">
+            <div className="tx-panel flex flex-col">
                 <div className="rounded-t-[inherit]">
-                    <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-b rounded-t-[inherit] bg-secondary/35">
+                    <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 rounded-t-[inherit]">
                         <div className="flex items-center space-x-2">
                             <div className='hidden xs:block'><FolderOpenIcon className="size-4" /></div>
-                            <h2 className="font-mono text-sm">Period Overview</h2>
+                            <h2 className="text-sm font-medium">Period Overview</h2>
                         </div>
                     </div>
                     <DrilldownOverviewSubcard dropTypes={windowData.dropTypes} />
                 </div>
 
                 <div className="pb-4">
-                    <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-b bg-secondary/35">
+                    <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-separator">
                         <div className="flex items-center space-x-2">
                             <div className='hidden xs:block'><BoxIcon className="size-4" /></div>
-                            <h2 className="font-mono text-sm">Resource Kicks</h2>
+                            <h2 className="text-sm font-medium">Resource Kicks</h2>
                         </div>
                     </div>
                     <DrilldownResourcesSubcard resKicks={windowData.resKicks} />
                 </div>
 
                 <div className="pb-4">
-                    <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-b bg-secondary/35">
+                    <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-separator">
                         <div className="flex items-center space-x-2">
                             <div className='hidden xs:block'><ShapesIcon className="size-4" /></div>
-                            <h2 className="font-mono text-sm">Environment Changes</h2>
+                            <h2 className="text-sm font-medium">Environment Changes</h2>
                             <DynamicNewItem featName="playerDropsEnvChangesReversed" durationDays={14}>
                                 <span className="text-2xs text-warning-inline/80">Note: This list now shows the most recent changes first.</span>
                             </DynamicNewItem>
@@ -123,10 +123,10 @@ const DrilldownCardInner = function DrilldownCard({
                 </div>
 
                 <div className="">
-                    <div className="flex flex-row items-center justify-between shrink px-1 sm:px-4 border-t border-b bg-secondary/35">
+                    <div className="flex flex-row items-center justify-between shrink px-1 sm:px-4 border-t border-separator">
                         <div className="flex items-center py-2 space-x-2">
                             <div className='hidden xs:block'><SkullIcon className="size-4" /></div>
-                            <h2 className="font-mono text-sm">Crash Reasons</h2>
+                            <h2 className="text-sm font-medium">Crash Reasons</h2>
                         </div>
                         <div className="flex gap-2">
                             <Select

@@ -35,7 +35,7 @@ export default function SwitchText({ checkedLabel, uncheckedLabel, variant = 'de
             } as React.CSSProperties}
             {...props}
         >
-            <span className="text-sm font-medium leading-none tracking-wide text-muted select-none">
+            <span className="text-sm font-medium leading-none text-muted select-none">
                 {props.checked ? checkedLabel : uncheckedLabel}
             </span>
         </Switch>

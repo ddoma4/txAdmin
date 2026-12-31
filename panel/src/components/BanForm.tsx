@@ -105,7 +105,7 @@ export default forwardRef(function BanForm({ banTemplates, disabled, onNavigateA
                    
                 >
                     <span
-                        className="inline-block pr-1 font-mono opacity-75 min-w-[4ch]"
+                        className="inline-block pr-1 tabular-nums opacity-75 min-w-[4ch]"
                     >{duration}</span> {reason}
                 </DropDownSelectItem>
             );
@@ -178,7 +178,7 @@ export default forwardRef(function BanForm({ banTemplates, disabled, onNavigateA
                                 <ClipboardPasteIcon className="size-5" />
                             </button>
                         </DropDownSelectTrigger>
-                        <DropDownSelectContent className="tracking-wide w-[calc(100vw-1rem)] sm:max-w-(--breakpoint-sm)" onValueChange={handleTemplateSelectChange}>
+                        <DropDownSelectContent className="w-[calc(100vw-1rem)] sm:max-w-(--breakpoint-sm)" onValueChange={handleTemplateSelectChange}>
                             {banTemplatesContentNode}
                         </DropDownSelectContent>
                     </DropDownSelect>
@@ -194,10 +194,10 @@ export default forwardRef(function BanForm({ banTemplates, disabled, onNavigateA
                         value={currentDuration}
                         disabled={disabled}
                     >
-                        <SelectTrigger id="durationSelect" className="tracking-wide">
+                        <SelectTrigger id="durationSelect" className="">
                             <SelectValue placeholder="Select Duration" />
                         </SelectTrigger>
-                        <SelectContent className="tracking-wide">
+                        <SelectContent className="">
                             <SelectItem value="custom" className="font-bold">Custom (set below)</SelectItem>
                             <SelectItem value="2 hours">2 HOURS</SelectItem>
                             <SelectItem value="8 hours">8 HOURS</SelectItem>
@@ -223,12 +223,12 @@ export default forwardRef(function BanForm({ banTemplates, disabled, onNavigateA
                             value={customUnits}
                         >
                             <SelectTrigger
-                                className="tracking-wide"
+                                className=""
                                 id="durationUnits"
                             >
                                 <SelectValue />
                             </SelectTrigger>
-                            <SelectContent className="tracking-wide">
+                            <SelectContent className="">
                                 <SelectItem value="hours">HOURS</SelectItem>
                                 <SelectItem value="days">DAYS</SelectItem>
                                 <SelectItem value="weeks">WEEKS</SelectItem>

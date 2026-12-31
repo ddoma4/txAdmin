@@ -1,3 +1,4 @@
+import { ChevronDownIcon, ChevronUpIcon } from "@/components/icons";
 import { useEffect, useRef, useState } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -104,7 +105,7 @@ type SortableTableHeaderProps = {
 function SortableTableHeader({ label, sortKey, sortingState, setSorting, className }: SortableTableHeaderProps) {
     const isSorted = sortingState.key === sortKey;
     const isDesc = sortingState.desc;
-    const sortIcon = isSorted ? (isDesc ? '▼' : '▲') : <></>;
+    const sortIcon = isSorted ? (isDesc ? <ChevronDownIcon /> : <ChevronUpIcon />) : <></>;
     const onClick = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
         e.preventDefault();
         setSorting({
@@ -116,7 +117,7 @@ function SortableTableHeader({ label, sortKey, sortingState, setSorting, classNa
         <th
             onClick={onClick}
             className={cn(
-                'py-2 px-4 text-left font-light tracking-wider cursor-pointer hover:dark:bg-zinc-600',
+                'py-2 px-4 text-left cursor-pointer hover:dark:bg-zinc-600',
                 isSorted && 'font-medium dark:bg-zinc-700',
                 className,
             )}
@@ -250,7 +251,7 @@ export default function PlayersTable({ search, filters }: PlayersTableProps) {
 
     return (
         <div
-            className="w-full max-h-full min-h-96 overflow-auto border md:rounded-lg"
+            className="w-full max-h-full min-h-96 overflow-auto tx-panel"
             style={{ overflowAnchor: "none" }}
         >
             {/* <div
@@ -261,7 +262,7 @@ export default function PlayersTable({ search, filters }: PlayersTableProps) {
                 <table className='w-full caption-bottom text-sm select-none'>
                     <TableHeader>
                         <tr className='sticky top-0 z-10 dark:bg-surface-secondary text-secondary-foreground text-base shadow-md transition-colors'>
-                            <th className='py-2 px-4 font-light tracking-wider text-left text-muted'>
+                            <th className='py-2 px-4 text-left text-muted'>
                                 Display Name
                             </th>
                             <SortableTableHeader

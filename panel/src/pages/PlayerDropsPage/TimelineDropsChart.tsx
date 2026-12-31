@@ -27,7 +27,7 @@ const ChartLabels = memo(({ categories }: { categories: string[] }) => {
                         borderColor: playerDropCategories[catName].border,
                     }}
                 />
-                <span className="tracking-wider">
+                <span className="">
                     {playerDropCategories[catName].label}:
                 </span>
                 <div className="grow text-right font-semibold min-w-[3ch] text-muted">
@@ -103,7 +103,7 @@ function TimelineDropsChart({ chartData, chartName, width, height, rangeSelected
 
     if (!width || !height) return null;
     if (renderError) {
-        return <div className="absolute inset-0 p-4 flex flex-col gap-4 items-center justify-center text-center text-lg font-mono text-destructive-inline">
+        return <div className="absolute inset-0 p-4 flex flex-col gap-4 items-center justify-center text-center text-lg tabular-nums text-destructive-inline">
             Render Error: {renderError}
             <br />
             <Button
@@ -133,7 +133,7 @@ function TimelineDropsChart({ chartData, chartName, width, height, rangeSelected
             className="p-2 rounded-md border shadow-lg bg-surface-tertiary/90 /90 pointer-events-none transition-all"
         >
             <ChartLabels categories={chartData.categoriesSorted} />
-            <div className="change-flag w-full mt-1 bg-card rounded-md border text-center text-xs tracking-wider" />
+            <div className="change-flag w-full mt-1 bg-card rounded-md border text-center text-xs " />
         </div>
         <svg
             ref={svgRef}

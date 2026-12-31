@@ -22,12 +22,12 @@ function HeaderNoServer() {
                 {/* Unconfigured Server */}
                 {/* Server Not Configured */}
                 {/* Server Not Yet Configured */}
-                Welcome to txAdmin!
+                Welcome!
             </div>
-            <div className="text-sm xs:text-base font-normal tracking-wide text-muted">
+            <div className="text-sm xs:text-base font-normal text-muted">
                 {/* please login to set it up */}
                 {/* login to configure it */}
-                please login to continue
+                Log in to continue
             </div>
         </div>
     )
@@ -49,7 +49,7 @@ function HeaderServerInfo() {
                 {server.name}
             </div>
             <div className="text-sm xs:text-base text-muted">
-                Login to continue
+                Log in to continue
             </div>
         </div>
     </>)
@@ -178,46 +178,42 @@ export default function Login() {
                     <HeaderServerInfo />
                 </CardTitle>
             </CardHeader>
-            <CardContent className="flex flex-col pt-4 gap-4 border-t rounded-b-[inherit] bg-card">
+            <CardContent className="flex flex-col gap-4 rounded-b-[inherit]">
                 {/* Error message */}
                 {errorMessage && <div className="text-center text-sm whitespace-pre-wrap text-destructive-inline">
                     {errorMessage}
                 </div>}
 
                 {/* Form */}
-                <div className="flex flex-col xs:grid grid-cols-8 gap-2 xs:gap-4 items-baseline">
-                    <Label className="col-span-2" htmlFor="frm-login">
+                <div className="flex flex-col gap-2">
+                    <Label htmlFor="frm-login">
                         Username
                     </Label>
                     <Input
                         id="frm-login"
                         ref={usernameRef}
                         type="text"
-                        placeholder="username"
-                        autoCapitalize='off'
+                                                autoCapitalize='off'
                         autoComplete='off'
-                        className="col-span-6"
                         required
                     />
                 </div>
-                <div className="flex flex-col xs:grid grid-cols-8 gap-2 xs:gap-4 items-baseline">
-                    <Label className="col-span-2" htmlFor="frm-password">
+                <div className="flex flex-col gap-2">
+                    <Label htmlFor="frm-password">
                         Password
                     </Label>
                     <Input
                         id="frm-password"
                         ref={passwordRef}
                         type="password"
-                        placeholder='password'
-                        autoCapitalize='off'
+                                                autoCapitalize='off'
                         autoComplete='off'
-                        className="col-span-6"
                         required
                     />
                 </div>
 
                 {/* Buttons */}
-                <Button variant='outline' disabled={isFetching}>
+                <Button className="mt-2" disabled={isFetching}>
                     {isFetching ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
@@ -225,8 +221,8 @@ export default function Login() {
                     )} Login
                 </Button>
                 <Button
-                    className="cfxrebtn"
-                    variant='outline'
+                    type="button"
+                    variant='secondary'
                     disabled={isFetching}
                     onClick={handleRedirect}
                 >

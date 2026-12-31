@@ -146,7 +146,7 @@ export function HistorySearchBox({ doSearch, initialState, adminStats }: History
         return adminStats.find((admin) => admin.name === authData.name)?.actions || 0;
     }, [adminStats, authData.name]);
     return (
-        <div className="p-4 mb-2 md:mb-4 md:rounded-xl border border-border bg-card text-card-foreground shadow-sm">
+        <div className="p-4 mb-2 md:mb-4 tx-panel">
             <div className="flex flex-wrap-reverse gap-2">
                 <div className='relative min-w-44 grow'>
                     <Input
@@ -168,7 +168,7 @@ export function HistorySearchBox({ doSearch, initialState, adminStats }: History
                         </button>
                     ) : (
                         <div className="absolute right-2 inset-y-0 flex items-center text-zinc-500 dark:text-zinc-400 select-none pointer-events-none">
-                            <InlineCode className="text-xs tracking-wide">ctrl+f</InlineCode>
+                            <InlineCode className="text-xs ">ctrl+f</InlineCode>
                         </div>
                     )}
                 </div>

@@ -64,5 +64,5 @@ export default function CodeEditor({ ref, initialValue, language, label, classNa
         },
     }), [initialValue]);
 
-    return <div ref={containerRef} className={cn("min-h-0 overflow-hidden rounded-lg border", className)} />;
+    return <div ref={containerRef} className={cn("min-h-0 overflow-hidden tx-panel", className)} />;
 }

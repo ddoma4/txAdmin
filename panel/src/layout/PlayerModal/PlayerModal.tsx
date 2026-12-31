@@ -115,12 +115,12 @@ export default function PlayerModal() {
     if (modalData) {
         if (modalData.player.netid) {
             pageTitle = <>
-                <span className="text-success-inline font-mono mr-2">[{modalData.player.netid}]</span>
+                <span className="text-success-inline tabular-nums mr-2">[{modalData.player.netid}]</span>
                 {modalData.player.displayName}
             </>;
         } else {
             pageTitle = <>
-                <span className="text-destructive-inline font-mono mr-2">[OFF]</span>
+                <span className="text-destructive-inline tabular-nums mr-2">[OFF]</span>
                 {modalData.player.displayName}
             </>;
         }
@@ -134,7 +134,7 @@ export default function PlayerModal() {
         <Dialog open={isModalOpen} onOpenChange={handleOpenClose}>
             <DialogContent className="max-w-2xl h-full sm:h-auto max-h-full p-0 gap-1 sm:gap-4 flex flex-col">
                 <DialogHeader className="px-4 py-3 border-b">
-                    <DialogTitle className="tracking-wide line-clamp-1 leading-7 break-all mr-6">
+                    <DialogTitle className="line-clamp-1 leading-7 break-all mr-6">
                         {pageTitle}
                     </DialogTitle>
                 </DialogHeader>
@@ -145,11 +145,11 @@ export default function PlayerModal() {
                             <Button
                                 id={`player-modal-tab-${tab.title}`}
                                 key={tab.title}
-                                variant={selectedTab === tab.title ? "secondary" : "ghost"}
+                                variant={selectedTab === tab.title ? "default" : "ghost"}
                                 className={cn(
-                                    'w-full tracking-wider justify-center md:justify-start',
-                                    'h-7 rounded-sm px-2 text-sm',
-                                    'md:h-10 md:text-base',
+                                    'w-full justify-center md:justify-start',
+                                    'h-8 rounded-2xl px-3 text-sm',
+                                    'md:h-10',
                                     tab.className,
                                 )}
                                 onClick={() => setSelectedTab(tab.title)}

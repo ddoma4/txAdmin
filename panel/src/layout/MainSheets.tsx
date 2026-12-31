@@ -1,122 +1,18 @@
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { ServerSidebar } from "./ServerSidebar/ServerSidebar";
-import { useGlobalMenuSheet, usePlayerlistSheet, useServerSheet } from "@/hooks/sheets";
-import { MenuNavLink, NavLink } from "@/components/MainPageLink";
-import { ClipboardCheckIcon, DoorOpenIcon, ListIcon, PieChartIcon, RobotIcon, ScrollIcon, SettingsIcon, UserSquare2Icon, UsersIcon, ZapIcon } from "@/components/icons";
-import { PlayerlistSidebar } from "./PlayerlistSidebar/PlayerlistSidebar";
-import { useAdminPerms } from "@/hooks/auth";
-import { LogoFullSquareGreen } from "@/components/Logos";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
+import { useGlobalMenuSheet, usePlayerlistSheet } from "@/hooks/sheets";
+import Navigation from "./Navigation";
+import ServerPanel from "./ServerPanel";
 
-
-export function GlobalMenuSheet() {
-    const { isSheetOpen, setIsSheetOpen } = useGlobalMenuSheet();
-    const { hasPerm } = useAdminPerms();
-
-    return (
-        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-            <SheetContent
-                side='left'
-                className="p-0 flex flex-col gap-0 w-full xs:w-3/4 select-none"
-            >
-                <ScrollArea className="h-full px-6 [&_svg]:shrink-0">
-                    <SheetHeader>
-                        <SheetTitle className="py-6">
-                            <NavLink href="/">
-                                <LogoFullSquareGreen className="h-9 hover:scale-105 hover:brightness-110" />
-                            </NavLink>
-                        </SheetTitle>
-                    </SheetHeader>
-
-                    <div className="mb-4">
-                        <h2 className="mb-1.5 text-lg font-semibold tracking-tight">
-                            Global Menu
-                        </h2>
-                        <div className="flex flex-wrap flex-row xs:grid grid-cols-2 gap-4">
-                            <MenuNavLink href="/players">
-                                <UsersIcon className="h-4 w-4" />Players
-                            </MenuNavLink>
-                            <MenuNavLink href="/history">
-                                <ScrollIcon className="h-4 w-4" />History
-                            </MenuNavLink>
-                            <MenuNavLink href="/insights/player-drops">
-                                <DoorOpenIcon className="h-4 w-4" />Player Drops
-                            </MenuNavLink>
-                            <MenuNavLink href="/allowlist">
-                                <ClipboardCheckIcon className="h-4 w-4" />Allowlist
-                            </MenuNavLink>
-                            <MenuNavLink href="/admins" disabled={!hasPerm('manage.admins')}>
-                                <UserSquare2Icon className="h-4 w-4" />Admins
-                            </MenuNavLink>
-                            <MenuNavLink href="/settings" disabled={!hasPerm('settings.view')}>
-                                <SettingsIcon className="h-4 w-4" />Settings
-                            </MenuNavLink>
-                        </div>
-                    </div>
-                    <div className="mb-4">
-                        <h2 className="mb-1.5 text-lg font-semibold tracking-tight">
-                            System Menu
-                        </h2>
-                        <div className="flex flex-wrap flex-row xs:grid grid-cols-2 gap-4">
-                            <MenuNavLink href="/system/master-actions">
-                                <ZapIcon className="h-4 w-4" />Master Actions
-                            </MenuNavLink>
-                            <MenuNavLink href="/system/ai-access" disabled={!hasPerm('master')}>
-                                <RobotIcon className="h-4 w-4" />AI Access
-                            </MenuNavLink>
-                            <MenuNavLink href="/system/diagnostics">
-                                <PieChartIcon className="h-4 w-4" />Diagnostics
-                            </MenuNavLink>
-                            <MenuNavLink href="/system/console-log" disabled={!hasPerm('txadmin.log.view')}>
-                                <ListIcon className="h-4 w-4" />Console Log
-                            </MenuNavLink>
-                            <MenuNavLink href="/system/action-log" disabled={!hasPerm('txadmin.log.view')}>
-                                <ListIcon className="h-4 w-4" />Action Log
-                            </MenuNavLink>
-                        </div>
-                    </div>
-                </ScrollArea>
-            </SheetContent>
-        </Sheet>
-    );
-}
-
-export function ServerSidebarSheet() {
-    const { isSheetOpen, setIsSheetOpen } = useServerSheet();
-    return (
-        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-            <SheetContent
-                side='left'
-                className="w-full xs:w-3/4 p-0"
-            >
-                <ScrollArea className="h-full">
-                    <ServerSidebar isSheet />
-                </ScrollArea>
-            </SheetContent>
-        </Sheet>
-    );
-}
-
-export function PlayersSidebarSheet() {
-    const { isSheetOpen, setIsSheetOpen } = usePlayerlistSheet();
-    return (
-        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-            <SheetContent
-                side='right'
-                className="w-full xs:w-3/4 p-0"
-            >
-                <ScrollArea className="h-full">
-                    <PlayerlistSidebar isSheet />
-                </ScrollArea>
-            </SheetContent>
-        </Sheet>
-    );
-}
 
 export default function MainSheets() {
+    const menu = useGlobalMenuSheet();
+    const server = usePlayerlistSheet();
     return <>
-        <GlobalMenuSheet />
-        <ServerSidebarSheet />
-        <PlayersSidebarSheet />
+        <Sheet open={menu.isSheetOpen} onOpenChange={menu.setIsSheetOpen}>
+            <SheetContent side="left" className="w-72 p-0" aria-label="Menu"><Navigation /></SheetContent>
+        </Sheet>
+        <Sheet open={server.isSheetOpen} onOpenChange={server.setIsSheetOpen}>
+            <SheetContent side="right" className="w-80 p-0" aria-label="Server and players"><ServerPanel isSheet /></SheetContent>
+        </Sheet>
     </>;
 }

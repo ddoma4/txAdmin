@@ -1,13 +1,8 @@
 import React, { ReactNode } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { config, IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { cn, Label, ListBox, Modal, Select, Spinner } from "@heroui/react";
-import { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
+import { Check, ChevronDown, type LucideIcon, TriangleAlert } from "lucide-react";
 
-//The styles are imported in index.css, inside of a layer, so that utility classes can change the size
-config.autoAddCss = false;
-
-export const Icon: React.FC<{ icon: IconDefinition; className?: string }> = (props) => <FontAwesomeIcon {...props} />;
+export const Icon: React.FC<{ icon: LucideIcon; className?: string }> = ({ icon: Lucide, className }) => <Lucide className={className} />;
 
 export const Loading: React.FC = () => (
   <div className="flex w-full flex-1 items-center justify-center p-6"><Spinner size="lg" /></div>
@@ -15,7 +10,7 @@ export const Loading: React.FC = () => (
 
 export const EmptyMessage: React.FC<{ children: ReactNode }> = ({ children }) => (
   <div className="flex h-full flex-1 flex-col items-center justify-center gap-3 p-6 text-center text-lg text-muted">
-    <Icon icon={faTriangleExclamation} className="size-8" />
+    <Icon icon={TriangleAlert} className="size-8" />
     {children}
   </div>
 );
@@ -57,12 +52,12 @@ export const OptionSelect: React.FC<OptionSelectProps> = ({ label, value, onChan
     onChange={(key) => { if (key !== null) onChange(String(key)); }}
   >
     {!hideLabel && <Label>{label}</Label>}
-    <Select.Trigger><Select.Value /><Select.Indicator /></Select.Trigger>
+    <Select.Trigger><Select.Value /><Select.Indicator><ChevronDown /></Select.Indicator></Select.Trigger>
     <Select.Popover>
       <ListBox>
         {options.map((option) => (
           <ListBox.Item key={option.value} id={option.value} textValue={option.label}>
-            {option.label}<ListBox.ItemIndicator />
+            {option.label}<ListBox.ItemIndicator>{({ isSelected }) => isSelected ? <Check /> : null}</ListBox.ItemIndicator>
           </ListBox.Item>
         ))}
       </ListBox>

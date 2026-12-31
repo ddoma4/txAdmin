@@ -105,7 +105,7 @@ const SuccessContent = ({ reportId }: { reportId: string }) => (
         <p className="text-muted pt-2">
             Please send this ID to the support team in <TxAnchor
                 href="https://discord.gg/uAmsGa2"
-                className="font-semibold tracking-wide text-foreground"
+                className="font-semibold text-foreground"
             >
                 discord.gg/txAdmin
             </TxAnchor>.

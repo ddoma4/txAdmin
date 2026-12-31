@@ -1,6 +1,8 @@
 import React, { ReactNode } from "react";
 import { atom, getDefaultStore, useAtomValue } from "jotai";
-import { Alert, cn } from "@heroui/react";
+import { cn } from "@heroui/react";
+import { CircleCheck, CircleAlert, Info, CircleX } from "lucide-react";
+import { Icon } from "../components/ui";
 
 type SnackbarOptions = {
   variant?: "default" | "success" | "error" | "warning" | "info";
@@ -34,10 +36,16 @@ const enqueueSnackbar = (
 const api = { enqueueSnackbar, closeSnackbar };
 export const useSnackbar = () => api;
 
-const status = { default: "default", success: "success", error: "danger", warning: "warning", info: "accent" } as const;
+const types = {
+  default: { icon: Info, className: "text-muted" },
+  info: { icon: Info, className: "text-accent" },
+  success: { icon: CircleCheck, className: "text-success" },
+  warning: { icon: CircleAlert, className: "text-warning" },
+  error: { icon: CircleX, className: "text-danger" },
+};
 const places = {
-  "top-left": "top-5 left-10", "top-center": "top-5 left-1/2 -translate-x-1/2", "top-right": "top-5 right-10",
-  "bottom-left": "bottom-5 left-10", "bottom-center": "bottom-5 left-1/2 -translate-x-1/2", "bottom-right": "bottom-5 right-10",
+  "top-left": "top-4 left-4", "top-center": "top-4 left-1/2 -translate-x-1/2", "top-right": "top-4 right-4",
+  "bottom-left": "bottom-4 left-4", "bottom-center": "bottom-4 left-1/2 -translate-x-1/2", "bottom-right": "bottom-4 right-4",
 } as const;
 
 export const Snackbars: React.FC = () => {
@@ -50,10 +58,12 @@ export const Snackbars: React.FC = () => {
           {snackbars
             .filter(({ anchorOrigin }) => place === `${anchorOrigin.vertical}-${anchorOrigin.horizontal}`)
             .map(({ id, content, variant }) => (
-              <Alert key={id} status={status[variant]} className="tx-panel animate-in fade-in-0 zoom-in-95">
-                <Alert.Indicator />
-                <Alert.Content><div className="text-sm">{content}</div></Alert.Content>
-              </Alert>
+              <div key={id} role="status" className="tx-panel animate-in fade-in-0 zoom-in-95 flex min-w-80 gap-3 rounded-2xl p-3">
+                <span className="grid size-8 shrink-0 place-items-center self-center rounded-full bg-surface-secondary">
+                  <Icon icon={types[variant].icon} className={types[variant].className} />
+                </span>
+                <div className="min-w-0 self-center text-sm wrap-break-word">{content}</div>
+              </div>
             ))}
         </div>
       ))}

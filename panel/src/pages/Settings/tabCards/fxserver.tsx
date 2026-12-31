@@ -106,7 +106,7 @@ function RestartScheduleBox({ restartTimes, setRestartTimes, disabled }: Restart
                     )}
                     {restartTimes && restartTimes.map((time, index) => (
                         <div key={time} className="flex items-center space-x-1 bg-secondary text-secondary-foreground px-3 py-1 rounded-md select-none">
-                            <span className="font-mono">{time}</span>
+                            <span className="tabular-nums">{time}</span>
                             {!disabled && <button
                                 onClick={() => removeTime(index)}
                                 className="ml-2 text-secondary-foreground/50 hover:text-destructive"

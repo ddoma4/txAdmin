@@ -50,55 +50,55 @@ export default function PageCalloutRow({ callouts }: PageCalloutRowProps) {
     if (callouts.length !== 4) return null;
 
     return (
-        <div className="grid px-2 md:px-0 gap-2 xs:gap-4 grid-cols-2 lg:grid-cols-4 mb-4 md:mb-6">
-            <div className="py-2 px-4 rounded-lg border shadow-sm">
+        <div className="grid gap-4 grid-cols-2 lg:grid-cols-4 mb-4">
+            <div className="tx-panel px-5 py-4">
                 <div className="flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
-                    <h3 className="tracking-tight text-sm font-medium line-clamp-1">{callouts[0].label}</h3>
+                    <h3 className="text-sm font-medium line-clamp-1">{callouts[0].label}</h3>
                     <div className='hidden xs:block'>{callouts[0].icon}</div>
                 </div>
                 {callouts[0].value === false ? (
                     <NumberLoading />
                 ) : (
-                    <div className="text-xl xs:text-2xl font-bold">
+                    <div className="text-xl font-semibold">
                         {callouts[0].prefix}<CountUpAnimation countTo={callouts[0].value} />
                     </div>
                 )}
             </div>
-            <div className="py-2 px-4 rounded-lg border shadow-sm">
+            <div className="tx-panel px-5 py-4">
                 <div className="flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
-                    <h3 className="tracking-tight text-sm font-medium line-clamp-1">{callouts[1].label}</h3>
+                    <h3 className="text-sm font-medium line-clamp-1">{callouts[1].label}</h3>
                     <div className='hidden xs:block'>{callouts[1].icon}</div>
                 </div>
                 {callouts[1].value === false ? (
                     <NumberLoading />
                 ) : (
-                    <div className="text-xl xs:text-2xl font-bold">
+                    <div className="text-xl font-semibold">
                         {callouts[1].prefix}<CountUpAnimation countTo={callouts[1].value} />
                     </div>
                 )}
             </div>
-            <div className="py-2 px-4 rounded-lg border shadow-sm">
+            <div className="tx-panel px-5 py-4">
                 <div className="flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
-                    <h3 className="tracking-tight text-sm font-medium line-clamp-1">{callouts[2].label}</h3>
+                    <h3 className="text-sm font-medium line-clamp-1">{callouts[2].label}</h3>
                     <div className='hidden xs:block'>{callouts[2].icon}</div>
                 </div>
                 {callouts[2].value === false ? (
                     <NumberLoading />
                 ) : (
-                    <div className="text-xl xs:text-2xl font-bold">
+                    <div className="text-xl font-semibold">
                         {callouts[2].prefix}<CountUpAnimation countTo={callouts[2].value} />
                     </div>
                 )}
             </div>
-            <div className="py-2 px-4 rounded-lg border shadow-sm">
+            <div className="tx-panel px-5 py-4">
                 <div className="flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
-                    <h3 className="tracking-tight text-sm font-medium line-clamp-1">{callouts[3].label}</h3>
+                    <h3 className="text-sm font-medium line-clamp-1">{callouts[3].label}</h3>
                     <div className='hidden xs:block'>{callouts[3].icon}</div>
                 </div>
                 {callouts[3].value === false ? (
                     <NumberLoading />
                 ) : (
-                    <div className="text-xl xs:text-2xl font-bold">
+                    <div className="text-xl font-semibold">
                         {callouts[3].prefix}<CountUpAnimation countTo={callouts[3].value} />
                     </div>
                 )}

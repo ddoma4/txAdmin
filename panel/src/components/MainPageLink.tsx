@@ -60,13 +60,15 @@ type MenuNavProps = {
     disabled?: boolean;
 };
 
+const navItemClasses = 'h-9 w-full justify-start gap-3 rounded-2xl px-3';
+
 export function MenuNavLink({ href, children, className, disabled }: MenuNavProps) {
     const [isActive] = useRoute(href);
     if (disabled) {
         return (
             <Tooltip>
-                <TooltipTrigger className="cursor-help">
-                    <Button variant='ghost' className="w-full justify-start py-1" disabled>
+                <TooltipTrigger className="w-full cursor-help">
+                    <Button variant="ghost" className={navItemClasses} disabled>
                         {children}
                     </Button>
                 </TooltipTrigger>
@@ -82,8 +84,8 @@ export function MenuNavLink({ href, children, className, disabled }: MenuNavProp
                 href={href}
                 isActive={isActive}
                 className={cn(
-                    buttonVariants({ variant: isActive ? 'secondary' : 'ghost' }),
-                    'w-full justify-start py-1',
+                    buttonVariants({ variant: isActive ? 'default' : 'ghost' }),
+                    navItemClasses,
                     className,
                 )}
             >
@@ -91,24 +93,4 @@ export function MenuNavLink({ href, children, className, disabled }: MenuNavProp
             </MainPageLink>
         )
     }
-}
-
-type NavLinkProps = {
-    href: string;
-    children: React.ReactNode;
-    className?: string;
-};
-
-export function NavLink({ href, children, className }: NavLinkProps) {
-    const [isActive] = useRoute(href);
-
-    return (
-        <MainPageLink
-            href={href}
-            isActive={isActive}
-            className={className}
-        >
-            {children}
-        </MainPageLink>
-    )
 }

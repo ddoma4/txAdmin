@@ -1,5 +1,6 @@
 import { createContext, useContext, type ComponentProps, type ReactNode } from "react"
 import { Modal } from "@heroui/react"
+import { XIcon } from "@/components/icons"
 import { cn } from "@/lib/utils"
 
 type DialogProps = {
@@ -21,7 +22,7 @@ export function DialogContent({ className, children }: DialogContentProps) {
       <Modal.Container placement="center" scroll="outside">
         <Modal.Dialog className={cn("grid w-full max-w-lg gap-4 p-6", className)}>
           {children}
-          <Modal.CloseTrigger />
+          <Modal.CloseTrigger><XIcon /></Modal.CloseTrigger>
         </Modal.Dialog>
       </Modal.Container>
     </Modal.Backdrop>
@@ -35,7 +36,7 @@ export const DialogFooter = ({ className, ...props }: ComponentProps<"div">) => 
   <div className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)} {...props} />
 )
 export const DialogTitle = ({ className, ...props }: ComponentProps<typeof Modal.Heading>) => (
-  <Modal.Heading className={cn("text-lg font-semibold leading-none tracking-tight attempt-word-wrap", className)} {...props} />
+  <Modal.Heading className={cn("text-lg font-medium leading-none attempt-word-wrap", className)} {...props} />
 )
 export const DialogDescription = ({ className, ...props }: ComponentProps<"div">) => (
   <div className={cn("text-sm text-muted", className)} {...props} />

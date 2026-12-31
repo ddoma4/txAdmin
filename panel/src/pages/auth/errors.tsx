@@ -130,7 +130,7 @@ export const processFetchError = (error: any) => {
     } else {
         return {
             errorTitle: 'Unknown Error',
-            errorMessage: error.message ?? '😵',
+            errorMessage: error.message ?? 'Unknown error',
         };
     }
 }

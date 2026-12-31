@@ -25,7 +25,7 @@ type PlayerDropsMessageProps = {
 };
 export function PlayerDropsMessage({ message }: PlayerDropsMessageProps) {
     return (
-        <div className="h-full min-h-28 px-4 py-6 flex items-center justify-center text-xl tracking-wider text-muted/75">
+        <div className="h-full min-h-28 px-4 py-6 flex items-center justify-center text-xl text-muted/75">
             {message}
         </div>
     )

@@ -56,7 +56,7 @@ function HelpPopover({ onCommandClick }: { onCommandClick: (c: string) => void }
                                             {cmd.name}
                                         </span>
                                         {cmd.args?.map((arg, index) => (
-                                            <Badge key={index} variant="outline" className="text-xs font-mono px-2 py-0.5 rounded-md font-light">
+                                            <Badge key={index} variant="outline" className="text-xs font-mono px-2 py-0.5 rounded-md ">
                                                 {arg}
                                             </Badge>
                                         ))}

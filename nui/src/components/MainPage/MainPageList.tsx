@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  faArrowUpFromGroundWater, faBroom, faBullhorn, faCar, faClockRotateLeft, faCopy, faCrosshairs, faHeart, faLocationDot,
-  faPerson, faRocket, faShield, faSuitcaseMedical, faTrash, faUpDownLeftRight, faUsers, faWrench,
-} from "@fortawesome/free-solid-svg-icons";
+  ArrowLeftRight, ArrowUpDown, ChevronsUp, BrushCleaning, Megaphone, Car, History, Copy, Crosshair, Heart, MapPin,
+  PersonStanding, Rocket, Shield, BriefcaseMedical, Trash2, Move, Users, Wrench,
+} from "lucide-react";
+import { Kbd } from "@heroui/react";
+import { Icon } from "../ui";
 import { MenuListItem, MenuListItemMulti } from "./MenuListItem";
 import { useKeyboardNavigation } from "../../hooks/useKeyboardNavigation";
 import { useDialogContext } from "../../provider/DialogProvider";
@@ -269,7 +271,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.player_mode.noclip.title"),
             label: t("nui_menu.page_main.player_mode.noclip.label"),
             value: PlayerMode.NOCLIP,
-            icon: faUpDownLeftRight,
+            icon: Move,
             onSelect: () => {
               handlePlayermodeToggle(PlayerMode.NOCLIP);
             },
@@ -278,7 +280,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.player_mode.godmode.title"),
             label: t("nui_menu.page_main.player_mode.godmode.label"),
             value: PlayerMode.GOD_MODE,
-            icon: faShield,
+            icon: Shield,
             onSelect: () => {
               handlePlayermodeToggle(PlayerMode.GOD_MODE);
             },
@@ -287,7 +289,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.player_mode.superjump.title"),
             label: t("nui_menu.page_main.player_mode.superjump.label"),
             value: PlayerMode.SUPER_JUMP,
-            icon: faArrowUpFromGroundWater,
+            icon: ChevronsUp,
             onSelect: () => {
               handlePlayermodeToggle(PlayerMode.SUPER_JUMP);
             },
@@ -296,7 +298,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.player_mode.normal.title"),
             label: t("nui_menu.page_main.player_mode.normal.label"),
             value: PlayerMode.DEFAULT,
-            icon: faPerson,
+            icon: PersonStanding,
             onSelect: () => {
               handlePlayermodeToggle(PlayerMode.DEFAULT);
             },
@@ -315,7 +317,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.teleport.waypoint.title"),
             label: t("nui_menu.page_main.teleport.waypoint.label"),
             value: TeleportMode.WAYPOINT,
-            icon: faLocationDot,
+            icon: MapPin,
             onSelect: () => {
               setTeleportMode(TeleportMode.WAYPOINT);
               fetchNui("tpToWaypoint", {});
@@ -325,7 +327,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.teleport.coords.title"),
             label: t("nui_menu.page_main.teleport.coords.label"),
             value: TeleportMode.COORDINATES,
-            icon: faCrosshairs,
+            icon: Crosshair,
             onSelect: () => {
               setTeleportMode(TeleportMode.COORDINATES);
               handleTeleportCoords();
@@ -335,14 +337,14 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.teleport.back.title"),
             label: t("nui_menu.page_main.teleport.back.label"),
             value: TeleportMode.PREVIOUS,
-            icon: faClockRotateLeft,
+            icon: History,
             onSelect: handleTeleportBack,
           },
           {
             name: t("nui_menu.page_main.teleport.copy.title"),
             label: t("nui_menu.page_main.teleport.copy.label"),
             value: TeleportMode.COPY,
-            icon: faCopy,
+            icon: Copy,
             onSelect: handleCopyCoords,
           },
         ],
@@ -359,7 +361,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.vehicle.spawn.title"),
             label: t("nui_menu.page_main.vehicle.spawn.label"),
             value: VehicleMode.SPAWN,
-            icon: faCar,
+            icon: Car,
             onSelect: () => {
               setVehicleMode(VehicleMode.SPAWN);
               handleSpawnVehicle();
@@ -369,7 +371,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.vehicle.fix.title"),
             label: t("nui_menu.page_main.vehicle.fix.label"),
             value: VehicleMode.FIX,
-            icon: faWrench,
+            icon: Wrench,
             onSelect: () => {
               setVehicleMode(VehicleMode.FIX);
               handleFixVehicle();
@@ -379,7 +381,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.vehicle.delete.title"),
             label: t("nui_menu.page_main.vehicle.delete.label"),
             value: VehicleMode.DELETE,
-            icon: faTrash,
+            icon: Trash2,
             onSelect: () => {
               setVehicleMode(VehicleMode.DELETE);
               handleDeleteVehicle();
@@ -389,7 +391,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.vehicle.boost.title"),
             label: t("nui_menu.page_main.vehicle.boost.label"),
             value: VehicleMode.BOOST,
-            icon: faRocket,
+            icon: Rocket,
             onSelect: () => {
               setVehicleMode(VehicleMode.BOOST);
               handleBoostVehicle();
@@ -409,7 +411,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.heal.myself.title"),
             label: t("nui_menu.page_main.heal.myself.label"),
             value: HealMode.SELF,
-            icon: faHeart,
+            icon: Heart,
             onSelect: () => {
               setHealMode(HealMode.SELF);
               handleHealMyself();
@@ -419,7 +421,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.heal.everyone.title"),
             label: t("nui_menu.page_main.heal.everyone.label"),
             value: HealMode.ALL,
-            icon: faSuitcaseMedical,
+            icon: BriefcaseMedical,
             onSelect: () => {
               setHealMode(HealMode.ALL);
               handleHealAllPlayers();
@@ -433,21 +435,21 @@ export const MainPageList: React.FC = () => {
         title: t("nui_menu.page_main.announcement.title"),
         label: t("nui_menu.page_main.announcement.label"),
         requiredPermission: "announcement",
-        icon: faBullhorn,
+        icon: Megaphone,
         onSelect: handleAnnounceMessage,
       },
       {
         title: t("nui_menu.page_main.clear_area.title"),
         label: t("nui_menu.page_main.clear_area.label"),
         requiredPermission: "menu.clear_area",
-        icon: faBroom,
+        icon: BrushCleaning,
         onSelect: () => handleClearArea(),
       },
       {
         title: t("nui_menu.page_main.player_ids.title"),
         label: t("nui_menu.page_main.player_ids.label"),
         requiredPermission: "menu.viewids",
-        icon: faUsers,
+        icon: Users,
         onSelect: handleTogglePlayerIds,
       },
     ],
@@ -455,17 +457,26 @@ export const MainPageList: React.FC = () => {
   );
 
   return (
-    //The mouse is not used in this page, as the game still has the focus
-    <div role="menu" className="pointer-events-none flex flex-col gap-1">
-      {menuListItems.map((item, index) =>
-        item.isMultiAction ? (
-          // @ts-ignore
-          <MenuListItemMulti key={index} selected={curSelected === index} {...item} />
-        ) : (
-          // @ts-ignore
-          <MenuListItem key={index} selected={curSelected === index} {...item} />
-        )
-      )}
-    </div>
+    <>
+      {/* The mouse is not used in this page, as the game still has the focus */}
+      <div role="menu" className="pointer-events-none flex flex-col gap-1">
+        {menuListItems.map((item, index) =>
+          item.isMultiAction ? (
+            // @ts-ignore
+            <MenuListItemMulti key={index} selected={curSelected === index} {...item} />
+          ) : (
+            // @ts-ignore
+            <MenuListItem key={index} selected={curSelected === index} {...item} />
+          )
+        )}
+      </div>
+      <footer className="flex items-center justify-between gap-2 px-3 pt-1 pb-1 text-xs whitespace-nowrap text-muted">
+        <span className="flex items-center gap-1.5"><Kbd><Icon icon={ArrowUpDown} /></Kbd>Move</span>
+        {menuListItems[curSelected].isMultiAction && (
+          <span className="flex items-center gap-1.5"><Kbd><Icon icon={ArrowLeftRight} /></Kbd>Change</span>
+        )}
+        <span className="flex items-center gap-1.5"><Kbd>Enter</Kbd>Select</span>
+      </footer>
+    </>
   );
 };

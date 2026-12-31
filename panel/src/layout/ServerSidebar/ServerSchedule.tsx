@@ -75,17 +75,17 @@ export default function ServerSchedule() {
     const globalStatus = useGlobalStatus();
     if (!globalStatus) {
         return <div>
-            <h2 className="mb-1 text-lg font-semibold tracking-tight">
-                Next Restart:
+            <h2 className="text-sm font-medium">
+                Next restart
             </h2>
-            <span className='font-light text-muted italic'>loading...</span>
+            <span className='text-muted'>loading...</span>
         </div>
     }
 
     //Processing status
     const { scheduler } = globalStatus;
-    let nextScheduledText = 'nothing scheduled';
-    let nextScheduledClasses = 'text-muted italic';
+    let nextScheduledText = 'Nothing scheduled';
+    let nextScheduledClasses = 'text-muted';
     let disableAddEditBtn = false;
     let showCancelBtn = false;
     let showEnableBtn = false;
@@ -166,16 +166,16 @@ export default function ServerSchedule() {
     const hasSchedulePerms = hasPerm('control.server');
 
     return <div>
-        <h2 className="mb-1 text-lg font-semibold tracking-tight">
-            Next Restart:
+        <h2 className="text-sm font-medium">
+            Next restart
         </h2>
-        <span className={cn('font-light', nextScheduledClasses)}>{nextScheduledText}</span>
+        <span className={cn('text-sm', nextScheduledClasses)}>{nextScheduledText}</span>
         <div className='flex flex-row justify-between gap-2 mt-2 flex-wrap'>
             {hasScheduledRestart ? (
                 <Button
-                    size='xs'
-                    variant='ghost'
-                    className='grow bg-surface-secondary border shadow'
+                    size='sm'
+                    variant='secondary'
+                    className='grow'
                     disabled={!hasSchedulePerms || disableAddEditBtn}
                     onClick={handleEdit}
                 >
@@ -183,20 +183,20 @@ export default function ServerSchedule() {
                 </Button>
             ) : (
                 <Button
-                    size='xs'
-                    variant='ghost'
-                    className='grow bg-surface-secondary border shadow'
+                    size='sm'
+                    variant='secondary'
+                    className='grow'
                     disabled={!hasSchedulePerms || disableAddEditBtn}
                     onClick={handleAddSchedule}
                 >
-                    <PlusCircleIcon className='h-4 w-4 ' /> Schedule Restart
+                    <PlusCircleIcon className='h-4 w-4 ' /> Schedule restart
                 </Button>
             )}
             {showCancelBtn && (
                 <Button
-                    size='xs'
-                    variant='ghost'
-                    className='grow bg-surface-secondary border shadow'
+                    size='sm'
+                    variant='secondary'
+                    className='grow'
                     onClick={handleCancel}
                     disabled={!hasSchedulePerms}
                 >
@@ -205,9 +205,9 @@ export default function ServerSchedule() {
             )}
             {showEnableBtn && (
                 <Button
-                    size='xs'
-                    variant='ghost'
-                    className='grow bg-surface-secondary border'
+                    size='sm'
+                    variant='secondary'
+                    className='grow'
                     onClick={handleEnable}
                     disabled={!hasSchedulePerms}
                 >

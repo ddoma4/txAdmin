@@ -56,7 +56,7 @@ export default function AddMasterPin() {
 
     useEffect(() => {
         if (/^#\d{4}$/.test(window.location.hash)) {
-            setMessageText('Auto-filled ✔');
+            setMessageText('Auto-filled');
             pinRef.current!.value = window.location.hash.substring(1);
         }
     }, []);

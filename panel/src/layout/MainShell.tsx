@@ -2,8 +2,8 @@ import { useEventListener } from 'usehooks-ts';
 import MainRouter from "./MainRouter";
 import { useExpireAuthData } from '../hooks/auth';
 import { Header } from './Header';
-import { ServerSidebar } from './ServerSidebar/ServerSidebar';
-import { PlayerlistSidebar } from './PlayerlistSidebar/PlayerlistSidebar';
+import Navigation from './Navigation';
+import ServerPanel from './ServerPanel';
 import MainSheets from './MainSheets';
 import WarningBar from './WarningBar';
 import ConfirmDialog from '@/components/ConfirmDialog';
@@ -74,12 +74,12 @@ export default function MainShell() {
 
     return <>
             <Header />
-            <div className="md:px-3 min-h-full pt-[var(--page-pt)] pb-[var(--page-pb)] w-full max-w-[1920px] mx-auto flex flex-row gap-4">
-                <ServerSidebar />
+            <div className="px-3 min-h-full pt-[var(--page-pt)] pb-[var(--page-pb)] w-full max-w-[1920px] mx-auto flex flex-row gap-4">
+                <aside className="tx-sidebar tx-panel hidden lg:block"><Navigation /></aside>
                 <main className="flex flex-1 min-h-contentvh min-w-0">
                     <MainRouter />
                 </main>
-                {window.txConsts.isWebInterface && <PlayerlistSidebar />}
+                <aside className="tx-sidebar hidden xl:block"><ServerPanel /></aside>
             </div>
 
             <MainSheets />

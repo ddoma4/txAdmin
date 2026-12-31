@@ -1,9 +1,8 @@
-import { KickAllIcon } from '@/components/KickIcons';
 import { fxRunnerStateAtom, txConfigStateAtom } from '@/hooks/status';
 import { cn } from '@/lib/utils';
-import { cva } from 'class-variance-authority';
+import { Button } from '@/components/ui/button';
 import { useAtomValue } from 'jotai';
-import { MegaphoneIcon, PowerIcon, PowerOffIcon, RotateCcwIcon } from "@/components/icons";
+import { KickAllIcon, MegaphoneIcon, PowerIcon, PowerOffIcon, RotateCcwIcon } from "@/components/icons";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useOpenConfirmDialog, useOpenPromptDialog } from '@/hooks/dialogs';
 import { ApiTimeout, useBackendApi } from '@/hooks/fetch';
@@ -12,27 +11,7 @@ import { useAdminPerms } from '@/hooks/auth';
 import { TxConfigState } from '@shared/enums';
 
 
-const controlButtonsVariants = cva(
-    `h-10 sm:h-8 rounded-md transition-colors
-    flex grow items-center justify-center shrink-0
-    border bg-surface-secondary shadow-sm
-
-    focus:outline-none disabled:opacity-50  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2`,
-    {
-        variants: {
-            type: {
-                default: "hover:bg-primary hover:text-primary-foreground hover:border-primary",
-                destructive: "hover:bg-destructive hover:text-destructive-foreground hover:border-destructive",
-                warning: "hover:bg-warning hover:text-warning-foreground hover:border-warning",
-                success: "hover:bg-success hover:text-success-foreground hover:border-success",
-                info: "hover:bg-info hover:text-info-foreground hover:border-info",
-            },
-        },
-        defaultVariants: {
-            type: "default",
-        },
-    }
-);
+const buttonClasses = 'w-auto grow md:w-auto';
 
 export default function ServerControls() {
     const txConfigState = useAtomValue(txConfigStateAtom);
@@ -123,7 +102,7 @@ export default function ServerControls() {
 
     if (txConfigState !== TxConfigState.Ready) {
         return (
-            <div className='w-full h-8 text-center tracking-wider font-light opacity-75'>
+            <div className='w-full h-8 text-center opacity-75'>
                 Server not configured.
             </div>
         )
@@ -133,29 +112,18 @@ export default function ServerControls() {
             <Tooltip>
                 <TooltipTrigger asChild>
                     {fxRunnerState.isIdle ? (
-                        <div className="relative flex grow inset-0">
-                            <div className='absolute inset-0 bg-success animate-pulse rounded blur-sm'></div>
-                            <button
-                                onClick={handleStartStop}
-                                className={cn(controlButtonsVariants({ type: 'success' }), 'relative')}
-                                disabled={!hasControlPerms}
-                            >
-                                <PowerIcon className='h-5' />
-                            </button>
-                        </div>
+                        <Button variant="success" size="icon" className={buttonClasses} aria-label="Start the server" onClick={handleStartStop} disabled={!hasControlPerms}>
+                            <PowerIcon />
+                        </Button>
                     ) : (
-                        <button
-                            onClick={handleStartStop}
-                            className={controlButtonsVariants({ type: 'destructive' })}
-                            disabled={!hasControlPerms}
-                        >
-                            <PowerOffIcon className='h-5' />
-                        </button>
+                        <Button variant="secondary" size="icon" className={buttonClasses} aria-label="Stop the server" onClick={handleStartStop} disabled={!hasControlPerms}>
+                            <PowerOffIcon />
+                        </Button>
                     )}
                 </TooltipTrigger>
                 <TooltipContent className={cn(!hasControlPerms && 'text-destructive-inline text-center')}>
                     {hasControlPerms ? (
-                        <p>{fxRunnerState.isIdle ? 'Start the server! 🚀' : 'Stop the server'}</p>
+                        <p>{fxRunnerState.isIdle ? 'Start the server!' : 'Stop the server'}</p>
                     ) : (
                         <p>
                             You do not have permission <br />
@@ -166,13 +134,16 @@ export default function ServerControls() {
             </Tooltip>
             <Tooltip>
                 <TooltipTrigger asChild>
-                    <button
+                    <Button
+                        variant="secondary"
+                        size="icon"
+                        className={buttonClasses}
+                        aria-label="Restart the server"
                         onClick={handleRestart}
-                        className={cn(controlButtonsVariants({ type: 'warning' }))}
                         disabled={!hasControlPerms || !fxRunnerState.isChildAlive}
                     >
-                        <RotateCcwIcon className='h-5' />
-                    </button>
+                        <RotateCcwIcon />
+                    </Button>
                 </TooltipTrigger>
                 <TooltipContent className={cn(!hasControlPerms && 'text-destructive-inline text-center')}>
                     {hasControlPerms ? (
@@ -187,13 +158,16 @@ export default function ServerControls() {
             </Tooltip>
             <Tooltip>
                 <TooltipTrigger asChild>
-                    <button
+                    <Button
+                        variant="secondary"
+                        size="icon"
+                        className={buttonClasses}
+                        aria-label="Kick all players"
                         onClick={handleKickAll}
-                        className={controlButtonsVariants()}
                         disabled={!hasControlPerms || !fxRunnerState.isChildAlive}
                     >
-                        <KickAllIcon style={{ height: '1.25rem', width: '1.5rem', fill: 'currentcolor' }} />
-                    </button>
+                        <KickAllIcon />
+                    </Button>
                 </TooltipTrigger>
                 <TooltipContent className={cn(!hasControlPerms && 'text-destructive-inline text-center')}>
                     {hasControlPerms ? (
@@ -208,13 +182,16 @@ export default function ServerControls() {
             </Tooltip>
             <Tooltip>
                 <TooltipTrigger asChild>
-                    <button
+                    <Button
+                        variant="secondary"
+                        size="icon"
+                        className={buttonClasses}
+                        aria-label="Send an announcement"
                         onClick={handleAnnounce}
-                        className={controlButtonsVariants()}
                         disabled={!hasAnnouncementPerm || !fxRunnerState.isChildAlive}
                     >
-                        <MegaphoneIcon className='h-5' />
-                    </button>
+                        <MegaphoneIcon />
+                    </Button>
                 </TooltipTrigger>
                 <TooltipContent className={cn(!hasAnnouncementPerm && 'text-destructive-inline text-center')}>
                     {hasAnnouncementPerm ? (

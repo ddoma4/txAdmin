@@ -1,5 +1,6 @@
 import { createContext, useContext, type ComponentProps, type ReactNode } from "react"
 import { Drawer } from "@heroui/react"
+import { XIcon } from "@/components/icons"
 import { cn } from "@/lib/utils"
 
 type SheetProps = {
@@ -26,7 +27,7 @@ export function SheetContent({ side = "right", className, children, "aria-label"
       <Drawer.Content placement={side}>
         <Drawer.Dialog aria-label={label} className={cn("p-6", className)}>
           {children}
-          <Drawer.CloseTrigger />
+          <Drawer.CloseTrigger><XIcon /></Drawer.CloseTrigger>
         </Drawer.Dialog>
       </Drawer.Content>
     </Drawer.Backdrop>

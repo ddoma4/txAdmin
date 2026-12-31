@@ -4,10 +4,7 @@ import CfxreCallback from "../pages/auth/CfxreCallback";
 import AddMasterPin from "../pages/auth/AddMasterPin";
 import AddMasterCallback from "../pages/auth/AddMasterCallback";
 import { Card } from "../components/ui/card";
-import { LogoFullSquareGreen } from "@/components/Logos";
-import { handleExternalLinkClick } from "@/lib/navigation";
 import { AuthError } from "@/pages/auth/errors";
-import DynamicAdvert from "@/components/DynamicAdvert";
 
 function AuthContentWrapper({ children }: { children: React.ReactNode }) {
     return (
@@ -23,17 +20,15 @@ export default function AuthShell() {
     return (
         <div className="min-h-screen flex items-center justify-center">
             <div className="w-full min-w-[20rem] xs:max-w-[25rem] my-4 xs:mx-4">
-                {customLogoUrl ? (
+                {customLogoUrl && (
                     <img
                         className='max-w-36 xs:max-w-56 max-h-16 xs:max-h-24 m-auto'
                         src={customLogoUrl}
                         alt={window.txConsts.providerName}
                     />
-                ) : (
-                    <LogoFullSquareGreen className="w-36 xs:w-52 mx-auto" />
                 )}
 
-                <Card className="min-h-80 mt-4 xs:mt-8 mb-4 flex items-center justify-center bg-card rounded-none xs:rounded-lg">
+                <Card className="my-4 flex min-h-80 items-center justify-center">
                     <Switch>
                         <Route path="/login">
                             <Login />
@@ -66,26 +61,7 @@ export default function AuthShell() {
                     </Switch>
                 </Card>
 
-                <div className="mx-auto flex flex-wrap gap-4 justify-center mb-2">
-                    <DynamicAdvert placement='login' />
-                    <a
-                        href='https://discord.gg/uAmsGa2'
-                        onClick={handleExternalLinkClick}
-                        target='_blank'
-                        className='w-48 h-16'
-                    >
-                        <img
-                            className='rounded-lg max-w-48 max-h-16 m-auto'
-                            src="img/discord.png"
-                        />
-                    </a>
-                </div>
-
-                <div className="text-center text-muted text-sm font-light">
-                    tx: <strong>v{window.txConsts.txaVersion}</strong>
-                    &nbsp;|
-                    fx: <strong>b{window.txConsts.fxsVersion}</strong>
-                </div>
+                <p className="text-center text-xs text-muted">txAdmin {window.txConsts.txaVersion} · FXServer {window.txConsts.fxsVersion}</p>
             </div>
         </div>
     );

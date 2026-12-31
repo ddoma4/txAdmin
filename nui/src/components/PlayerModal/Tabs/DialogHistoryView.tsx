@@ -68,7 +68,7 @@ const ActionCard: React.FC<ActionCardProps> = ({
     <li className={cn("space-y-1 rounded-lg border-l-4 bg-surface-secondary px-3 py-2 text-sm", actionColor)}>
       <div className="flex items-center justify-between gap-2">
         <strong className="font-medium">{actionMessage}</strong>
-        <span className="flex items-center gap-2 font-mono text-xs text-muted">
+        <span className="flex items-center gap-2 tabular-nums text-xs text-muted">
           ({action.id}) {tsToLocaleDateTime(action.ts, "medium")}
           <Button size="sm" variant="tertiary" onPress={btnAction} isDisabled={revokeButonDisabled}>
             {t("nui_menu.player_modal.history.btn_revoke")}

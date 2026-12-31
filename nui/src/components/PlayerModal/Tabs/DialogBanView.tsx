@@ -199,7 +199,7 @@ const DialogBanView: React.FC = () => {
           <ListBox>
             {banTemplates.map(({ id, duration, reason }) => (
               <ListBox.Item key={id} id={id} textValue={reason}>
-                <span className="min-w-10 font-mono text-muted">{banDurationToShortString(duration)}</span>
+                <span className="min-w-10 tabular-nums text-muted">{banDurationToShortString(duration)}</span>
                 {reason.length > maxReasonSize ? reason.slice(0, maxReasonSize - 3) + '...' : reason}
               </ListBox.Item>
             ))}

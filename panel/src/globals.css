@@ -10,13 +10,16 @@
 @import "@fontsource/poppins/latin-ext-700.css";
 /* Poppins has no Greek or Cyrillic letters: those come from Inter. */
 @import "@fontsource-variable/inter";
+/* Krom Mono is a paid font, so it only shows where it is installed. Kode Mono looks similar,
+   and JetBrains Mono has the Greek and Cyrillic letters. */
+@import "@fontsource-variable/kode-mono";
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fortawesome/fontawesome-svg-core/styles.css" layer(base);
 @plugin "@tailwindcss/typography";
 
 @theme {
     --font-sans: "Poppins", "Inter Variable", system-ui, sans-serif;
-    --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+    --font-mono: "Krom Mono", "Kode Mono Variable", "JetBrains Mono Variable", ui-monospace, monospace;
     --text-2xs: 0.625rem;
 
     --breakpoint-xs: 30rem;
@@ -36,6 +39,15 @@
     @keyframes toastbar-enter {
         from { transform: scale(0.9); opacity: 0; }
     }
+}
+
+/* A floating panel: the same look as the interfaces of the server's own scripts. */
+@utility tx-panel {
+    background-color: var(--overlay);
+    color: var(--overlay-foreground);
+    box-shadow: var(--overlay-shadow);
+    /* Grows with the theme, but never so round that the corners cut into what is inside. */
+    border-radius: min(var(--radius) * 2.5, 1.75rem);
 }
 
 @theme inline {
@@ -69,6 +81,15 @@
 }
 
 @layer base {
+    /* Icons follow the size of the text, unless a class changes it */
+    .lucide {
+        display: inline-block;
+        flex-shrink: 0;
+        width: 1.15em;
+        height: 1.15em;
+        vertical-align: -0.2em;
+    }
+
     .dark {
         /* HeroUI has no info status */
         --info: oklch(0.8 0.1 215);
@@ -105,15 +126,15 @@
 
         /*
             Sizing Vars:
-            - Header: 3.5rem + 1px = h-14 + border
+            - Header: 3.5rem = h-14, only on small screens
             - Page Padding: 2rem = py-4
         */
         --page-pt: 1rem;
-        --page-pb: 0rem;
-        @media (min-width: 768px) {
-            --page-pb: 1rem;
+        --page-pb: 1rem;
+        --navbar-vh: 3.5rem;
+        @media (min-width: 80rem) {
+            --navbar-vh: 0rem;
         }
-        --navbar-vh: calc(3.5rem + 1px); /* h-14 + border */
         --content-offset: calc(var(--navbar-vh) + var(--page-pt)); /* navbar + pt */
         --content-vh: calc(100vh - var(--content-offset) - var(--page-pb)); /* navbar + pt + pb */
     }
@@ -122,7 +143,7 @@
     }
 
     .tx-sidebar {
-        @apply self-start sticky shrink-0 w-sidebar z-0 top-contentoffset;
+        @apply self-start sticky shrink-0 w-sidebar z-0 top-contentoffset h-contentvh;
     }
 
     /* Since this is going to be repeated a lot, better to externalize the style */
@@ -137,7 +158,7 @@
 
                 & > .pid-badge {
                     @apply px-1 pt-0.5 ml-auto border rounded-md;
-                    @apply font-mono tracking-wider text-muted bg-surface-secondary;
+                    @apply tabular-nums text-muted bg-surface-secondary;
                 }
             }
 

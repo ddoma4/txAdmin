@@ -380,7 +380,7 @@ export default function LiveConsolePage() {
 
 
     return (
-        <div className="text-foreground flex flex-col h-contentvh w-full bg-card border md:rounded-xl overflow-clip">
+        <div className="text-foreground flex flex-col h-contentvh w-full tx-panel overflow-clip">
             <LiveConsoleHeader
                 options={savedOptions}
                 setOptions={updateTerminalOptions}
@@ -392,7 +392,7 @@ export default function LiveConsolePage() {
                     <div className='absolute inset-0 z-20 bg-backdrop flex items-center justify-center'>
                         <div className='flex flex-col gap-6 items-center justify-center text-muted select-none'>
                             <Loader2Icon className='w-16 h-16 animate-spin' />
-                            <h2 className='text-3xl tracking-wider font-light animate-pulse'>
+                            <h2 className='text-3xl animate-pulse'>
                                 &nbsp;&nbsp;&nbsp;Connecting...
                             </h2>
                         </div>

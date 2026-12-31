@@ -18,14 +18,14 @@ function LogActionCounter({ type, count }: { type: 'Ban' | 'Warn', count: number
     const pluralLabel = (count > 1) ? `${type}s` : type;
     if (count === 0) {
         return <span className={cn(
-            'h-max rounded-sm text-xs font-semibold px-1 py-[0.125rem] tracking-widest text-center inline-block',
+            'h-max rounded-sm text-xs font-semibold px-1 py-[0.125rem] text-center inline-block',
             'bg-secondary text-secondary-foreground'
         )}>
             0 {type}s
         </span>
     } else {
         return <span className={cn(
-            'h-max rounded-sm text-xs font-semibold px-1 py-[0.125rem] tracking-widest text-center inline-block',
+            'h-max rounded-sm text-xs font-semibold px-1 py-[0.125rem] text-center inline-block',
             type === 'Ban' ? 'bg-destructive text-destructive-foreground' : 'bg-warning text-warning-foreground'
         )}>
             {count} {pluralLabel}

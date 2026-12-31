@@ -33,8 +33,8 @@ export default function SettingsCardShell({
 
     return (
         <div id={`tab-${cardCtx.cardId}`} data-show-advanced={advancedVisible} className='group/card'>
-            <Card className="xs:x bg-transparent max-xs:rounded-none max-xs:shadow-none">
-                <ol className="bg-surface-secondary/50 border-b p-4 flex flex-wrap items-center gap-1 sm:gap-2.5 select-none text-sm text-muted tracking-wide">
+            <Card>
+                <ol className="px-6 pt-5 flex flex-wrap items-center gap-1 sm:gap-2.5 select-none text-base font-medium">
                     {cardCtx.tabName !== cardCtx.cardName ? (
                         <>
                             <li>{cardCtx.tabName}</li>
@@ -46,12 +46,12 @@ export default function SettingsCardShell({
                     )}
                     {isCardPendingSave && (
                         // <div className="grow text-right xflex xitems-center xgap-1.5 xbg-lime-300">
-                        //     <li className="text-warning-inline italicx tracking-wide">
+                        //     <li className="text-warning-inline italicx ">
                         //         You are in read-only mode because you do not have the <InlineCode>Settings: Change</InlineCode> permission.
                         //     </li>
-                        //     <li className="text-warning-inline italic tracking-wide">you have unsaved changes</li>
+                        //     <li className="text-warning-inline italic ">you have unsaved changes</li>
                         // </div>
-                        <li className="text-warning-inline italic tracking-wide">(unsaved changes)</li>
+                        <li className="text-warning-inline italic ">(unsaved changes)</li>
                     )}
                 </ol>
 
@@ -63,7 +63,6 @@ export default function SettingsCardShell({
                         {children}
                         <div className="flex flex-wrap-reverse justify-center xs:justify-start gap-2">
                             <Button
-                                size='xs'
                                 disabled={!isCardPendingSave || pageCtx.isReadOnly}
                                 onClick={onClickSave}
                             >
@@ -74,7 +73,6 @@ export default function SettingsCardShell({
                             </Button>
                             {advancedVisible !== undefined && advancedSetter ? (
                                 <Button
-                                    size='xs'
                                     variant={'muted'}
                                     onClick={() => advancedSetter(!advancedVisible)}
                                 >

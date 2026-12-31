@@ -4,17 +4,17 @@ import { cn } from "@/lib/utils";
 
 function LabelRequired() {
     return (
-        <span className="tracking-widest text-2xs text-destructive-inline opacity-65 group-hover/cfgCardItem:opacity-100">REQUIRED</span>
+        <span className="text-2xs text-destructive-inline opacity-65 group-hover/cfgCardItem:opacity-100">REQUIRED</span>
     )
 }
 function LabelOptional() {
     return (
-        <span className="tracking-widest text-2xs text-info-inline opacity-0 group-hover/cfgCardItem:opacity-85 group-hover/cfgCardItem:dark:opacity-35">OPTIONAL</span>
+        <span className="text-2xs text-info-inline opacity-0 group-hover/cfgCardItem:opacity-85 group-hover/cfgCardItem:dark:opacity-35">OPTIONAL</span>
     )
 }
 function LabelNew() {
     return (
-        <span className='rounded-sm bg-accent text-accent-foreground text-2xs tracking-wider font-semibold leading-snug pb-0.5 px-0.5 w-fit mt-0.5'>
+        <span className='rounded-sm bg-accent text-accent-foreground text-2xs font-semibold leading-snug pb-0.5 px-0.5 w-fit mt-0.5'>
             NEW
         </span>
     )
@@ -106,7 +106,7 @@ export function AdvancedDivider() {
             <div className="absolute inset-0 flex items-center">
                 <hr className="w-full border-t" />
             </div>
-            <div className="relative flex justify-center tracking-wider text-xs">
+            <div className="relative flex justify-center text-xs">
                 <span className="bg-background px-2 text-muted/75">
                     Advanced Options
                 </span>
