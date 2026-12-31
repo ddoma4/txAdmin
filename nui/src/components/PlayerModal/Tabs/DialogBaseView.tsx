@@ -4,7 +4,6 @@ import DialogInfoView from "./DialogInfoView";
 import DialogIdView from "./DialogIdView";
 import DialogHistoryView from "./DialogHistoryView";
 import DialogBanView from "./DialogBanView";
-import {Box} from "@mui/material";
 import {PlayerModalTabs, usePlayerModalTabValue} from "@nui/src/state/playerModal.state";
 
 const tabToRender = (tab: PlayerModalTabs) => {
@@ -26,8 +25,8 @@ export const DialogBaseView: React.FC = () => {
   const curTab = usePlayerModalTabValue()
 
   return (
-    <Box flexGrow={1} mt={-2} overflow="hidden">
+    <div className="min-w-0 flex-1 overflow-y-auto px-1">
       {tabToRender(curTab)}
-    </Box>
+    </div>
   );
 };

@@ -1,42 +1,18 @@
 import React, {
-  ChangeEvent,
   createContext,
-  ReactEventHandler,
   ReactNode,
   useCallback,
   useContext,
   useEffect,
   useState,
 } from "react";
-
-import { styled } from '@mui/material/styles';
-
-import {
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-  InputAdornment,
-  TextField,
-  Theme,
-  useTheme,
-} from "@mui/material";
-import { Create } from "@mui/icons-material";
+import { Button, Input, Modal, TextArea } from "@heroui/react";
 import { useKeyboardNavContext } from "./KeyboardNavProvider";
-import { useSnackbar } from "notistack";
+import { useSnackbar } from "./SnackbarProvider";
 import { useTranslate } from "react-polyglot";
 import { useSetDisableTab, useSetListenForExit } from "../state/keys.state";
 import { txAdminMenuPage, usePageValue } from "../state/page.state";
-import { Box } from "@mui/system";
-
-const StyledDialogTitle = styled(DialogTitle)(({theme}) => ({
-  color: theme.palette.primary.main,
-}))
-const StyledCreate = styled(Create)(({theme}) => ({
-  color: theme.palette.text.secondary,
-}))
+import { Dialog } from "../components/ui";
 
 interface InputDialogProps {
   title: string;
@@ -53,7 +29,7 @@ interface DialogProviderContext {
   isDialogOpen: boolean;
 }
 
-const DialogContext = createContext(null);
+const DialogContext = createContext<DialogProviderContext>({} as DialogProviderContext);
 
 const defaultDialogState = {
   description: "This is the default description for whatever",
@@ -67,7 +43,6 @@ interface DialogProviderProps {
 }
 
 export const DialogProvider: React.FC<DialogProviderProps> = ({ children }) => {
-  const theme = useTheme();
   const [canSubmit, setCanSubmit] = useState(true);
 
   const setDisableTabs = useSetDisableTab();
@@ -106,28 +81,18 @@ export const DialogProvider: React.FC<DialogProviderProps> = ({ children }) => {
     setDialogOpen(false);
   };
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setDialogInputVal(e.target.value);
-  };
-
   const openDialog = useCallback((dialogProps: InputDialogProps) => {
     setDialogProps(dialogProps);
+    setDialogInputVal("");
+    setCanSubmit(true);
     setDialogOpen(true);
     setListenForExit(false);
   }, []);
 
-  const handleDialogClose: ReactEventHandler<{}> = useCallback((e) => {
-    e.stopPropagation();
+  const handleDialogClose = useCallback(() => {
     setDialogOpen(false);
     setListenForExit(true);
   }, []);
-
-  // We reset default state after the animation is complete
-  const handleOnExited = () => {
-    setDialogProps(defaultDialogState);
-    setCanSubmit(true);
-    setDialogInputVal("");
-  };
 
   return (
     <DialogContext.Provider
@@ -137,80 +102,44 @@ export const DialogProvider: React.FC<DialogProviderProps> = ({ children }) => {
         isDialogOpen: dialogOpen,
       }}
     >
-      <Dialog
-        onClose={handleDialogClose}
-        open={dialogOpen}
-        fullWidth
-        TransitionProps={{
-          onExited: handleOnExited,
-        }}
-        PaperProps={{
-          style: {
-            backgroundColor: theme.palette.background.default,
-          },
-        }}
-      >
+      <Dialog isOpen={dialogOpen} onClose={handleDialogClose} className="sm:max-w-xl">
         <form
+          className="flex flex-col gap-4"
           onSubmit={(e) => {
             e.preventDefault();
             handleDialogSubmit();
           }}
         >
-          <StyledDialogTitle>
-            {dialogProps.title}
-          </StyledDialogTitle>
-          <DialogContent>
-            <DialogContentText>{dialogProps.description}</DialogContentText>
-            <TextField
-              sx={{ pt: 1 }}
-              variant="standard"
-              autoFocus
-              fullWidth
-              multiline={dialogProps?.isMultiline}
-              id="dialog-input"
+          <Modal.Header>
+            <Modal.Heading>{dialogProps.title}</Modal.Heading>
+          </Modal.Header>
+          <p className="text-sm text-muted">{dialogProps.description}</p>
+          {dialogProps.isMultiline ? (
+            <TextArea
+              autoFocus variant="secondary" className="w-full" aria-label={dialogProps.title} rows={4}
               placeholder={dialogProps.placeholder}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <StyledCreate color="inherit" />
-                  </InputAdornment>
-                ),
-              }}
-              onChange={handleChange}
+              value={dialogInputVal} onChange={(e) => setDialogInputVal(e.target.value)}
             />
-          </DialogContent>
-          <DialogActions>
-            <Box display="flex" justifyContent="space-between" width="100%">
-              <Box>
-                {Array.isArray(dialogProps.suggestions) && dialogProps.suggestions.map(suggestion => (
-                  <Button
-                    onClick={()=>{
-                      handleDialogSubmit(suggestion);
-                    }}
-                    style={{
-                      color: theme.palette.text.secondary,
-                    }}
-                  >
-                    {suggestion}
-                  </Button>
-                ))}
-              </Box>
-              <Box>
-                <Button
-                  onClick={handleDialogClose}
-                  style={{
-                    color: theme.palette.text.secondary,
-                  }}
-                >
-                  {t("nui_menu.common.cancel")}
+          ) : (
+            <Input
+              autoFocus variant="secondary" className="w-full" aria-label={dialogProps.title}
+              placeholder={dialogProps.placeholder}
+              value={dialogInputVal} onChange={(e) => setDialogInputVal(e.target.value)}
+            />
+          )}
+          <Modal.Footer className="flex-wrap justify-between gap-2">
+            <div className="flex flex-wrap gap-1">
+              {dialogProps.suggestions?.map((suggestion) => (
+                <Button key={suggestion} size="sm" variant="tertiary" onPress={() => handleDialogSubmit(suggestion)}>
+                  {suggestion}
                 </Button>
-                <Button type="submit" color="primary">
-                  {t("nui_menu.common.submit")}
-                </Button>
-              </Box>
-            </Box>
-
-          </DialogActions>
+              ))}
+            </div>
+            <div className="ml-auto flex gap-2">
+              <Button variant="tertiary" onPress={handleDialogClose}>{t("nui_menu.common.cancel")}</Button>
+              <Button type="submit">{t("nui_menu.common.submit")}</Button>
+            </div>
+          </Modal.Footer>
         </form>
       </Dialog>
       {children}
@@ -219,4 +148,4 @@ export const DialogProvider: React.FC<DialogProviderProps> = ({ children }) => {
 };
 
 export const useDialogContext = () =>
-  useContext<DialogProviderContext>(DialogContext);
+  useContext(DialogContext);

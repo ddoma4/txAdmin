@@ -1,4 +1,4 @@
-import { atom, useRecoilState } from "recoil";
+import { atom, useAtom } from "jotai";
 
 export enum TeleportMode {
   WAYPOINT = "waypoint",
@@ -7,9 +7,6 @@ export enum TeleportMode {
   COPY = "copy",
 }
 
-const teleportMode = atom({
-  key: "teleportModeState",
-  default: TeleportMode.WAYPOINT,
-});
+const teleportMode = atom(TeleportMode.WAYPOINT);
 
-export const useTeleportMode = () => useRecoilState(teleportMode);
+export const useTeleportMode = () => useAtom(teleportMode);

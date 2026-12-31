@@ -134,13 +134,16 @@ export const CustomToast = ({ t, type, data }: CustomToastProps) => {
 
 //Element to be added to MainShell
 export default function TxToaster() {
-    return <Toaster
-        reverseOrder={true}
-        containerStyle={{
-            top: 'var(--content-offset)',
-            zIndex: 60,
-        }}
-    />
+    //Without the attribute, an open dialog would hide the toasts and close when they are clicked
+    return <div data-react-aria-top-layer="true">
+        <Toaster
+            reverseOrder={true}
+            containerStyle={{
+                top: 'var(--content-offset)',
+                zIndex: 'calc(var(--z-index-overlay) + 1)',
+            }}
+        />
+    </div>
 }
 
 

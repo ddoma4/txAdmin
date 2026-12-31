@@ -1,32 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Box, List, styled } from "@mui/material";
-import { MenuListItem, MenuListItemMulti } from "./MenuListItem";
 import {
-  AccessibilityNew,
-  Announcement,
-  Build,
-  CenterFocusWeak,
-  ControlCamera,
-  DirectionsCar,
-  ExpandMore,
-  Favorite,
-  FileCopy,
-  GpsFixed,
-  LocalHospital,
-  PersonPinCircle,
-  Groups,
-  Restore,
-  Security,
-  DeleteForever,
-  RocketLaunch,
-  AirlineStops,
-  // Stream //Spawn Weapon action
-} from "@mui/icons-material";
+  faArrowUpFromGroundWater, faBroom, faBullhorn, faCar, faClockRotateLeft, faCopy, faCrosshairs, faHeart, faLocationDot,
+  faPerson, faRocket, faShield, faSuitcaseMedical, faTrash, faUpDownLeftRight, faUsers, faWrench,
+} from "@fortawesome/free-solid-svg-icons";
+import { MenuListItem, MenuListItemMulti } from "./MenuListItem";
 import { useKeyboardNavigation } from "../../hooks/useKeyboardNavigation";
 import { useDialogContext } from "../../provider/DialogProvider";
 import { fetchNui } from "../../utils/fetchNui";
 import { useTranslate } from "react-polyglot";
-import { useSnackbar } from "notistack";
+import { useSnackbar } from "@nui/src/provider/SnackbarProvider";
 import { PlayerMode, usePlayerMode } from "../../state/playermode.state";
 import { useIsMenuVisibleValue } from "../../state/visibility.state";
 import { TeleportMode, useTeleportMode } from "../../state/teleportmode.state";
@@ -38,38 +20,6 @@ import { useIsRedmValue } from "@nui/src/state/isRedm.state";
 import { getVehicleSpawnDialogData, vehiclePlaceholderReplacer } from "@nui/src/utils/vehicleSpawnDialogHelper";
 import { useNuiEvent } from "@nui/src/hooks/useNuiEvent";
 import { usePlayerModalContext } from "@nui/src/provider/PlayerModalProvider";
-
-const fadeHeight = 20;
-const listHeight = 402;
-
-const BoxFadeTop = styled(Box)(({ theme }) => ({
-  backgroundImage: `linear-gradient(to top, transparent, ${theme.palette.background.default})`,
-  position: "relative",
-  bottom: listHeight + fadeHeight - 4,
-  height: fadeHeight,
-}));
-
-const BoxFadeBottom = styled(Box)(({ theme }) => ({
-  backgroundImage: `linear-gradient(to bottom, transparent, ${theme.palette.background.default})`,
-  position: "relative",
-  height: fadeHeight,
-  bottom: fadeHeight * 2,
-}));
-
-const BoxIcon = styled(Box)(({ theme }) => ({
-  color: theme.palette.text.secondary,
-  marginTop: -(fadeHeight * 2),
-  display: "flex",
-  justifyContent: "center",
-}));
-
-const StyledList = styled(List)({
-  maxHeight: listHeight,
-  overflow: "auto",
-  "&::-webkit-scrollbar": {
-    display: "none",
-  },
-});
 
 // TODO: This component is kinda getting out of hand, might want to split it somehow
 export const MainPageList: React.FC = () => {
@@ -303,18 +253,6 @@ export const MainPageList: React.FC = () => {
     fetchNui("togglePlayerIDs");
   };
 
-  // This is here for when I am bored developing
-  // const handleSpawnWeapon = () => {
-  //   openDialog({
-  //     title: "Spawn Weapon",
-  //     placeholder: "WEAPON_ASSAULTRIFLE",
-  //     description: "Type in the model name for the weapon you want to spawn.",
-  //     onSubmit: (inputValue) => {
-  //       fetchNui("spawnWeapon", inputValue);
-  //     },
-  //   });
-  // };
-
   // This is where we keep a memoized list of all actions, can be dynamically
   // set in the future for third party resource integration. For now here for
   // simplicity
@@ -331,7 +269,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.player_mode.noclip.title"),
             label: t("nui_menu.page_main.player_mode.noclip.label"),
             value: PlayerMode.NOCLIP,
-            icon: <ControlCamera />,
+            icon: faUpDownLeftRight,
             onSelect: () => {
               handlePlayermodeToggle(PlayerMode.NOCLIP);
             },
@@ -340,7 +278,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.player_mode.godmode.title"),
             label: t("nui_menu.page_main.player_mode.godmode.label"),
             value: PlayerMode.GOD_MODE,
-            icon: <Security />,
+            icon: faShield,
             onSelect: () => {
               handlePlayermodeToggle(PlayerMode.GOD_MODE);
             },
@@ -349,7 +287,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.player_mode.superjump.title"),
             label: t("nui_menu.page_main.player_mode.superjump.label"),
             value: PlayerMode.SUPER_JUMP,
-            icon: <AirlineStops />,
+            icon: faArrowUpFromGroundWater,
             onSelect: () => {
               handlePlayermodeToggle(PlayerMode.SUPER_JUMP);
             },
@@ -358,7 +296,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.player_mode.normal.title"),
             label: t("nui_menu.page_main.player_mode.normal.label"),
             value: PlayerMode.DEFAULT,
-            icon: <AccessibilityNew />,
+            icon: faPerson,
             onSelect: () => {
               handlePlayermodeToggle(PlayerMode.DEFAULT);
             },
@@ -377,7 +315,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.teleport.waypoint.title"),
             label: t("nui_menu.page_main.teleport.waypoint.label"),
             value: TeleportMode.WAYPOINT,
-            icon: <PersonPinCircle />,
+            icon: faLocationDot,
             onSelect: () => {
               setTeleportMode(TeleportMode.WAYPOINT);
               fetchNui("tpToWaypoint", {});
@@ -387,7 +325,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.teleport.coords.title"),
             label: t("nui_menu.page_main.teleport.coords.label"),
             value: TeleportMode.COORDINATES,
-            icon: <GpsFixed />,
+            icon: faCrosshairs,
             onSelect: () => {
               setTeleportMode(TeleportMode.COORDINATES);
               handleTeleportCoords();
@@ -397,14 +335,14 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.teleport.back.title"),
             label: t("nui_menu.page_main.teleport.back.label"),
             value: TeleportMode.PREVIOUS,
-            icon: <Restore />,
+            icon: faClockRotateLeft,
             onSelect: handleTeleportBack,
           },
           {
             name: t("nui_menu.page_main.teleport.copy.title"),
             label: t("nui_menu.page_main.teleport.copy.label"),
             value: TeleportMode.COPY,
-            icon: <FileCopy />,
+            icon: faCopy,
             onSelect: handleCopyCoords,
           },
         ],
@@ -421,7 +359,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.vehicle.spawn.title"),
             label: t("nui_menu.page_main.vehicle.spawn.label"),
             value: VehicleMode.SPAWN,
-            icon: <DirectionsCar />,
+            icon: faCar,
             onSelect: () => {
               setVehicleMode(VehicleMode.SPAWN);
               handleSpawnVehicle();
@@ -431,7 +369,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.vehicle.fix.title"),
             label: t("nui_menu.page_main.vehicle.fix.label"),
             value: VehicleMode.FIX,
-            icon: <Build />,
+            icon: faWrench,
             onSelect: () => {
               setVehicleMode(VehicleMode.FIX);
               handleFixVehicle();
@@ -441,7 +379,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.vehicle.delete.title"),
             label: t("nui_menu.page_main.vehicle.delete.label"),
             value: VehicleMode.DELETE,
-            icon: <DeleteForever />,
+            icon: faTrash,
             onSelect: () => {
               setVehicleMode(VehicleMode.DELETE);
               handleDeleteVehicle();
@@ -451,7 +389,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.vehicle.boost.title"),
             label: t("nui_menu.page_main.vehicle.boost.label"),
             value: VehicleMode.BOOST,
-            icon: <RocketLaunch />,
+            icon: faRocket,
             onSelect: () => {
               setVehicleMode(VehicleMode.BOOST);
               handleBoostVehicle();
@@ -471,7 +409,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.heal.myself.title"),
             label: t("nui_menu.page_main.heal.myself.label"),
             value: HealMode.SELF,
-            icon: <Favorite />,
+            icon: faHeart,
             onSelect: () => {
               setHealMode(HealMode.SELF);
               handleHealMyself();
@@ -481,7 +419,7 @@ export const MainPageList: React.FC = () => {
             name: t("nui_menu.page_main.heal.everyone.title"),
             label: t("nui_menu.page_main.heal.everyone.label"),
             value: HealMode.ALL,
-            icon: <LocalHospital />,
+            icon: faSuitcaseMedical,
             onSelect: () => {
               setHealMode(HealMode.ALL);
               handleHealAllPlayers();
@@ -495,70 +433,39 @@ export const MainPageList: React.FC = () => {
         title: t("nui_menu.page_main.announcement.title"),
         label: t("nui_menu.page_main.announcement.label"),
         requiredPermission: "announcement",
-        icon: <Announcement />,
+        icon: faBullhorn,
         onSelect: handleAnnounceMessage,
       },
       {
         title: t("nui_menu.page_main.clear_area.title"),
         label: t("nui_menu.page_main.clear_area.label"),
         requiredPermission: "menu.clear_area",
-        icon: <CenterFocusWeak />,
-        onSelect: handleClearArea,
+        icon: faBroom,
+        onSelect: () => handleClearArea(),
       },
       {
         title: t("nui_menu.page_main.player_ids.title"),
         label: t("nui_menu.page_main.player_ids.label"),
         requiredPermission: "menu.viewids",
-        icon: <Groups />,
+        icon: faUsers,
         onSelect: handleTogglePlayerIds,
       },
-      // {
-      //   title: "Spawn Weapon",
-      //   icon: <Stream />,
-      //   onSelect: handleSpawnWeapon,
-      // },
     ],
     [playerMode, teleportMode, vehicleMode, healMode, serverCtx, isRedm, lastVehicleSpawned]
   );
 
   return (
-    // add pb={2} if we don't have that arrow at the bottom
-    (<Box sx={{ pointerEvents: 'none' }}>
-      <StyledList>
-        {menuListItems.map((item, index) =>
-          item.isMultiAction ? (
-            // @ts-ignore
-            (<MenuListItemMulti
-              key={index}
-              selected={curSelected === index}
-              {...item}
-            />)
-          ) : (
-            // @ts-ignore
-            (<MenuListItem
-              key={index}
-              selected={curSelected === index}
-              {...item}
-            />)
-          )
-        )}
-      </StyledList>
-      <BoxFadeTop style={{ opacity: curSelected <= 1 ? 0 : 1 }} />
-      <BoxFadeBottom style={{ opacity: curSelected >= 6 ? 0 : 1 }} />
-      <BoxIcon display="flex" justifyContent="center">
-        <ExpandMore />
-      </BoxIcon>
-      {/* <Typography
-        color="textSecondary"
-        style={{
-          fontWeight: 500,
-          marginTop: -20,
-          textAlign: "left",
-          fontSize: 12,
-        }}
-      >
-        v{serverCtx.txAdminVersion}
-      </Typography>  */}
-    </Box>)
+    //The mouse is not used in this page, as the game still has the focus
+    <div role="menu" className="pointer-events-none flex flex-col gap-1">
+      {menuListItems.map((item, index) =>
+        item.isMultiAction ? (
+          // @ts-ignore
+          <MenuListItemMulti key={index} selected={curSelected === index} {...item} />
+        ) : (
+          // @ts-ignore
+          <MenuListItem key={index} selected={curSelected === index} {...item} />
+        )
+      )}
+    </div>
   );
 };

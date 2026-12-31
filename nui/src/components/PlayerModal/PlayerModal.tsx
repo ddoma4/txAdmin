@@ -1,22 +1,7 @@
-import {
-  Box,
-  CircularProgress,
-  DialogTitle,
-  IconButton,
-  List,
-  ListItemButton,
-  ListItemIcon,
-  ListItemText,
-} from "@mui/material";
-import { styled } from "@mui/material/styles";
-import {
-  Block,
-  Close,
-  FlashOn,
-  FormatListBulleted,
-  MenuBook,
-  Person,
-} from "@mui/icons-material";
+import { cn, CloseButton, Modal } from "@heroui/react";
+import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { faBan, faBolt, faBook, faList, faUser } from "@fortawesome/free-solid-svg-icons";
+import { Icon, Loading } from "../ui";
 import {
   useAssociatedPlayerValue,
   usePlayerDetailsValue,
@@ -27,60 +12,17 @@ import { PlayerModalErrorBoundary } from "./ErrorHandling/PlayerModalErrorBounda
 import { usePermissionsValue } from "../../state/permissions.state";
 import { userHasPerm } from "../../utils/miscUtils";
 import React from "react";
+import type { PlayerModalSuccess } from "@shared/playerApiTypes";
 import {
   PlayerModalTabs,
   usePlayerModalTabValue,
   useSetPlayerModalTab,
-  useSetPlayerModalVisibility,
 } from "@nui/src/state/playerModal.state";
-
-const classes = {
-  listItem: `PlayerModal-listItem`,
-  listItemBan: `PlayerModal-listItemBan`,
-};
-
-const StyledList = styled(List)(({ theme }) => ({
-  [`& .${classes.listItem}`]: {
-    borderRadius: 8,
-    "&.Mui-selected:hover": {
-      backgroundColor: "rgba(255, 255, 255, 0.08)",
-    },
-  },
-
-  [`& .${classes.listItemBan}`]: {
-    borderRadius: 8,
-    "&:hover, &.Mui-selected": {
-      background: theme.palette.error.main,
-    },
-    "&.Mui-selected:hover": {
-      backgroundColor: "rgba(194,13,37, 0.8)",
-    },
-  },
-}));
-
-const LoadingModal: React.FC = () => (
-  <Box
-    display="flex"
-    flexGrow={1}
-    width="100%"
-    justifyContent="center"
-    alignItems="center"
-  >
-    <CircularProgress />
-  </Box>
-);
-
-const StyledCloseButton = styled(IconButton)(({ theme }) => ({
-  position: "absolute",
-  top: theme.spacing(1),
-  right: theme.spacing(2),
-}));
 
 type PlayerModalProps = {
   onClose: () => void
 };
 const PlayerModal: React.FC<PlayerModalProps> = ({onClose}) => {
-  const setModalOpen = useSetPlayerModalVisibility();
   const playerDetails = usePlayerDetailsValue();
   const assocPlayer = useAssociatedPlayerValue();
 
@@ -89,48 +31,29 @@ const PlayerModal: React.FC<PlayerModalProps> = ({onClose}) => {
   const error = (playerDetails as any).error;
 
   return (
-    <>
-      <DialogTitle style={{ borderBottom: "1px solid rgba(221,221,221,0.54)" }}>
-        [{assocPlayer.id}]{" "}
-        {playerDetails?.player?.displayName ?? assocPlayer.displayName}
-        <StyledCloseButton onClick={onClose} size="large">
-          <Close />
-        </StyledCloseButton>
-      </DialogTitle>
-      <Box display="flex" px={2} pb={2} pt={2} flexGrow={1} overflow="hidden">
+    <div className="flex h-full flex-col gap-4">
+      <Modal.Header className="flex-row items-center justify-between border-b border-separator pb-4">
+        <Modal.Heading className="truncate">
+          <span className="text-muted">[{assocPlayer.id}]</span>{" "}
+          {(playerDetails as PlayerModalSuccess)?.player?.displayName ?? assocPlayer.displayName}
+        </Modal.Heading>
+        <CloseButton aria-label="Close" onPress={onClose} />
+      </Modal.Header>
+      <div className="flex min-h-0 flex-1 gap-4">
         <PlayerModalErrorBoundary>
           {error ? (
-            <>
-              <h2
-                style={{
-                  marginLeft: "auto",
-                  marginRight: "auto",
-                  textAlign: "center",
-                  fontWeight: "500",
-                  maxWidth: "70%",
-                  paddingTop: "2em",
-                }}
-              >
-                {error}
-              </h2>
-            </>
+            <p className="m-auto max-w-md text-center text-lg">{error}</p>
           ) : (
             <>
-              <Box
-                minWidth={200}
-                pr={2}
-                borderRight="1px solid rgba(221,221,221,0.54)"
-              >
-                <DialogList />
-              </Box>
-              <React.Suspense fallback={<LoadingModal />}>
+              <DialogList />
+              <React.Suspense fallback={<Loading />}>
                 <DialogBaseView />
               </React.Suspense>
             </>
           )}
         </PlayerModalErrorBoundary>
-      </Box>
-    </>
+      </div>
+    </div>
   );
 };
 
@@ -138,7 +61,7 @@ interface DialogTabProps {
   title: string;
   tab: PlayerModalTabs;
   curTab: PlayerModalTabs;
-  icon: JSX.Element;
+  icon: IconDefinition;
   isDisabled?: boolean;
 }
 
@@ -151,21 +74,25 @@ const DialogTab: React.FC<DialogTabProps> = ({
 }) => {
   const setTab = useSetPlayerModalTab();
 
-  const stylingClass =
-    tab === PlayerModalTabs.BAN ? classes.listItemBan : classes.listItem;
-
   const isSelected = curTab === tab;
 
   return (
-    <ListItemButton
-      className={stylingClass}
-      selected={isSelected}
-      onClick={() => setTab(tab)}
+    <button
+      type="button"
+      aria-current={isSelected}
       disabled={isDisabled}
+      onClick={() => setTab(tab)}
+      className={cn(
+        "flex h-10 cursor-pointer items-center gap-3 rounded-lg px-3 text-left text-sm transition-colors",
+        "hover:bg-surface-tertiary focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40",
+        isSelected && (tab === PlayerModalTabs.BAN
+          ? "bg-danger text-danger-foreground hover:bg-danger"
+          : "bg-accent text-accent-foreground hover:bg-accent")
+      )}
     >
-      <ListItemIcon>{icon}</ListItemIcon>
-      <ListItemText primary={title} />
-    </ListItemButton>
+      <Icon icon={icon} className="w-5" />
+      {title}
+    </button>
   );
 };
 
@@ -175,39 +102,39 @@ const DialogList: React.FC = () => {
   const playerPerms = usePermissionsValue();
 
   return (
-    <StyledList>
+    <nav className="flex w-48 shrink-0 flex-col gap-1 border-r border-separator pr-4">
       <DialogTab
         title={t("nui_menu.player_modal.tabs.actions")}
         tab={PlayerModalTabs.ACTIONS}
         curTab={curTab}
-        icon={<FlashOn />}
+        icon={faBolt}
       />
       <DialogTab
         title={t("nui_menu.player_modal.tabs.info")}
         tab={PlayerModalTabs.INFO}
         curTab={curTab}
-        icon={<Person />}
+        icon={faUser}
       />
       <DialogTab
         title={t("nui_menu.player_modal.tabs.ids")}
         tab={PlayerModalTabs.IDENTIFIERS}
         curTab={curTab}
-        icon={<FormatListBulleted />}
+        icon={faList}
       />
       <DialogTab
         title={t("nui_menu.player_modal.tabs.history")}
         tab={PlayerModalTabs.HISTORY}
         curTab={curTab}
-        icon={<MenuBook />}
+        icon={faBook}
       />
       <DialogTab
         title={t("nui_menu.player_modal.tabs.ban")}
         tab={PlayerModalTabs.BAN}
         curTab={curTab}
-        icon={<Block />}
+        icon={faBan}
         isDisabled={!userHasPerm("players.ban", playerPerms)}
       />
-    </StyledList>
+    </nav>
   );
 };
 

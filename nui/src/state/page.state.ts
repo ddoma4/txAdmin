@@ -1,9 +1,4 @@
-import {
-  atom,
-  useRecoilState,
-  useRecoilValue,
-  useSetRecoilState,
-} from "recoil";
+import { atom, useAtom, useAtomValue, useSetAtom } from "jotai";
 
 export enum txAdminMenuPage {
   Main,
@@ -12,13 +7,10 @@ export enum txAdminMenuPage {
   PlayerModalOnly,
 }
 
-const pageState = atom<txAdminMenuPage>({
-  default: 0,
-  key: "menuPage",
-});
+const pageState = atom<txAdminMenuPage>(0);
 
-export const usePage = () => useRecoilState(pageState);
+export const usePage = () => useAtom(pageState);
 
-export const useSetPage = () => useSetRecoilState(pageState);
+export const useSetPage = () => useSetAtom(pageState);
 
-export const usePageValue = () => useRecoilValue(pageState);
+export const usePageValue = () => useAtomValue(pageState);

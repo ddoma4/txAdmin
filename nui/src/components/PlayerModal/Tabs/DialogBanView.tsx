@@ -1,19 +1,12 @@
-import React, { useMemo, useState } from "react";
-import {
-  Autocomplete,
-  Box,
-  Button,
-  DialogContent,
-  MenuItem,
-  TextField,
-  Typography,
-} from "@mui/material";
+import React, { useState } from "react";
+import { Button, ComboBox, Input, Label, ListBox } from "@heroui/react";
+import { OptionSelect } from "../../ui";
 import {
   useAssociatedPlayerValue,
   usePlayerDetailsValue,
 } from "../../../state/playerDetails.state";
 import { fetchWebPipe } from "../../../utils/fetchWebPipe";
-import { useSnackbar } from "notistack";
+import { useSnackbar } from "@nui/src/provider/SnackbarProvider";
 import { useTranslate } from "react-polyglot";
 import { usePlayerModalContext } from "../../../provider/PlayerModalProvider";
 import { userHasPerm } from "../../../utils/miscUtils";
@@ -169,18 +162,11 @@ const DialogBanView: React.FC = () => {
 
   //Handling ban templates
   const banTemplates: BanTemplatesDataType[] = (playerDetails as any)?.banTemplates ?? [];
-  const processedTemplates = useMemo(() => {
-    return banTemplates.map((template, index) => ({
-      id: template.id,
-      label: template.reason,
-    }));
-  }, [banTemplates]);
 
-  const handleTemplateChange = (event: React.SyntheticEvent, value: any, reason: string, details?: any) => {
-    //reason = One of "createOption", "selectOption", "removeOption", "blur" or "clear".
-    if (reason !== 'selectOption' || value === null) return;
-    const template = banTemplates.find(template => template.id === value.id);
+  const handleTemplateChange = (templateId: unknown) => {
+    const template = banTemplates.find(template => template.id === templateId);
     if (!template) return;
+    setReason(template.reason);
 
     const processedDuration = banDurationToString(template.duration);
     if (defaultDurations.includes(processedDuration)) {
@@ -192,99 +178,60 @@ const DialogBanView: React.FC = () => {
     }
   }
 
-  const handleReasonInputChange = (event: React.SyntheticEvent, value: string, reason: string) => {
-    setReason(value);
-  }
-
   return (
-    <DialogContent>
-      <Typography variant="h6" sx={{ mb: 2 }}>
-        {t("nui_menu.player_modal.ban.title")}
-      </Typography>
-      <form onSubmit={handleBan}>
-        <Autocomplete
-          id="name"
-          autoFocus
-          size="small"
-          freeSolo
-          value={reason}
-          onChange={handleTemplateChange}
-          onInputChange={handleReasonInputChange}
-          options={processedTemplates}
-          renderOption={(props, option, state) => {
-            const duration = banTemplates.find((t) => t.id === option.id)?.duration ?? '????';
-            const reason = option.label.length > maxReasonSize
-              ? option.label.slice(0, maxReasonSize - 3) + '...'
-              : option.label;
-            return <li {...props} key={option.id}>
-              <span
-                style={{
-                  display: "inline-block",
-                  paddingRight: "0.5rem",
-                  fontFamily: "monospace",
-                  opacity: "0.75",
-                  minWidth: "4ch"
-                }}
-              >{banDurationToShortString(duration as any)}</span> {reason}
-            </li>
-          }}
-          renderInput={(params) => <TextField {...params} label="Reason" />}
-        />
-        <TextField
-          size="small"
-          select
-          required
-          sx={{ mt: 2 }}
+    <form onSubmit={handleBan} className="flex flex-col items-start gap-5">
+      <h3 className="text-lg font-medium">{t("nui_menu.player_modal.ban.title")}</h3>
+      <ComboBox
+        autoFocus
+        allowsCustomValue
+        className="w-full"
+        variant="secondary"
+        inputValue={reason}
+        onInputChange={setReason}
+        onSelectionChange={handleTemplateChange}
+      >
+        <Label>Reason</Label>
+        <ComboBox.InputGroup>
+          <Input />
+          <ComboBox.Trigger />
+        </ComboBox.InputGroup>
+        <ComboBox.Popover className="w-(--trigger-width)">
+          <ListBox>
+            {banTemplates.map(({ id, duration, reason }) => (
+              <ListBox.Item key={id} id={id} textValue={reason}>
+                <span className="min-w-10 font-mono text-muted">{banDurationToShortString(duration)}</span>
+                {reason.length > maxReasonSize ? reason.slice(0, maxReasonSize - 3) + '...' : reason}
+              </ListBox.Item>
+            ))}
+          </ListBox>
+        </ComboBox.Popover>
+      </ComboBox>
+      <div className="w-full space-y-2">
+        <OptionSelect
+          className="w-full"
           label={t("nui_menu.player_modal.ban.duration_placeholder")}
-          variant="outlined"
           value={duration}
-          onChange={(e) => setDuration(e.target.value)}
-          helperText={t("nui_menu.player_modal.ban.helper_text")}
-          fullWidth
-        >
-          {banDurations.map((option) => (
-            <MenuItem key={option.value} value={option.value}>
-              {option.label}
-            </MenuItem>
-          ))}
-        </TextField>
+          onChange={setDuration}
+          options={banDurations}
+        />
         {duration === "custom" && (
-          <Box display="flex" alignItems="stretch" gap={1}>
-            <TextField
-              type="number"
-              placeholder="1"
-              variant="outlined"
-              size="small"
+          <div className="flex gap-2">
+            <Input
+              type="number" min={1} required variant="secondary" className="w-28"
+              aria-label={t("nui_menu.player_modal.ban.custom")}
               value={customDurLength}
               onChange={(e) => setCustomDurLength(e.target.value)}
             />
-            <TextField
-              select
-              variant="outlined"
-              size="small"
-              fullWidth
-              value={customDuration}
-              onChange={(e) => setCustomDuration(e.target.value)}
-            >
-              {customBanLength.map((option) => (
-                <MenuItem key={option.value} value={option.value}>
-                  {option.label}
-                </MenuItem>
-              ))}
-            </TextField>
-          </Box>
+            <OptionSelect
+              hideLabel className="flex-1" label={t("nui_menu.player_modal.ban.custom")}
+              value={customDuration} onChange={setCustomDuration} options={customBanLength}
+            />
+          </div>
         )}
-        <Button
-          variant="contained"
-          type="submit"
-          color="error"
-          sx={{ mt: 2 }}
-          onClick={handleBan}
-        >
-          {t("nui_menu.player_modal.ban.submit")}
-        </Button>
-      </form>
-    </DialogContent>
+        <p className="text-xs text-muted">{t("nui_menu.player_modal.ban.helper_text")}</p>
+      </div>
+      <Button variant="danger" type="submit">{t("nui_menu.player_modal.ban.submit")}</Button>
+    </form>
   );
 };
 

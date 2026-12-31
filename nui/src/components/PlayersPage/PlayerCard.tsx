@@ -1,184 +1,64 @@
 import React, { memo } from "react";
-import { styled } from "@mui/material/styles";
-import { Box, Paper, Theme, Tooltip, Typography } from "@mui/material";
+import { cn } from "@heroui/react";
 import {
-  DirectionsBoat,
-  DirectionsWalk,
-  DriveEta,
-  LiveHelp,
-  TwoWheeler,
-  Flight,
-} from "@mui/icons-material";
+  faCar, faHelicopter, faMotorcycle, faPersonWalking, faQuestion, faShip, faShieldHalved,
+} from "@fortawesome/free-solid-svg-icons";
 import { useSetAssociatedPlayer } from "../../state/playerDetails.state";
 import { formatDistance } from "../../utils/miscUtils";
 import { useTranslate } from "react-polyglot";
-import { PlayerData, VehicleStatus } from "../../hooks/usePlayerListListener";
+import { PlayerData } from "../../hooks/usePlayerListListener";
 import { useSetPlayerModalVisibility } from "@nui/src/state/playerModal.state";
+import { Icon } from "../ui";
 
-const PREFIX = "PlayerCard";
-
-const classes = {
-  paper: `${PREFIX}-paper`,
-  barBackground: `${PREFIX}-barBackground`,
-  barInner: `${PREFIX}-barInner`,
-  icon: `${PREFIX}-icon`,
-  tooltipOverride: `${PREFIX}-tooltipOverride`,
+const statusIcons = {
+  unknown: faQuestion,
+  walking: faPersonWalking,
+  driving: faCar,
+  boating: faShip,
+  biking: faMotorcycle,
+  flying: faHelicopter,
 };
 
-const StyledBox = styled(Box)(({ theme }) => ({
-  [`& .${classes.paper}`]: {
-    padding: 20,
-    borderRadius: 10,
-    cursor: "pointer",
-    "&:hover": {
-      backgroundColor: theme.palette.action.selected,
-    },
-  },
-
-  [`& .${classes.barBackground}`]: {
-    background: theme.palette.primary.dark,
-    height: 5,
-    borderRadius: 10,
-    overflow: "hidden",
-  },
-
-  [`& .${classes.barInner}`]: {
-    height: "100%",
-    background: theme.palette.primary.main,
-  },
-
-  [`& .${classes.icon}`]: {
-    paddingRight: 7,
-    color: theme.palette.primary.main,
-  },
-
-  [`& .${classes.tooltipOverride}`]: {
-    fontSize: 12,
-  },
-}));
-
-const determineHealthBGColor = (val: number) => {
-  if (val === -1) return "#4A4243";
-  else if (val <= 20) return "#4a151b";
-  else if (val <= 60) return "#624d18";
-  else return "#097052";
+const getHealthColor = (health: number) => {
+  if (health === -1) return "bg-default";
+  else if (health <= 20) return "bg-danger";
+  else if (health <= 60) return "bg-warning";
+  else return "bg-success";
 };
-
-const determineHealthColor = (val: number, theme: Theme) => {
-  if (val === -1) return "#4A4243";
-  else if (val <= 20) return theme.palette.error.light;
-  else if (val <= 60) return theme.palette.warning.light;
-  else return theme.palette.success.light;
-};
-
-const HealthBarBackground = styled(Box, {
-  shouldForwardProp: (prop) => prop !== "healthVal",
-})<{ healthVal: number }>(({ healthVal }) => ({
-  background: determineHealthBGColor(healthVal),
-  height: 5,
-  borderRadius: 10,
-  overflow: "hidden",
-}));
-
-const HealthBar = styled(Box, {
-  shouldForwardProp: (prop) => prop !== "healthVal",
-})<{ healthVal: number }>(({ theme, healthVal }) => ({
-  background: determineHealthColor(healthVal, theme),
-  height: 5,
-  borderRadius: 10,
-  overflow: "hidden",
-}));
 
 const PlayerCard: React.FC<{ playerData: PlayerData }> = ({ playerData }) => {
   const setModalOpen = useSetPlayerModalVisibility();
   const setAssociatedPlayer = useSetAssociatedPlayer();
   const t = useTranslate();
-
-  const statusIcon: { [K in VehicleStatus]: JSX.Element } = {
-    unknown: <LiveHelp color="inherit" />,
-    walking: <DirectionsWalk color="inherit" />,
-    driving: <DriveEta color="inherit" />,
-    boating: <DirectionsBoat color="inherit" />,
-    biking: <TwoWheeler color="inherit" />,
-    flying: <Flight color="inherit" />,
-  };
+  const { id, displayName, vType, dist, health, admin } = playerData;
 
   const handlePlayerClick = () => {
     setAssociatedPlayer(playerData);
     setModalOpen(true);
   };
 
-  const upperCaseStatus = playerData.vType.charAt(0).toUpperCase() + playerData.vType.slice(1);
-  const healthBarSize = Math.max(0, playerData.health);
-
   return (
-    <StyledBox p={1}>
-      <div onClick={handlePlayerClick}>
-        <Paper className={classes.paper}>
-          <Box display="flex" alignItems="center" pb="5px">
-            <Box flexGrow={1} display="flex" overflow="hidden">
-              <Tooltip
-                title={upperCaseStatus}
-                placement="top"
-                arrow
-                classes={{
-                  tooltip: classes.tooltipOverride,
-                }}
-              >
-                <span className={classes.icon}>
-                  {statusIcon[playerData.vType]}
-                </span>
-              </Tooltip>
-              <Typography
-                style={{ marginRight: 5 }}
-                variant="subtitle1"
-                color="textSecondary"
-              >
-                {playerData.id}
-              </Typography>
-              <Typography variant="subtitle1" color="textSecondary">
-                |
-              </Typography>
-              <Typography
-                style={{ marginLeft: 5 }}
-                noWrap
-                variant="subtitle1"
-                color="textPrimary"
-              >
-                {playerData.admin && "🛡️"} {playerData.displayName}
-              </Typography>
-              <Typography
-                style={{ marginLeft: 7, minWidth: "fit-content" }}
-                noWrap
-                variant="subtitle1"
-                color="textSecondary"
-              >
-                {playerData.dist < 0 ? `?? m` : formatDistance(playerData.dist)}
-              </Typography>
-            </Box>
-          </Box>
-          <div>
-            <Tooltip
-              title={t("nui_menu.page_players.card.health", {
-                percentHealth: playerData.health ?? '0',
-              })}
-              placement="bottom"
-              arrow
-              classes={{
-                tooltip: classes.tooltipOverride,
-              }}
-            >
-              <HealthBarBackground healthVal={playerData.health}>
-                <HealthBar
-                  width={`${healthBarSize}%`}
-                  healthVal={playerData.health}
-                />
-              </HealthBarBackground>
-            </Tooltip>
-          </div>
-        </Paper>
-      </div>
-    </StyledBox>
+    <button
+      type="button"
+      className="flex cursor-pointer flex-col gap-3 rounded-xl bg-surface-secondary p-4 text-left transition-colors hover:bg-surface-tertiary focus-visible:outline-2 focus-visible:outline-accent"
+      onClick={handlePlayerClick}
+    >
+      <span className="flex w-full items-center gap-2">
+        <span title={vType.charAt(0).toUpperCase() + vType.slice(1)}>
+          <Icon icon={statusIcons[vType] ?? faQuestion} className="w-5 text-accent" />
+        </span>
+        <span className="text-muted tabular-nums">{id}</span>
+        {admin && <Icon icon={faShieldHalved} className="size-3.5 text-accent" />}
+        <span className="min-w-0 flex-1 truncate font-medium">{displayName}</span>
+        <span className="whitespace-nowrap text-muted">{dist < 0 ? `?? m` : formatDistance(dist)}</span>
+      </span>
+      <span
+        className="block h-1.5 w-full overflow-hidden rounded-full bg-default"
+        title={t("nui_menu.page_players.card.health", { percentHealth: health ?? '0' })}
+      >
+        <span className={cn("block h-full rounded-full", getHealthColor(health))} style={{ width: `${Math.max(0, health)}%` }} />
+      </span>
+    </button>
   );
 };
 

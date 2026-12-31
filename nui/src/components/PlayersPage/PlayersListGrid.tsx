@@ -7,24 +7,11 @@ import React, {
 } from "react";
 import { useFilteredSortedPlayers } from "../../state/players.state";
 import PlayerCard from "./PlayerCard";
-import { Box, CircularProgress, styled } from "@mui/material";
+import { Loading } from "../ui";
 import { useIsMenuVisibleValue } from "@nui/src/state/visibility.state";
 
 const MAX_PER_BUCKET = 60;
 const FAKE_LOAD_TIME = 250;
-
-const DivWrapper = styled("div")({
-  overflow: "auto",
-});
-
-const DivLoadTrigger = styled("div")({
-  height: 50,
-});
-
-const BoxLoadingSpinner = styled(Box)({
-  display: "flex",
-  justifyContent: "center",
-});
 
 export const PlayersListGrid: React.FC = () => {
   const filteredPlayers = useFilteredSortedPlayers();
@@ -89,21 +76,14 @@ export const PlayersListGrid: React.FC = () => {
   }, [handleObserver]);
 
   return (
-    <DivWrapper>
-      <Box
-        display="grid"
-        gridTemplateColumns="repeat(auto-fill, minmax(300px, 1fr))"
-      >
+    <div className="h-full overflow-y-auto pr-2">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(18rem,1fr))] gap-3">
         {slicedPlayers.map((player) => (
           <PlayerCard playerData={player} key={player.id} />
         ))}
-      </Box>
-      <DivLoadTrigger ref={containerRef} />
-      {fakeLoading && (
-        <BoxLoadingSpinner>
-          <CircularProgress />
-        </BoxLoadingSpinner>
-      )}
-    </DivWrapper>
+      </div>
+      <div className="h-12" ref={containerRef} />
+      {fakeLoading && <Loading />}
+    </div>
   );
 };

@@ -1,8 +1,5 @@
-import { atom, useRecoilState, useRecoilValue } from "recoil";
+import { atom, useAtom, useAtomValue } from "jotai";
 
-const isRedmState = atom({
-  key: 'isRedm',
-  default: false,
-});
-export const useIsRedmValue = () => useRecoilValue(isRedmState);
-export const useIsRedm = () => useRecoilState(isRedmState);
+const isRedmState = atom(false);
+export const useIsRedmValue = () => useAtomValue(isRedmState);
+export const useIsRedm = () => useAtom(isRedmState);

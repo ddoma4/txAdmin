@@ -20,9 +20,9 @@ interface TooltipContextValue {
   tooltipOpen: boolean;
 }
 
-const TooltipCtx = createContext(null);
+const TooltipCtx = createContext<TooltipContextValue>({} as TooltipContextValue);
 
-export const useTooltip = () => useContext<TooltipContextValue>(TooltipCtx);
+export const useTooltip = () => useContext(TooltipCtx);
 
 const HIDE_TOOLTIP_AFTER_MS = 7000;
 

@@ -1,5 +1,4 @@
 import React, { useEffect } from "react";
-import "./App.css";
 import { useIsMenuVisibleValue } from "./state/visibility.state";
 import MenuRoot from "./components/MenuRoot";
 import { DialogProvider } from "./provider/DialogProvider";
@@ -18,7 +17,6 @@ import {
   usePlayersFilterIsTemp,
   useSetPlayerFilter,
 } from "./state/players.state";
-import { Box } from "@mui/material";
 import { fetchNui } from "./utils/fetchNui";
 import { useLocale } from "./hooks/useLocale";
 import { TooltipProvider } from "./provider/TooltipProvider";
@@ -93,15 +91,9 @@ const MenuWrapper: React.FC = () => {
             <DialogProvider>
               <PlayerModalProvider>
                 <TooltipProvider>
-                  <Box
-                    id="menu-root"
-                    className="App"
-                    sx={{
-                      opacity: visible ? 1 : 0,
-                    }}
-                  >
+                  <div id="menu-root" className={`flex h-full flex-col transition-opacity duration-150 ${visible ? "opacity-100" : "opacity-0"}`}>
                     <MenuRoot />
-                  </Box>
+                  </div>
                 </TooltipProvider>
               </PlayerModalProvider>
             </DialogProvider>

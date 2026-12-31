@@ -1,17 +1,9 @@
-import {
-  atom,
-  useRecoilState,
-  useRecoilValue,
-  useSetRecoilState,
-} from "recoil";
+import { atom, useAtom, useAtomValue, useSetAtom } from "jotai";
 
-const visibilityState = atom<boolean>({
-  default: false,
-  key: "menuVisibility",
-});
+const visibilityState = atom<boolean>(false);
 
-export const useIsMenuVisibleValue = () => useRecoilValue(visibilityState);
+export const useIsMenuVisibleValue = () => useAtomValue(visibilityState);
 
-export const useSetIsMenuVisible = () => useSetRecoilState(visibilityState);
+export const useSetIsMenuVisible = () => useSetAtom(visibilityState);
 
-export const useIsMenuVisible = () => useRecoilState(visibilityState);
+export const useIsMenuVisible = () => useAtom(visibilityState);

@@ -1,36 +1,21 @@
-import React, { Component } from "react";
-import {
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-} from "@mui/material";
+import React, { Component, ReactNode } from "react";
+import { Button, Modal } from "@heroui/react";
 import { fetchNui } from "../../utils/fetchNui";
+import { Dialog } from "../ui";
 
 interface ErrorCompState {
-  hasError: boolean;
   error: Error | null;
 }
 
-export class TopLevelErrorBoundary extends Component<any, ErrorCompState> {
-  state = {
-    hasError: false,
-    error: null,
-  };
-
-  constructor(props) {
-    super(props);
-    this.handleReloadClick.bind(this);
-  }
+export class TopLevelErrorBoundary extends Component<{ children: ReactNode }, ErrorCompState> {
+  state: ErrorCompState = { error: null };
 
   componentDidUpdate() {
-    if (this.state.hasError) fetchNui("focusInputs", true);
+    if (this.state.error) fetchNui("focusInputs", true);
   }
 
-  static getDerivedStateFromError(error) {
-    return { hasError: true, error };
+  static getDerivedStateFromError(error: Error) {
+    return { error };
   }
 
   handleReloadClick() {
@@ -39,29 +24,19 @@ export class TopLevelErrorBoundary extends Component<any, ErrorCompState> {
   }
 
   render() {
-    if (this.state.hasError) {
-      return (
-        <Dialog open={this.state.hasError}>
-          <DialogTitle>Fatal Error Encountered</DialogTitle>
-          <DialogContent>
-            <DialogContentText>
-              The txAdmin menu has an encountered an error it was unable to
-              recover from, the NUI frame will need to be reloaded. The error
-              message is shown below for developer reference.
-              <br />
-              <br />
-              <code style={{ color: "red" }}>{this.state.error.message}</code>
-            </DialogContentText>
-          </DialogContent>
-          <DialogActions>
-            <Button color="primary" onClick={this.handleReloadClick}>
-              Reload Menu
-            </Button>
-          </DialogActions>
-        </Dialog>
-      );
-    }
-
-    return this.props.children;
+    if (!this.state.error) return this.props.children;
+    return (
+      <Dialog isOpen className="sm:max-w-lg">
+        <Modal.Header><Modal.Heading>Fatal Error Encountered</Modal.Heading></Modal.Header>
+        <Modal.Body className="space-y-3 text-sm">
+          <p>
+            The txAdmin menu has encountered an error it was unable to recover from, the NUI frame will need to be
+            reloaded. The error message is shown below for developer reference.
+          </p>
+          <code className="block text-danger">{this.state.error.message}</code>
+        </Modal.Body>
+        <Modal.Footer><Button onPress={this.handleReloadClick}>Reload Menu</Button></Modal.Footer>
+      </Dialog>
+    );
   }
 }

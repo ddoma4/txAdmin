@@ -1,4 +1,4 @@
-import { atom, useRecoilState } from "recoil";
+import { atom, useAtom } from "jotai";
 
 export enum PlayerMode {
   DEFAULT = "none",
@@ -7,9 +7,6 @@ export enum PlayerMode {
   SUPER_JUMP = "superjump",
 }
 
-const playermodeState = atom({
-  key: "playerModeState",
-  default: PlayerMode.DEFAULT,
-});
+const playermodeState = atom(PlayerMode.DEFAULT);
 
-export const usePlayerMode = () => useRecoilState(playermodeState);
+export const usePlayerMode = () => useAtom(playermodeState);

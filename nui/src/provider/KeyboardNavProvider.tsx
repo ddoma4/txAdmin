@@ -10,7 +10,7 @@ import { fetchNui } from "../utils/fetchNui";
 import { useIsMenuVisibleValue } from "../state/visibility.state";
 import { txAdminMenuPage, usePageValue } from "../state/page.state";
 
-const KeyboardNavContext = createContext(null);
+const KeyboardNavContext = createContext<KeyboardNavProviderValue>({} as KeyboardNavProviderValue);
 
 interface KeyboardNavProviderProps {
   children: ReactNode;
@@ -66,4 +66,4 @@ interface KeyboardNavProviderValue {
 }
 
 export const useKeyboardNavContext = () =>
-  useContext<KeyboardNavProviderValue>(KeyboardNavContext);
+  useContext(KeyboardNavContext);

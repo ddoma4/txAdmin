@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Typography, useTheme } from "@mui/material";
+import { Button, cn } from "@heroui/react";
 import {
   useForcePlayerRefresh,
   usePlayerDetailsValue,
@@ -7,34 +7,18 @@ import {
 import { useTranslate } from "react-polyglot";
 import { DialogLoadError } from "./DialogLoadError";
 import { PlayerHistoryItem } from "@shared/playerApiTypes";
-import { useSnackbar } from "notistack";
+import { useSnackbar } from "@nui/src/provider/SnackbarProvider";
 import { fetchWebPipe } from "@nui/src/utils/fetchWebPipe";
 import { GenericApiErrorResp, GenericApiResp } from "@shared/genericApiTypes";
-import { ButtonXS } from "../../misc/ButtonXS";
 import { tsToLocaleDateTime, userHasPerm } from "@nui/src/utils/miscUtils";
 import { usePermissionsValue } from "@nui/src/state/permissions.state";
-
-// TODO: Make the styling on this nicer
-const NoHistoryBox = () => (
-  <Box>
-    <Typography color="textSecondary">
-      No history found for this player.
-    </Typography>
-  </Box>
-);
-
-const colors = {
-  danger: "#c2293e",
-  warning: "#f1c40f",
-  dark: "gray",
-};
 
 type ActionCardProps = {
   action: PlayerHistoryItem;
   permsDisableWarn: boolean;
   permsDisableBan: boolean;
   serverTime: number;
-  btnAction: Function;
+  btnAction: () => void;
 };
 const ActionCard: React.FC<ActionCardProps> = ({
   action,
@@ -43,7 +27,6 @@ const ActionCard: React.FC<ActionCardProps> = ({
   serverTime,
   btnAction,
 }) => {
-  const theme = useTheme();
   const t = useTranslate();
 
   const revokeButonDisabled =
@@ -53,18 +36,18 @@ const ActionCard: React.FC<ActionCardProps> = ({
 
   let footerNote, actionColor, actionMessage;
   if (action.type == "ban") {
-    actionColor = colors.danger;
+    actionColor = "border-danger";
     actionMessage = t("nui_menu.player_modal.history.banned_by", {
       author: action.author,
     });
   } else if (action.type == "warn") {
-    actionColor = colors.warning;
+    actionColor = "border-warning";
     actionMessage = t("nui_menu.player_modal.history.warned_by", {
       author: action.author,
     });
   }
   if (action.revokedBy) {
-    actionColor = colors.dark;
+    actionColor = "border-default";
     footerNote = t("nui_menu.player_modal.history.revoked_by", {
       author: action.revokedBy,
     });
@@ -82,52 +65,19 @@ const ActionCard: React.FC<ActionCardProps> = ({
   }
 
   return (
-    <Box
-      style={{
-        background: theme.palette.background.paper,
-        padding: "0.35rem 0.55rem",
-        marginBottom: "6px",
-        borderLeft: `solid 4px ${actionColor}`,
-      }}
-    >
-      <Box
-        style={{
-          display: "flex",
-          width: "100%",
-          justifyContent: "space-between",
-        }}
-      >
-        <strong>{actionMessage}</strong>
-        <Typography
-          variant="caption"
-          sx={{
-            fontFamily: "monospace",
-            fontWeight: "bold",
-            color: theme.palette.text.secondary,
-          }}
-        >
-          ({action.id}) &nbsp;
-          {tsToLocaleDateTime(action.ts, "medium")}
-          &nbsp;
-          <ButtonXS
-            color="secondary"
-            variant="outlined"
-            onClick={btnAction as any}
-            disabled={revokeButonDisabled}
-          >
+    <li className={cn("space-y-1 rounded-lg border-l-4 bg-surface-secondary px-3 py-2 text-sm", actionColor)}>
+      <div className="flex items-center justify-between gap-2">
+        <strong className="font-medium">{actionMessage}</strong>
+        <span className="flex items-center gap-2 font-mono text-xs text-muted">
+          ({action.id}) {tsToLocaleDateTime(action.ts, "medium")}
+          <Button size="sm" variant="tertiary" onPress={btnAction} isDisabled={revokeButonDisabled}>
             {t("nui_menu.player_modal.history.btn_revoke")}
-          </ButtonXS>
-        </Typography>
-      </Box>
-      <span style={{ color: theme.palette.text.secondary }}>
-        {action.reason}
-      </span>
-      {footerNote && (
-        <small style={{ display: "block", paddingTop: "0.35em" }}>
-          {footerNote}
-        </small>
-      )}
-    </Box>
+          </Button>
+        </span>
+      </div>
+      <p className="break-words text-muted">{action.reason}</p>
+      {footerNote && <small className="block">{footerNote}</small>}
+    </li>
   );
 };
 
@@ -173,15 +123,13 @@ const DialogHistoryView: React.FC = () => {
   const hasBanPerm = userHasPerm('players.ban', userPerms);
 
   return (
-    <Box p={2} height="100%" display="flex" flexDirection="column">
-      <Typography variant="h6" style={{ paddingBottom: 5 }}>
-        Related History:
-      </Typography>
-      <Box flexGrow={1} overflow="auto" pr={1}>
-        {!playerActionHistory?.length ? (
-          <NoHistoryBox />
-        ) : (
-          playerActionHistory.map((action) => (
+    <div className="space-y-3">
+      <h3 className="text-lg font-medium">Related History:</h3>
+      {!playerActionHistory?.length ? (
+        <p className="text-muted">No history found for this player.</p>
+      ) : (
+        <ul className="space-y-2">
+          {playerActionHistory.map((action) => (
             <ActionCard
               key={action.id}
               action={action}
@@ -192,10 +140,10 @@ const DialogHistoryView: React.FC = () => {
                 handleRevoke(action.id);
               }}
             />
-          ))
-        )}
-      </Box>
-    </Box>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 };
 

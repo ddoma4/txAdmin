@@ -1,6 +1,4 @@
 import { ResolvablePermission } from "../state/permissions.state";
-import { TxAdminActionRespType } from "../components/PlayerModal/Tabs/DialogActionView";
-import { VariantType } from "notistack";
 
 export const userHasPerm = (
   perm: ResolvablePermission,
@@ -23,15 +21,6 @@ export const formatDistance = (distance: number): string => {
 export const arrayRandom = <T>(arr: T[]): T => {
   return arr[Math.round(Math.random() * (arr.length - 1))];
 };
-
-const lookupTable: Record<string, VariantType> = {
-  success: "success",
-  danger: "error",
-  warning: "warning",
-};
-export const translateAlertType = (
-  txAdminType: TxAdminActionRespType
-): VariantType => lookupTable[txAdminType];
 
 /**
  * Returns whether we are in browser or in NUI

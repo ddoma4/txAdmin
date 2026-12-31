@@ -1,17 +1,9 @@
 import React, { memo, useEffect, useRef, useState } from "react";
-import { styled } from '@mui/material/styles';
-import {
-  Box,
-  BoxProps,
-  ListItem,
-  ListItemButton,
-  ListItemIcon,
-  ListItemSecondaryAction,
-  ListItemText,
-  Typography,
-} from "@mui/material";
+import { cn } from "@heroui/react";
+import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
+import { Icon } from "../ui";
 import { useKeyboardNavigation } from "../../hooks/useKeyboardNavigation";
-import { Code } from "@mui/icons-material";
 import { fetchNui } from "../../utils/fetchNui";
 import { useTranslate } from "react-polyglot";
 import {
@@ -19,43 +11,20 @@ import {
   usePermissionsValue,
 } from "../../state/permissions.state";
 import { userHasPerm } from "../../utils/miscUtils";
-import { useSnackbar } from "notistack";
+import { useSnackbar } from "@nui/src/provider/SnackbarProvider";
 import { useTooltip } from "../../provider/TooltipProvider";
 
-const PREFIX = 'MenuListItem';
-
-const classes = {
-  root: `${PREFIX}-root`,
-  rootDisabled: `${PREFIX}-rootDisabled`,
-  icon: `${PREFIX}-icon`,
-  overrideText: `${PREFIX}-overrideText`
-};
-
-const Root = styled('div')(({ theme }) => ({
-  [`& .${classes.root}`]: {
-    borderRadius: 10,
-  },
-
-  [`& .${classes.rootDisabled}`]: {
-    borderRadius: 10,
-    opacity: 0.35,
-  },
-
-  [`& .${classes.icon}`]: {
-    color: theme.palette.text.secondary,
-  },
-
-  [`& .${classes.overrideText}`]: {
-    color: theme.palette.text.primary,
-    fontSize: 16,
-  }
-}));
+const itemClasses = (selected: boolean, isUserAllowed: boolean) => cn(
+  "flex h-10 items-center gap-3 rounded-lg px-3 text-sm",
+  selected && "bg-accent text-accent-foreground",
+  !isUserAllowed && "opacity-40"
+);
 
 export interface MenuListItemProps {
   title: string;
   label: string;
   requiredPermission?: ResolvablePermission;
-  icon: JSX.Element;
+  icon: IconDefinition;
   selected: boolean;
   onSelect: () => void;
 }
@@ -77,13 +46,7 @@ export const MenuListItem: React.FC<MenuListItemProps> = memo(
       if (!selected) return;
 
       if (!isUserAllowed) {
-        enqueueSnackbar(t("nui_menu.misc.no_perms"), {
-          variant: "error",
-          anchorOrigin: {
-            horizontal: "center",
-            vertical: "bottom",
-          },
-        });
+        enqueueSnackbar(t("nui_menu.misc.no_perms"), { variant: "error" });
         return;
       }
 
@@ -113,31 +76,19 @@ export const MenuListItem: React.FC<MenuListItemProps> = memo(
     });
 
     return (
-      <Root ref={divRef}>
-        <ListItemButton
-          onClick={() => onSelect()}
-          className={isUserAllowed ? classes.root : classes.rootDisabled}
-          dense
-          selected={selected}
-        >
-          <ListItemIcon className={classes.icon}>{icon}</ListItemIcon>
-          <ListItemText
-            primary={title}
-            classes={{
-              primary: classes.overrideText,
-            }}
-          />
-        </ListItemButton>
-      </Root>
+      <div ref={divRef} role="menuitem" aria-current={selected} className={itemClasses(selected, isUserAllowed)}>
+        <Icon icon={icon} className="w-5" />
+        {title}
+      </div>
     );
   }
 );
 
 interface MenuListItemMultiAction {
-  name?: string | JSX.Element;
+  name?: string;
   label: string;
   value: string | number | boolean;
-  icon?: JSX.Element;
+  icon?: IconDefinition;
   onSelect: () => void;
 }
 
@@ -146,7 +97,7 @@ export interface MenuListItemMultiProps {
   requiredPermission?: ResolvablePermission;
   initialValue?: MenuListItemMultiAction;
   selected: boolean;
-  icon: JSX.Element;
+  icon: IconDefinition;
   actions: MenuListItemMultiAction[];
 }
 
@@ -166,13 +117,7 @@ export const MenuListItemMulti: React.FC<MenuListItemMultiProps> = memo(
     const divRef = useRef<HTMLDivElement | null>(null);
 
     const showNotAllowedAlert = () => {
-      enqueueSnackbar(t("nui_menu.misc.no_perms"), {
-        variant: "error",
-        anchorOrigin: {
-          horizontal: "center",
-          vertical: "bottom",
-        },
-      });
+      enqueueSnackbar(t("nui_menu.misc.no_perms"), { variant: "error" });
     };
 
     useEffect(() => {
@@ -240,33 +185,16 @@ export const MenuListItemMulti: React.FC<MenuListItemMultiProps> = memo(
     });
 
     return (
-      <Root ref={divRef}>
-        <ListItemButton
-          className={isUserAllowed ? classes.root : classes.rootDisabled}
-          dense
-          selected={selected}
-        >
-          <ListItemIcon className={classes.icon}>
-            {actions[curState]?.icon ?? icon}
-          </ListItemIcon>
-          <ListItemText
-            primary={
-              <>
-                {title}:&nbsp;
-                <Typography component="span" color="text.secondary">
-                  {actions[curState]?.name ?? "???"}
-                </Typography>
-              </>
-            }
-            classes={{
-              primary: classes.overrideText,
-            }}
-          />
-          <ListItemSecondaryAction>
-            <Code className={classes.icon} />
-          </ListItemSecondaryAction>
-        </ListItemButton>
-      </Root>
+      <div ref={divRef} role="menuitem" aria-current={selected} className={itemClasses(selected, Boolean(isUserAllowed))}>
+        <Icon icon={actions[curState]?.icon ?? icon} className="w-5" />
+        <span className="flex-1">
+          {title}: <span className={cn(!selected && "text-muted")}>{actions[curState]?.name ?? "???"}</span>
+        </span>
+        <span className={cn("flex gap-1.5", !selected && "text-muted")}>
+          <Icon icon={faChevronLeft} className="size-2.5" />
+          <Icon icon={faChevronRight} className="size-2.5" />
+        </span>
+      </div>
     );
   }
 );

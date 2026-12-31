@@ -1,5 +1,5 @@
 import React from "react";
-import { Box } from "@mui/material";
+import { cn } from "@heroui/react";
 import { PlayersPage } from "./PlayersPage/PlayersPage";
 import { IFramePage } from "./IFramePage/IFramePage";
 import { txAdminMenuPage, usePageValue } from "../state/page.state";
@@ -19,16 +19,10 @@ const MenuRoot: React.FC = () => {
   if (curPage === txAdminMenuPage.PlayerModalOnly) return null;
   return (
     <>
-      <Box
-        style={{
-          width: "fit-content",
-          alignSelf: serverCtx.alignRight ? "flex-end" : "auto",
-        }}
-      >
-        <HelpTooltip>
-          <MenuRootContent />
-        </HelpTooltip>
-      </Box>
+      <div className={cn("relative w-fit", serverCtx.alignRight && "self-end")}>
+        <MenuRootContent />
+        <HelpTooltip />
+      </div>
       <PlayersPage visible={curPage === txAdminMenuPage.Players} />
       <IFramePage visible={curPage === txAdminMenuPage.IFrame} />
     </>

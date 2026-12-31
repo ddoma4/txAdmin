@@ -1,21 +1,8 @@
 import React, { useEffect } from "react";
-import { Box, styled } from "@mui/material";
+import { cn } from "@heroui/react";
 import { IFramePostData, useIFrameCtx } from "../../provider/IFrameProvider";
 import { debugLog } from "../../utils/debugLog";
 import { usePermissionsValue } from "../../state/permissions.state";
-
-const StyledIFrame = styled("iframe")({
-  border: "0px",
-  borderRadius: 15,
-  height: "100%",
-  width: "100%",
-});
-
-const StyledRoot = styled(Box)({
-  backgroundColor: "#171718",
-  height: "100%",
-  borderRadius: 15,
-});
 
 export const IFramePage: React.FC<{ visible: boolean }> = ({ visible }) => {
   const { fullFrameSrc, handleChildPost } = useIFrameCtx();
@@ -44,8 +31,8 @@ export const IFramePage: React.FC<{ visible: boolean }> = ({ visible }) => {
   }, [handleChildPost]);
 
   return (
-    <StyledRoot mt={2} mb={9} display={visible ? "initial" : "none"}>
-      {visible && <StyledIFrame src={trueFrameSource} />}
-    </StyledRoot>
+    <div className={cn("tx-panel mt-4 mb-18 h-full overflow-hidden", !visible && "hidden")}>
+      {visible && <iframe title="txAdmin" src={trueFrameSource} className="h-full w-full border-0" />}
+    </div>
   );
 };

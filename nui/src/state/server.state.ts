@@ -1,5 +1,5 @@
 import { LocaleType } from "@shared/localeMap";
-import { atom, selector, useRecoilValue, useSetRecoilState } from "recoil";
+import { atom, useAtomValue, useSetAtom } from "jotai";
 import config from "../utils/config.json";
 
 interface OneSyncCtx {
@@ -20,14 +20,11 @@ export interface ServerCtx {
   alignRight: boolean;
 }
 
-const serverCtx = atom<ServerCtx>({
-  key: "serverCtx",
-  default: config.serverCtx,
-});
+const serverCtx = atom<ServerCtx>(config.serverCtx);
 
-export const useServerCtxValue = () => useRecoilValue(serverCtx);
+export const useServerCtxValue = () => useAtomValue(serverCtx);
 
-export const useSetServerCtx = () => useSetRecoilState(serverCtx);
+export const useSetServerCtx = () => useSetAtom(serverCtx);
 
 interface AnnounceNotiLocation {
   vertical: "top" | "bottom";
@@ -54,9 +51,7 @@ const verifyNotiLocation = (pos: { vertical: string, horizontal: string }) => {
   return pos as AnnounceNotiLocation;
 };
 
-const notiLocationSelector = selector<AnnounceNotiLocation>({
-  key: "notiLocation",
-  get: ({ get }) => {
+const notiLocationSelector = atom((get): AnnounceNotiLocation => {
     const notiTgtRaw = get(serverCtx).announceNotiPos;
     const [vertical, horizontal] = notiTgtRaw.split("-");
 
@@ -66,8 +61,7 @@ const notiLocationSelector = selector<AnnounceNotiLocation>({
       console.error(e);
       return { vertical: "top", horizontal: "center" } satisfies AnnounceNotiLocation;
     }
-  },
 });
 
 export const useAnnounceNotiPosValue = () =>
-  useRecoilValue(notiLocationSelector);
+  useAtomValue(notiLocationSelector);

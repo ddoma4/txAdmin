@@ -1,10 +1,4 @@
-import {
-  atom,
-  selector,
-  useRecoilState,
-  useRecoilValue,
-  useSetRecoilState,
-} from "recoil";
+import { atom, useAtom, useAtomValue, useSetAtom } from "jotai";
 import { VehicleStatus, PlayerData, LuaPlayerData } from "../hooks/usePlayerListListener";
 import { debugData } from "../utils/debugData";
 import cleanPlayerName from "@shared/cleanPlayerName";
@@ -23,21 +17,10 @@ export enum PlayerDataSort {
 }
 
 const playersState = {
-  playerData: atom<PlayerData[]>({
-    default: [],
-    key: "playerStates",
-  }),
-  playerFilterType: atom<PlayerDataFilter | null>({
-    default: PlayerDataFilter.NoFilter,
-    key: "playerFilterType",
-  }),
-  playerSortType: atom<PlayerDataSort | null>({
-    default: PlayerDataSort.IdJoinedFirst,
-    key: "playerSortType",
-  }),
-  sortedAndFilteredPlayerData: selector({
-    key: "sortedAndFilteredPlayerStates",
-    get: ({ get }) => {
+  playerData: atom<PlayerData[]>([]),
+  playerFilterType: atom<PlayerDataFilter | null>(PlayerDataFilter.NoFilter),
+  playerSortType: atom<PlayerDataSort | null>(PlayerDataSort.IdJoinedFirst),
+  sortedAndFilteredPlayerData: atom((get) => {
       const filterType: PlayerDataFilter = get(playersState.playerFilterType) ?? PlayerDataFilter.NoFilter;
       const sortType: PlayerDataSort = get(playersState.playerSortType) ?? PlayerDataSort.IdJoinedFirst;
       const filteredValueInput = get(playersState.filterPlayerDataInput);
@@ -85,47 +68,40 @@ const playersState = {
         default:
           return playerStates;
       }
-    },
   }),
-  filterPlayerDataInput: atom({
-    key: "filterPlayerDataInput",
-    default: "",
-  }),
+  filterPlayerDataInput: atom(""),
   // If true, player data filter will reset on page switch
-  filterPlayerDataIsTemp: atom({
-    key: "filterPlayerDataIsTemp",
-    default: false,
-  }),
+  filterPlayerDataIsTemp: atom(false),
 };
 
-export const usePlayersState = () => useRecoilValue(playersState.playerData);
+export const usePlayersState = () => useAtomValue(playersState.playerData);
 
 export const useSetPlayersState = () =>
-  useSetRecoilState(playersState.playerData);
+  useSetAtom(playersState.playerData);
 
 export const useSetPlayerFilter = () =>
-  useSetRecoilState(playersState.filterPlayerDataInput);
+  useSetAtom(playersState.filterPlayerDataInput);
 
 export const useSetPlayersFilterIsTemp = () =>
-  useSetRecoilState(playersState.filterPlayerDataIsTemp);
+  useSetAtom(playersState.filterPlayerDataIsTemp);
 
 export const usePlayersSortedValue = () =>
-  useRecoilValue(playersState.sortedAndFilteredPlayerData);
+  useAtomValue(playersState.sortedAndFilteredPlayerData);
 
 export const usePlayersFilterBy = () =>
-  useRecoilState(playersState.playerFilterType);
+  useAtom(playersState.playerFilterType);
 
 export const usePlayersSortBy = () =>
-  useRecoilState(playersState.playerSortType);
+  useAtom(playersState.playerSortType);
 
 export const usePlayersSearch = () =>
-  useRecoilState(playersState.filterPlayerDataInput);
+  useAtom(playersState.filterPlayerDataInput);
 
 export const usePlayersFilterIsTemp = () =>
-  useRecoilState(playersState.filterPlayerDataIsTemp);
+  useAtom(playersState.filterPlayerDataIsTemp);
 
 export const useFilteredSortedPlayers = (): PlayerData[] =>
-  useRecoilValue(playersState.sortedAndFilteredPlayerData);
+  useAtomValue(playersState.sortedAndFilteredPlayerData);
 
 debugData<LuaPlayerData[]>(
   [

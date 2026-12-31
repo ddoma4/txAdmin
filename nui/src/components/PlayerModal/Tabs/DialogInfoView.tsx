@@ -1,23 +1,15 @@
 import React, { FormEventHandler, useEffect, useState } from "react";
-import {
-  Box,
-  Button,
-  DialogContent,
-  TextField,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { Button, Label, TextArea } from "@heroui/react";
 import {
   useForcePlayerRefresh,
   usePlayerDetailsValue,
 } from "../../../state/playerDetails.state";
 import { fetchWebPipe } from "../../../utils/fetchWebPipe";
-import { useSnackbar } from "notistack";
+import { useSnackbar } from "@nui/src/provider/SnackbarProvider";
 import { useTranslate } from "react-polyglot";
 import { DialogLoadError } from "./DialogLoadError";
 import { GenericApiErrorResp, GenericApiResp } from "@shared/genericApiTypes";
 import humanizeDuration, { Unit } from "humanize-duration";
-import { ButtonXS } from "../../misc/ButtonXS";
 import { tsToLocaleDate, userHasPerm } from "@nui/src/utils/miscUtils";
 import {
   PlayerModalTabs,
@@ -32,7 +24,6 @@ const DialogInfoView: React.FC = () => {
   const forceRefresh = useForcePlayerRefresh();
   const setTab = useSetPlayerModalTab();
   const t = useTranslate();
-  const theme = useTheme();
   const userPerms = usePermissionsValue();
   if ("error" in playerDetails) return <DialogLoadError />;
   const player = playerDetails.player;
@@ -113,103 +104,63 @@ const DialogInfoView: React.FC = () => {
     setTab(PlayerModalTabs.HISTORY);
   };
 
+  const rows: { label: string; value: React.ReactNode; button?: React.ReactNode }[] = [
+    { label: t("nui_menu.player_modal.info.session_time"), value: player.sessionTime ? minsToDuration(player.sessionTime) : "--" },
+    { label: t("nui_menu.player_modal.info.play_time"), value: player.playTime ? minsToDuration(player.playTime) : "--" },
+    { label: t("nui_menu.player_modal.info.joined"), value: player.tsJoined ? tsToLocaleDate(player.tsJoined) : "--" },
+    {
+      label: t("nui_menu.player_modal.info.whitelisted_label"),
+      value: player.tsWhitelisted ? tsToLocaleDate(player.tsWhitelisted) : t("nui_menu.player_modal.info.whitelisted_notyet"),
+      button: (
+        <Button
+          size="sm"
+          variant={player.tsWhitelisted ? "danger-soft" : "tertiary"}
+          onPress={btnChangeWhitelistStatus}
+          isDisabled={!userHasPerm('players.whitelist', userPerms) || !player.license}
+        >
+          {player.tsWhitelisted ? t("nui_menu.player_modal.info.btn_wl_remove") : t("nui_menu.player_modal.info.btn_wl_add")}
+        </Button>
+      ),
+    },
+    {
+      label: t("nui_menu.player_modal.info.log_label"),
+      value: !counts.ban && !counts.warn ? t("nui_menu.player_modal.info.log_empty") : (
+        <>
+          <span className="text-danger">{t("nui_menu.player_modal.info.log_ban_count", { smart_count: counts.ban })}</span>
+          ,&nbsp;
+          <span className="text-warning">{t("nui_menu.player_modal.info.log_warn_count", { smart_count: counts.warn })}</span>
+        </>
+      ),
+      button: <Button size="sm" variant="tertiary" onPress={btnLogDetails}>{t("nui_menu.player_modal.info.log_btn")}</Button>,
+    },
+  ];
+
   return (
-    <DialogContent>
-      <Typography variant="h6">
-        {t("nui_menu.player_modal.info.title")}
-      </Typography>
-      <Typography>
-        {t("nui_menu.player_modal.info.session_time")}:{" "}
-        <span style={{ color: theme.palette.text.secondary }}>
-          {player.sessionTime ? minsToDuration(player.sessionTime) : "--"}
-        </span>
-      </Typography>
-      <Typography>
-        {t("nui_menu.player_modal.info.play_time")}:{" "}
-        <span style={{ color: theme.palette.text.secondary }}>
-          {player.playTime ? minsToDuration(player.playTime) : "--"}
-        </span>
-      </Typography>
-      <Typography>
-        {t("nui_menu.player_modal.info.joined")}:{" "}
-        <span style={{ color: theme.palette.text.secondary }}>
-          {player.tsJoined ? tsToLocaleDate(player.tsJoined) : "--"}
-        </span>
-      </Typography>
-      <Typography>
-        {t("nui_menu.player_modal.info.whitelisted_label")}:{" "}
-        <span style={{ color: theme.palette.text.secondary }}>
-          {player.tsWhitelisted
-            ? tsToLocaleDate(player.tsWhitelisted)
-            : t("nui_menu.player_modal.info.whitelisted_notyet")}
-        </span>{" "}
-        <ButtonXS
-          color={player.tsWhitelisted ? "error" : "success"}
-          variant="outlined"
-          onClick={btnChangeWhitelistStatus as any}
-          disabled={!userHasPerm('players.whitelist', userPerms) || !player.license}
-        >
-          {player.tsWhitelisted
-            ? t("nui_menu.player_modal.info.btn_wl_remove")
-            : t("nui_menu.player_modal.info.btn_wl_add")}
-        </ButtonXS>
-      </Typography>
-      <Typography>
-        {t("nui_menu.player_modal.info.log_label")}:{" "}
-        <span style={{ color: theme.palette.text.secondary }}>
-          {!counts.ban && !counts.warn ? (
-            t("nui_menu.player_modal.info.log_empty")
-          ) : (
-            <>
-              <span style={{ color: theme.palette.error.main }}>
-                {t("nui_menu.player_modal.info.log_ban_count", {
-                  smart_count: counts.ban,
-                })}
-              </span>
-              ,&nbsp;
-              <span style={{ color: theme.palette.warning.main }}>
-                {t("nui_menu.player_modal.info.log_warn_count", {
-                  smart_count: counts.warn,
-                })}
-              </span>
-            </>
-          )}
-        </span>{" "}
-        <ButtonXS
-          color="info"
-          variant="outlined"
-          onClick={btnLogDetails as any}
-        >
-          {t("nui_menu.player_modal.info.log_btn")}
-        </ButtonXS>
-      </Typography>
-      <form onSubmit={handleSaveNote} style={{marginBlockEnd: 0}}>
-        <Box pt={1}>
-          <TextField
-            autoFocus
-            margin="dense"
-            id="name"
-            label={t("nui_menu.player_modal.info.notes_placeholder")}
-            type="text"
-            value={note}
-            onChange={(e) => setNote(e.currentTarget.value)}
-            onKeyPress={(e) => e.key === "Enter" && handleSaveNote}
-            variant="outlined"
-            multiline
-            rows={4}
-            fullWidth
-          />
-          <Button
-            type="submit"
-            color="primary"
-            variant="outlined"
-            style={{ right: 0 }}
-          >
-            Save Note
-          </Button>
-        </Box>
+    <div className="space-y-4">
+      <h3 className="text-lg font-medium">{t("nui_menu.player_modal.info.title")}</h3>
+      <dl className="space-y-1 text-sm">
+        {rows.map(({ label, value, button }) => (
+          <div key={label} className="flex min-h-9 items-center gap-2">
+            <dt>{label}:</dt>
+            <dd className="text-muted">{value}</dd>
+            {button}
+          </div>
+        ))}
+      </dl>
+      <form onSubmit={handleSaveNote} className="flex flex-col items-start gap-2">
+        <Label htmlFor="player-notes">{t("nui_menu.player_modal.info.notes_placeholder")}</Label>
+        <TextArea
+          id="player-notes"
+          autoFocus
+          variant="secondary"
+          className="w-full"
+          rows={4}
+          value={note}
+          onChange={(e) => setNote(e.currentTarget.value)}
+        />
+        <Button type="submit">Save Note</Button>
       </form>
-    </DialogContent>
+    </div>
   );
 };
 

@@ -1,13 +1,5 @@
 import React from "react";
-import { styled } from "@mui/material/styles";
-import {
-  Box,
-  Button,
-  DialogContent,
-  Tooltip,
-  TooltipProps,
-  Typography,
-} from "@mui/material";
+import { Button } from "@heroui/react";
 import {
   useAssociatedPlayerValue,
   usePlayerDetailsValue,
@@ -15,46 +7,16 @@ import {
 import { fetchWebPipe } from "../../../utils/fetchWebPipe";
 import { fetchNui } from "../../../utils/fetchNui";
 import { useDialogContext } from "../../../provider/DialogProvider";
-import { useSnackbar } from "notistack";
+import { useSnackbar } from "@nui/src/provider/SnackbarProvider";
 import { useIFrameCtx } from "../../../provider/IFrameProvider";
 import { usePlayerModalContext } from "../../../provider/PlayerModalProvider";
 import { userHasPerm } from "../../../utils/miscUtils";
 import { useTranslate } from "react-polyglot";
-import { usePermissionsValue } from "../../../state/permissions.state";
+import { ResolvablePermission, usePermissionsValue } from "../../../state/permissions.state";
 import { DialogLoadError } from "./DialogLoadError";
 import { useServerCtxValue } from "../../../state/server.state";
 import { GenericApiErrorResp, GenericApiResp } from "@shared/genericApiTypes";
 import { useSetPlayerModalVisibility } from "@nui/src/state/playerModal.state";
-
-const PREFIX = "DialogActionView";
-
-const classes = {
-  actionGrid: `${PREFIX}-actionGrid`,
-  tooltipOverride: `${PREFIX}-tooltipOverride`,
-  sectionTitle: `${PREFIX}-sectionTitle`,
-};
-
-const StyledDialogContent = styled(DialogContent)({
-  [`& .${classes.actionGrid}`]: {
-    display: "flex",
-    columnGap: 10,
-    rowGap: 10,
-    paddingBottom: 15,
-  },
-  [`& .${classes.tooltipOverride}`]: {
-    fontSize: 12,
-  },
-  [`& .${classes.sectionTitle}`]: {
-    paddingBottom: 5,
-  },
-});
-
-export type TxAdminActionRespType = "success" | "warning" | "danger";
-
-export interface TxAdminAPIResp {
-  type: TxAdminActionRespType;
-  message: string;
-}
 
 const DialogActionView: React.FC = () => {
   const { openDialog } = useDialogContext();
@@ -284,136 +246,52 @@ const DialogActionView: React.FC = () => {
     enqueueSnackbar(t("nui_menu.player_modal.actions.command_sent"));
   };
 
-  const TooltipOverride: React.FC<TooltipProps> = (props) => (
-    <Tooltip
-      classes={{
-        tooltip: classes.tooltipOverride,
-      }}
-      {...props}
-    >
-      {props.children}
-    </Tooltip>
-  );
+  const groups: { title: string; options: { label: string; perm: ResolvablePermission; onPress: () => void }[] }[] = [
+    {
+      title: t("nui_menu.player_modal.actions.moderation.title"),
+      options: [
+        { label: t("nui_menu.player_modal.actions.moderation.options.dm"), perm: "players.direct_message", onPress: handleDM },
+        { label: t("nui_menu.player_modal.actions.moderation.options.warn"), perm: "players.warn", onPress: handleWarn },
+        { label: t("nui_menu.player_modal.actions.moderation.options.kick"), perm: "players.kick", onPress: handleKick },
+        { label: t("nui_menu.player_modal.actions.moderation.options.set_admin"), perm: "manage.admins", onPress: handleSetAdmin },
+      ],
+    },
+    {
+      title: t("nui_menu.player_modal.actions.interaction.title"),
+      options: [
+        { label: t("nui_menu.player_modal.actions.interaction.options.heal"), perm: "players.heal", onPress: handleHeal },
+        { label: t("nui_menu.player_modal.actions.interaction.options.go_to"), perm: "players.teleport", onPress: handleGoTo },
+        { label: t("nui_menu.player_modal.actions.interaction.options.bring"), perm: "players.teleport", onPress: handleBring },
+        { label: t("nui_menu.player_modal.actions.interaction.options.spectate"), perm: "players.spectate", onPress: handleSpectate },
+        { label: t("nui_menu.player_modal.actions.interaction.options.toggle_freeze"), perm: "players.freeze", onPress: handleFreeze },
+      ],
+    },
+    {
+      title: t("nui_menu.player_modal.actions.troll.title"),
+      options: [
+        { label: t("nui_menu.player_modal.actions.troll.options.drunk"), perm: "players.troll", onPress: handleDrunk },
+        { label: t("nui_menu.player_modal.actions.troll.options.fire"), perm: "players.troll", onPress: handleSetOnFire },
+        { label: t("nui_menu.player_modal.actions.troll.options.wild_attack"), perm: "players.troll", onPress: handleWildAttack },
+      ],
+    },
+  ];
 
   return (
-    <StyledDialogContent>
-      <Box pb={1}>
-        <Typography variant="h6">
-          {t("nui_menu.player_modal.actions.title")}
-        </Typography>
-      </Box>
-      <Typography className={classes.sectionTitle}>
-        {t("nui_menu.player_modal.actions.moderation.title")}
-      </Typography>
-      <Box className={classes.actionGrid}>
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={handleDM}
-          disabled={!userHasPerm("players.direct_message", playerPerms)}
-        >
-          {t("nui_menu.player_modal.actions.moderation.options.dm")}
-        </Button>
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={handleWarn}
-          disabled={!userHasPerm("players.warn", playerPerms)}
-        >
-          {t("nui_menu.player_modal.actions.moderation.options.warn")}
-        </Button>
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={handleKick}
-          disabled={!userHasPerm("players.kick", playerPerms)}
-        >
-          {t("nui_menu.player_modal.actions.moderation.options.kick")}
-        </Button>
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={handleSetAdmin}
-          disabled={!userHasPerm("manage.admins", playerPerms)}
-        >
-          {t("nui_menu.player_modal.actions.moderation.options.set_admin")}
-        </Button>
-      </Box>
-      <Typography className={classes.sectionTitle}>
-        {t("nui_menu.player_modal.actions.interaction.title")}
-      </Typography>
-      <Box className={classes.actionGrid}>
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={handleHeal}
-          disabled={!userHasPerm("players.heal", playerPerms)}
-        >
-          {t("nui_menu.player_modal.actions.interaction.options.heal")}
-        </Button>
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={handleGoTo}
-          disabled={!userHasPerm("players.teleport", playerPerms)}
-        >
-          {t("nui_menu.player_modal.actions.interaction.options.go_to")}
-        </Button>
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={handleBring}
-          disabled={!userHasPerm("players.teleport", playerPerms)}
-        >
-          {t("nui_menu.player_modal.actions.interaction.options.bring")}
-        </Button>
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={handleSpectate}
-          disabled={!userHasPerm("players.spectate", playerPerms)}
-        >
-          {t("nui_menu.player_modal.actions.interaction.options.spectate")}
-        </Button>
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={handleFreeze}
-          disabled={!userHasPerm("players.freeze", playerPerms)}
-        >
-          {t("nui_menu.player_modal.actions.interaction.options.toggle_freeze")}
-        </Button>
-      </Box>
-      <Typography className={classes.sectionTitle}>
-        {t("nui_menu.player_modal.actions.troll.title")}
-      </Typography>
-      <Box className={classes.actionGrid}>
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={handleDrunk}
-          disabled={!userHasPerm("players.troll", playerPerms)}
-        >
-          {t("nui_menu.player_modal.actions.troll.options.drunk")}
-        </Button>
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={handleSetOnFire}
-          disabled={!userHasPerm("players.troll", playerPerms)}
-        >
-          {t("nui_menu.player_modal.actions.troll.options.fire")}
-        </Button>
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={handleWildAttack}
-          disabled={!userHasPerm("players.troll", playerPerms)}
-        >
-          {t("nui_menu.player_modal.actions.troll.options.wild_attack")}
-        </Button>
-      </Box>
-    </StyledDialogContent>
+    <div className="space-y-6">
+      <h3 className="text-lg font-medium">{t("nui_menu.player_modal.actions.title")}</h3>
+      {groups.map(({ title, options }) => (
+        <section key={title} className="space-y-2">
+          <h4 className="text-sm text-muted">{title}</h4>
+          <div className="flex flex-wrap gap-2">
+            {options.map(({ label, perm, onPress }) => (
+              <Button key={label} variant="tertiary" onPress={onPress} isDisabled={!userHasPerm(perm, playerPerms)}>
+                {label}
+              </Button>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
   );
 };
 

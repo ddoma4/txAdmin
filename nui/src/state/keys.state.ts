@@ -1,21 +1,15 @@
-import { atom, useRecoilValue, useSetRecoilState } from "recoil";
+import { atom, useAtomValue, useSetAtom } from "jotai";
 
-const tabState = atom({
-  key: "tabKeysDisabledState",
-  default: false,
-});
+const tabState = atom(false);
 
 // setter - Disable tab nav
-export const useSetDisableTab = () => useSetRecoilState(tabState);
+export const useSetDisableTab = () => useSetAtom(tabState);
 // value - disable tab nav
-export const useTabDisabledValue = () => useRecoilValue(tabState);
+export const useTabDisabledValue = () => useAtomValue(tabState);
 
-const listenForExitState = atom({
-  key: "listenForExitState",
-  default: true,
-});
+const listenForExitState = atom(true);
 // setter - Listen for ESC/Delete keys
-export const useSetListenForExit = () => useSetRecoilState(listenForExitState);
+export const useSetListenForExit = () => useSetAtom(listenForExitState);
 
 // value - Listen for ESC/Delete keys
-export const useListenForExitValue = () => useRecoilValue(listenForExitState);
+export const useListenForExitValue = () => useAtomValue(listenForExitState);

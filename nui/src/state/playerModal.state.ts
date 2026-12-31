@@ -1,9 +1,4 @@
-import {
-  atom,
-  useRecoilState,
-  useRecoilValue,
-  useSetRecoilState,
-} from "recoil";
+import { atom, useAtom, useAtomValue, useSetAtom } from "jotai";
 
 export enum PlayerModalTabs {
   ACTIONS,
@@ -13,23 +8,17 @@ export enum PlayerModalTabs {
   BAN,
 }
 
-const playerModalTabAtom = atom<PlayerModalTabs>({
-  key: "playerModalTab",
-  default: PlayerModalTabs.ACTIONS,
-});
+const playerModalTabAtom = atom<PlayerModalTabs>(PlayerModalTabs.ACTIONS);
 
-export const usePlayerModalTabValue = () => useRecoilValue(playerModalTabAtom);
-export const useSetPlayerModalTab = () => useSetRecoilState(playerModalTabAtom);
-export const usePlayerModalTab = () => useRecoilState(playerModalTabAtom);
+export const usePlayerModalTabValue = () => useAtomValue(playerModalTabAtom);
+export const useSetPlayerModalTab = () => useSetAtom(playerModalTabAtom);
+export const usePlayerModalTab = () => useAtom(playerModalTabAtom);
 
-const modalVisibilityAtom = atom({
-  key: "playerModalVisibility",
-  default: false,
-});
+const modalVisibilityAtom = atom(false);
 
 export const usePlayerModalVisbilityValue = () =>
-  useRecoilValue(modalVisibilityAtom);
+  useAtomValue(modalVisibilityAtom);
 export const usePlayerModalVisibility = () =>
-  useRecoilState(modalVisibilityAtom);
+  useAtom(modalVisibilityAtom);
 export const useSetPlayerModalVisibility = () =>
-  useSetRecoilState(modalVisibilityAtom);
+  useSetAtom(modalVisibilityAtom);

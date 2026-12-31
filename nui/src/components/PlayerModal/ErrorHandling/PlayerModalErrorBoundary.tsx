@@ -15,11 +15,7 @@ export class PlayerModalErrorBoundary extends React.Component<
     errorMessage: "Unknown Error Occurred",
   };
 
-  public constructor(props) {
-    super(props);
-  }
-
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError(error: Error) {
     return { hasError: true, errorMessage: error.message };
   }
 

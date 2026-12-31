@@ -1,7 +1,6 @@
 import React from "react";
-import { SnackbarKey, useSnackbar } from "notistack";
+import { useSnackbar } from "../provider/SnackbarProvider";
 import { useNuiEvent } from "./useNuiEvent";
-import { Box, Typography } from "@mui/material";
 import { useTranslate } from "react-polyglot";
 import { shouldHelpAlertShow } from "../utils/shouldHelpAlertShow";
 import { debugData } from "../utils/debugData";
@@ -47,13 +46,13 @@ const AnnounceMessage: React.FC<AnnounceMessageProps> = ({
   title,
   message,
 }) => (
-  <Box maxWidth={400} style={{ fontSize: "large" }}>
-    <Typography style={{ fontWeight: "bold" }}>{title}</Typography>
+  <div className="text-lg break-words">
+    <p className="font-semibold">{title}</p>
     {message}
-  </Box>
+  </div>
 );
 
-const alertMap = new Map<string, SnackbarKey>();
+const alertMap = new Map<string, number>();
 
 debugData(
   [

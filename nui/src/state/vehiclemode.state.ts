@@ -1,4 +1,4 @@
-import { atom, useRecoilState } from "recoil";
+import { atom, useAtom } from "jotai";
 
 export enum VehicleMode {
   SPAWN = "spawn",
@@ -7,9 +7,6 @@ export enum VehicleMode {
   BOOST = "boost",
 }
 
-const vehicleMode = atom({
-  key: "vehicleModeState",
-  default: VehicleMode.SPAWN,
-});
+const vehicleMode = atom(VehicleMode.SPAWN);
 
-export const useVehicleMode = () => useRecoilState(vehicleMode);
+export const useVehicleMode = () => useAtom(vehicleMode);

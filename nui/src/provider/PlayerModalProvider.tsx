@@ -9,8 +9,8 @@ import PlayerModal from "../components/PlayerModal/PlayerModal";
 import { useSetDisableTab, useSetListenForExit } from "../state/keys.state";
 import { useIsMenuVisible } from "../state/visibility.state";
 import { fetchNui } from "../utils/fetchNui";
-import { useSnackbar } from "notistack";
-import { Box, CircularProgress, Dialog, useTheme } from "@mui/material";
+import { useSnackbar } from "./SnackbarProvider";
+import { Dialog, Loading } from "../components/ui";
 import {
   usePlayerModalVisibility,
   useSetPlayerModalTab,
@@ -28,18 +28,6 @@ interface PlayerModalProviderProps {
   children: ReactNode;
 }
 
-const LoadingModal: React.FC = () => (
-  <Box
-    display="flex"
-    flexGrow={1}
-    width="100%"
-    justifyContent="center"
-    alignItems="center"
-  >
-    <CircularProgress />
-  </Box>
-);
-
 export const PlayerModalProvider: React.FC<PlayerModalProviderProps> = ({
   children,
 }) => {
@@ -49,7 +37,6 @@ export const PlayerModalProvider: React.FC<PlayerModalProviderProps> = ({
   const { enqueueSnackbar } = useSnackbar();
   const [menuVisible, setMenuVisible] = useIsMenuVisible();
   const setTab = useSetPlayerModalTab();
-  const theme = useTheme();
   const curPage = usePageValue();
 
   useEffect(() => {
@@ -94,22 +81,8 @@ export const PlayerModalProvider: React.FC<PlayerModalProviderProps> = ({
         closeMenu,
       }}
     >
-      <Dialog
-        open={modalOpen}
-        fullWidth
-        onClose={handleClose}
-        maxWidth="md"
-        PaperProps={{
-          style: {
-            backgroundColor: theme.palette.background.default,
-            minHeight: 455,
-            maxHeight: 650,
-            borderRadius: 15,
-          },
-          id: "player-modal-container",
-        }}
-      >
-        <React.Suspense fallback={<LoadingModal />}>
+      <Dialog isOpen={modalOpen} onClose={handleClose} className="h-[42rem] max-h-[85vh] sm:max-w-4xl">
+        <React.Suspense fallback={<Loading />}>
           <PlayerModal onClose={handleClose} />
         </React.Suspense>
       </Dialog>

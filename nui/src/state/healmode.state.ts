@@ -1,13 +1,10 @@
-import { atom, useRecoilState } from "recoil";
+import { atom, useAtom } from "jotai";
 
 export enum HealMode {
   SELF,
   ALL,
 }
 
-const healMode = atom({
-  key: "healModeState",
-  default: HealMode.SELF,
-});
+const healMode = atom(HealMode.SELF);
 
-export const useHealMode = () => useRecoilState(healMode);
+export const useHealMode = () => useAtom(healMode);

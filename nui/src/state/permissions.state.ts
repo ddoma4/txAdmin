@@ -1,4 +1,4 @@
-import { atom, useRecoilValue, useSetRecoilState } from "recoil";
+import { atom, useAtomValue, useSetAtom } from "jotai";
 
 // TODO: Make an enum
 export type ResolvablePermission =
@@ -29,11 +29,8 @@ export type ResolvablePermission =
   | "players.troll"
   | "players.freeze";
 
-const permissionState = atom<ResolvablePermission[]>({
-  key: "permissionsState",
-  default: [],
-});
+const permissionState = atom<ResolvablePermission[]>([]);
 
-export const usePermissionsValue = () => useRecoilValue(permissionState);
+export const usePermissionsValue = () => useAtomValue(permissionState);
 
-export const useSetPermissions = () => useSetRecoilState(permissionState);
+export const useSetPermissions = () => useSetAtom(permissionState);

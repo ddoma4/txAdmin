@@ -2,6 +2,7 @@ import path from 'node:path';
 import { visualizer } from "rollup-plugin-visualizer";
 import { PluginOption, UserConfig, defineConfig } from 'vite';
 import react from '@vitejs/plugin-react-swc';
+import tailwindcss from '@tailwindcss/vite';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import { getFxsPaths, licenseBanner } from '../scripts/build/utils';
 import { parseTxDevEnv } from '../shared/txDevEnv';
@@ -20,6 +21,7 @@ const baseConfig = {
         reportCompressedSize: false,
         outDir: '../dist/nui',
         minify: true as boolean,
+        cssMinify: false, //already done by tailwind, and the minifier of vite does not understand its output
         target: 'chrome103',
         sourcemap: false,
 
@@ -40,6 +42,7 @@ const baseConfig = {
             projects: ['./', '../shared']
         }),
         react(),
+        tailwindcss(),
         visualizer({
             // template: 'flamegraph',
             // template: 'sunburst',

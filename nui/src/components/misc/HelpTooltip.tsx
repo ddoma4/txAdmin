@@ -1,56 +1,19 @@
-import React, { ReactNode } from "react";
-import { Fade, styled, Typography } from "@mui/material";
-import Tooltip, { TooltipProps, tooltipClasses } from '@mui/material/Tooltip';
-
+import React from "react";
+import { cn } from "@heroui/react";
 import { useTooltip } from "../../provider/TooltipProvider";
 
-const StyledTooltip = styled(({ className, ...props }: TooltipProps) => (
-  <Tooltip {...props} arrow classes={{ popper: className }} />
-))(({ theme }) => ({
-  [`& .${tooltipClasses.tooltip}`]: {
-    backgroundColor: theme.palette.background.default,
-    color: theme.palette.text.primary,
-    borderRadius: 10,
-    padding: 10,
-    transformOrigin: "bottom",
-  },
-  [`& .${tooltipClasses.arrow}`]: {
-    color: theme.palette.background.default,
-  },
-}));
-
-interface HelpTooltipProps {
-  children: ReactNode;
-}
-
-export const HelpTooltip: React.FC<HelpTooltipProps> = ({ children }) => {
+/** The description of the selected option, under the menu */
+export const HelpTooltip: React.FC = () => {
   const { tooltipText, tooltipOpen } = useTooltip();
-
   return (
-    <StyledTooltip
-      open={tooltipOpen}
-      title={
-        <Typography variant="caption" align="center">
-          {tooltipText}
-        </Typography>
-      }
-      //FIXME: is it needed? it was there in Taso's version
-      // PopperProps={{
-      //   container: () => document.getElementById("#root"),
-      // }}
-      sx={{
-        zIndex: -1,
-      }}
-      TransitionComponent={Fade}
-      TransitionProps={{
-        timeout: {
-          enter: 500,
-          appear: 500,
-          exit: 500,
-        },
-      }}
+    <div
+      role="status"
+      className={cn(
+        "tx-panel pointer-events-none absolute inset-x-0 top-full mt-2 px-4 py-3 text-center text-xs transition-opacity duration-500",
+        tooltipOpen ? "opacity-100" : "opacity-0"
+      )}
     >
-      <div>{children}</div>
-    </StyledTooltip>
+      {tooltipText}
+    </div>
   );
 };
