@@ -80,7 +80,7 @@ export default function PlayerModalFooter({ playerRef, player }: PlayerModalFoot
                     queryParams: playerRef,
                     data: { message: input },
                     genericHandler: { successMsg: 'Direct message sent.' },
-                    toastLoadingMessage: 'Sending direct message...',
+                    toastLoadingMessage: 'Sending direct message…',
                     success: closeOnSuccess,
                 });
             }
@@ -99,7 +99,7 @@ export default function PlayerModalFooter({ playerRef, player }: PlayerModalFoot
                     queryParams: playerRef,
                     data: { reason: input },
                     genericHandler: { successMsg: 'Player kicked.' },
-                    toastLoadingMessage: 'Kicking player...',
+                    toastLoadingMessage: 'Kicking player…',
                     success: closeOnSuccess,
                 });
             }
@@ -122,7 +122,7 @@ export default function PlayerModalFooter({ playerRef, player }: PlayerModalFoot
                     queryParams: playerRef,
                     data: { reason: input },
                     genericHandler: { successMsg: 'Warning sent.' },
-                    toastLoadingMessage: 'Sending warning...',
+                    toastLoadingMessage: 'Sending warning…',
                     success: closeOnSuccess,
                 });
             }

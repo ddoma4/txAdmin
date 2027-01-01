@@ -240,7 +240,7 @@ export default function AddMasterCallback() {
     } else if (errorData) {
         return <AuthError error={{...errorData, returnTo: "/addMaster/pin"}} />
     } else if (isFetching) {
-        return <GenericSpinner msg="Authenticating..." />;
+        return <GenericSpinner msg="Authenticating…" />;
     } else {
         return <GenericSpinner />
     }

@@ -222,7 +222,7 @@ export default function SystemLogPage({ pageName }: SystemLogPageProps) {
                         <div className='flex flex-col gap-6 items-center justify-center text-muted select-none'>
                             <Loader2Icon className='w-16 h-16 animate-spin' />
                             <h2 className='text-3xl animate-pulse'>
-                                &nbsp;&nbsp;&nbsp;Loading...
+                                &nbsp;&nbsp;&nbsp;Loading…
                             </h2>
                         </div>
                     </div>
@@ -254,7 +254,7 @@ export default function SystemLogPage({ pageName }: SystemLogPageProps) {
                     className='absolute bottom-0 right-2 z-10 hidden opacity-75'
                     onClick={() => { term.scrollToBottom() }}
                 >
-                    <ChevronsDownIcon className='w-20 h-20 animate-pulse hover:animate-none hover:scale-110' />
+                    <ChevronsDownIcon className='w-20 h-20 animate-pulse hover:animate-none ' />
                 </button>
             </div>
         </div>

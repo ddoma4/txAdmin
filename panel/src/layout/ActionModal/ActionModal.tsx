@@ -125,7 +125,7 @@ export default function ActionModal() {
     } else if (modalError) {
         pageTitle = <span className="text-destructive-inline">Error!</span>;
     } else {
-        pageTitle = <span className="text-muted italic">Loading...</span>;
+        pageTitle = <span className="text-muted italic">Loading…</span>;
     }
 
     return (
@@ -164,7 +164,7 @@ export default function ActionModal() {
                                 {modalError ? (
                                     <span className="text-destructive-inline">Error: {modalError}</span>
                                 ) : (
-                                    <GenericSpinner msg="Loading..." />
+                                    <GenericSpinner msg="Loading…" />
                                 )}
                             </ModalTabMessage>
                         ) : (

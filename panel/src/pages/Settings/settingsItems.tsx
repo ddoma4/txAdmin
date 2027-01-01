@@ -9,7 +9,7 @@ function LabelRequired() {
 }
 function LabelOptional() {
     return (
-        <span className="text-2xs text-info-inline opacity-0 group-hover/cfgCardItem:opacity-85 group-hover/cfgCardItem:dark:opacity-35">OPTIONAL</span>
+        <span className="text-2xs text-info-inline opacity-0 group-hover/cfgCardItem:opacity-85 group-hover/cfgCardItem:opacity-35">OPTIONAL</span>
     )
 }
 function LabelNew() {
@@ -107,7 +107,7 @@ export function AdvancedDivider() {
                 <hr className="w-full border-t" />
             </div>
             <div className="relative flex justify-center text-xs">
-                <span className="bg-background px-2 text-muted/75">
+                <span className="bg-background px-2 text-muted">
                     Advanced Options
                 </span>
             </div>

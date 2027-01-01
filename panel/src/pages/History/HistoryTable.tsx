@@ -65,9 +65,10 @@ function HistoryRow({ action, modalOpener }: HistoryRowProps) {
             )}>
                 <div className='flex justify-start gap-2'>
                     {rowPrefix}
-                    <div className='p-2 tabular-nums'>
+                    {/* The click reaches the row */}
+                    <button type="button" className='p-2 tabular-nums'>
                         {rowId}
-                    </div>
+                    </button>
                     <div className='grow flex justify-end items-center my-auto pr-2 text-muted'>
                         {statusIcon}
                     </div>
@@ -165,15 +166,18 @@ function SortableTableHeader({ label, sortKey, sortingState, setSorting, classNa
     }
     return (
         <th
+            aria-sort={isSorted ? (isDesc ? 'descending' : 'ascending') : undefined}
             onClick={onClick}
             className={cn(
-                'py-2 px-4 text-left cursor-pointer hover:dark:bg-zinc-600',
-                isSorted && 'font-medium dark:bg-zinc-700',
+                'py-2 px-4 text-left cursor-pointer hover:bg-surface-tertiary',
+                isSorted && 'font-medium bg-surface-tertiary',
                 className,
             )}
         >
-            {label}
-            <div className='ml-1 min-w-[2ch] inline-block'>{sortIcon}</div>
+            <button type="button">
+                {label}
+                <span className='ml-1 min-w-[2ch] inline-block'>{sortIcon}</span>
+            </button>
         </th>
     )
 }
@@ -326,7 +330,7 @@ export default function HistoryTable({ search, filterbyType, filterbyAdmin }: Hi
             <ScrollArea className="h-full" ref={scrollRef}>
                 <table className='w-full caption-bottom text-sm select-none'>
                     <TableHeader>
-                        <tr className='sticky top-0 z-10 dark:bg-surface-secondary text-secondary-foreground text-base shadow-md transition-colors'>
+                        <tr className='sticky top-0 z-10 bg-surface-secondary text-secondary-foreground text-base shadow-md transition-colors'>
                             <NonSortableTableHeader label='Action' />
                             <NonSortableTableHeader label='Player' />
                             <NonSortableTableHeader label='Reason' />

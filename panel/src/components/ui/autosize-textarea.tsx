@@ -137,7 +137,7 @@ export const AutosizeTextarea = React.forwardRef<AutosizeTextAreaRef, AutosizeTe
                     <span
                         className={cn(
                             "absolute bottom-1 right-4 text-xs tabular-nums pointer-events-none select-none bg-background px-1 py-0.5 rounded-md",
-                            counter.isOverLimit ? "text-destructive" : "text-muted-foreground",
+                            counter.isOverLimit ? "text-destructive" : "text-muted",
                         )}
                     >
                         {counter.text}
@@ -149,8 +149,8 @@ export const AutosizeTextarea = React.forwardRef<AutosizeTextAreaRef, AutosizeTe
                     maxLength={maxLength}
                     ref={textAreaRef}
                     className={cn(
-                        "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
-                        "bg-black/5 dark:bg-black/30 placeholder:opacity-50", //TX CUSTOM
+                        "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+                        "bg-surface-secondary", //TX CUSTOM
                         //NOTE: check if already available:
                         // https://developer.mozilla.org/en-US/docs/Web/CSS/field-sizing
                         // https://tailwindcss.com/docs/v4-beta#field-sizing-utilities

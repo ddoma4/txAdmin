@@ -33,6 +33,14 @@ if (!window.txConsts.isWebInterface) {
     console.timeLog = () => { };
 }
 
+//A tab that was open during an update asks for pages that are gone, so it has to get the new ones
+window.addEventListener('vite:preloadError', () => {
+    const lastReload = Number(sessionStorage.getItem('pageReloadedTs'));
+    if (Date.now() - lastReload < 60_000) return; //shows the error page instead of reloading forever
+    sessionStorage.setItem('pageReloadedTs', String(Date.now()));
+    window.location.reload();
+});
+
 //Detecting if the user is on a mobile device
 try {
     window.txIsMobile = isMobile({ tablet: true });

@@ -28,17 +28,17 @@ type TxToastOptions = {
 const toastBarVariants = cva(
     `max-w-xl w-full sm:w-auto sm:min-w-[28rem] relative overflow-hidden z-40
     p-3 pr-10 flex items-center justify-between space-x-4
-    rounded-xl border shadow-lg transition-all pointer-events-none
+    rounded-xl border shadow-lg transition-colors pointer-events-none
     text-foreground`,
     {
         variants: {
             type: {
-                default: "dark:border-primary/25 bg-white dark:bg-secondary dark:text-secondary-foreground",
-                loading: "dark:border-primary/25 bg-white dark:bg-secondary dark:text-secondary-foreground",
-                info: "border-info/70 bg-info-hint",
-                success: "border-success/70 bg-success-hint",
-                warning: "border-warning/70 bg-warning-hint",
-                error: "border-destructive/70 bg-destructive-hint",
+                default: "bg-secondary text-secondary-foreground",
+                loading: "bg-secondary text-secondary-foreground",
+                info: "border-info bg-info-hint",
+                success: "border-success bg-success-hint",
+                warning: "border-warning bg-warning-hint",
+                error: "border-destructive bg-destructive-hint",
             },
         },
         defaultVariants: {
@@ -89,7 +89,7 @@ export const CustomToast = ({ t, type, data }: CustomToastProps) => {
         >
             <div className="shrink-0 flex flex-col gap-2 items-center">
                 {type === "loading" && elapsedTime > 5 ? (
-                    <div className="min-w-[2.65rem] text-center bg-surface-secondary/75 rounded-full">
+                    <div className="min-w-[2.65rem] text-center bg-surface-secondary rounded-full">
                         <span className="text-xs text-secondary-foreground">{elapsedTime}s</span>
                     </div>
                 ) : toastIconMap[type]}

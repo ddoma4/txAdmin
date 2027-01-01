@@ -50,7 +50,7 @@ function CleanDatabaseTab({ isDisabled }: { isDisabled: boolean }) {
             onConfirm: () => cleanApi({
                 data: filters,
                 timeout: ApiTimeout.REALLY_REALLY_LONG,
-                toastLoadingMessage: 'Cleaning the database...',
+                toastLoadingMessage: 'Cleaning the database…',
                 success: (data, id) => {
                     if ('error' in data) return txToast.error(htmlToText(data.error), { id });
                     txToast.success({
@@ -103,7 +103,7 @@ function RevokeAllowlistsTab({ isDisabled }: { isDisabled: boolean }) {
         onConfirm: () => revokeApi({
             data: { filter },
             timeout: ApiTimeout.REALLY_REALLY_LONG,
-            toastLoadingMessage: 'Revoking allowlists...',
+            toastLoadingMessage: 'Revoking allowlists…',
             success: (data, id) => {
                 if ('error' in data) return txToast.error(htmlToText(data.error), { id });
                 txToast.success(`Allowlists revoked: ${data.cntRemoved}\nFinished in ${data.msElapsed}ms.`, { id });

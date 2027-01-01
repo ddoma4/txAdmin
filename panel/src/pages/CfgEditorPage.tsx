@@ -46,7 +46,7 @@ export default function CfgEditorPage() {
         saveApi({
             data: { cfgData },
             timeout: ApiTimeout.LONG,
-            toastLoadingMessage: 'Saving...',
+            toastLoadingMessage: 'Saving…',
             success: (data, toastId) => {
                 if (toastActionResp(data, toastId)) setMovedLines(getMovedLines(cfgData));
             },

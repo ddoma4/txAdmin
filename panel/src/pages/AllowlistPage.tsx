@@ -49,7 +49,7 @@ const useAllowlistAction = (table: 'requests' | 'approvals', onDone: () => void)
         pathParams: { action },
         data,
         timeout: ApiTimeout.LONG,
-        toastLoadingMessage: 'Processing...',
+        toastLoadingMessage: 'Processing…',
         genericHandler: { successMsg },
         success: (data) => { if (!('error' in data)) onDone() },
     });

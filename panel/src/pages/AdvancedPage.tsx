@@ -47,7 +47,7 @@ function HelpPopover({ onCommandClick }: { onCommandClick: (c: string) => void }
                         {advancedCommands.map((cmd) => (
                             <button
                                 key={cmd.name}
-                                className="w-full text-left p-3 rounded-lg border bg-surface-secondary border-transparent hover:border-border transition-all"
+                                className="w-full text-left p-3 rounded-lg border bg-surface-secondary border-transparent hover:border-border transition-colors"
                                 onClick={() => handleCommandClick(cmd.name)}
                             >
                                 <div className="space-y-2">
@@ -86,11 +86,11 @@ function OutputArea({ output }: { output: RunAdvancedCommandResp | null }) {
                         <AlertDescription>{output.error}</AlertDescription>
                     </Alert>
                 ) : output.type === 'md' ? (
-                    <div className="bg-surface-secondary/40 p-4 rounded-md">
+                    <div className="bg-surface-secondary p-4 rounded-md">
                         <MarkdownProse md={output.data} className="max-w-none" />
                     </div>
                 ) : (
-                    <div className="bg-surface-secondary/40 p-4 rounded-md">
+                    <div className="bg-surface-secondary p-4 rounded-md">
                         <JsonCodeBlock value={output.data} />
                     </div>
                 )
@@ -184,7 +184,7 @@ export default function AdvancedPage() {
                                 ref={inputRef}
                                 className="flex-1"
                                 disabled={isLoading}
-                                placeholder="Type a command or click the help button..."
+                                placeholder="Type a command or click the help button…"
                             />
                             <Button type="submit" disabled={isLoading} title="Run command" size="icon">
                                 {isLoading ? (
@@ -200,7 +200,7 @@ export default function AdvancedPage() {
                 {/* Warning Card - appears first when wrapped */}
                 <Alert
                     variant="default"
-                    className="max-2xl:w-full mx-auto 2xl:w-auto 2xl:shrink-0  2xl:max-w-sm relative bg-warning-hint border-warning dark:opacity-75"
+                    className="max-2xl:w-full mx-auto 2xl:w-auto 2xl:shrink-0 2xl:max-w-sm relative bg-warning-hint border-warning"
                 >
                     <AlertCircleIcon className="h-4 w-4" />
                     <AlertTitle>Caution</AlertTitle>

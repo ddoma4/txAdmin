@@ -22,7 +22,7 @@ function CrashTypeRow({ datum, isLast, isOdd }: CrashTypeRowProps) {
     let dataCellNode = null;
     if (datum.prefix) {
         dataCellNode = <>
-            <span className="text-muted/50">{datum.prefix}</span>
+            <span className="text-muted">{datum.prefix}</span>
             <span>{datum.suffix}</span>
         </>
     } else {
@@ -34,8 +34,8 @@ function CrashTypeRow({ datum, isLast, isOdd }: CrashTypeRowProps) {
             className={cn(
                 'font-mono text-sm group',
                 !isLast && 'border-b',
-                isOdd && 'bg-secondary/15',
-                'hover:bg-secondary/35'
+                isOdd && 'bg-surface-secondary',
+                'hover:bg-surface-tertiary'
             )}
         >
             <td className="min-w-[4ch] px-2 py-1 border-r text-right" title="Percent of all crashes">
@@ -112,7 +112,7 @@ export default function DrilldownCrashesSubcard({
     return (
         <table className="w-full px-4 pt-2">
             <thead>
-                <tr className="border-b text-muted/75">
+                <tr className="border-b text-muted">
                     <th className="min-w-[4ch] px-2 py-1 border-r text-right">%</th>
                     <th className="min-w-[4ch] px-2 py-1 border-r text-right">Count</th>
                     <th className="px-2 py-1">Crash Reason</th>
@@ -133,8 +133,8 @@ export default function DrilldownCrashesSubcard({
                             colSpan={3}
                             className={cn(
                                 'text-center px-4 py-2 text-muted',
-                                crashesData.display.length % 2 === 0 && 'bg-secondary/15',
-                                'hover:bg-secondary/35'
+                                crashesData.display.length % 2 === 0 && 'bg-surface-secondary',
+                                'hover:bg-surface-tertiary'
                             )}
                         >
                             Showing the top {crashesData.display.length} out of {numberToLocaleString(crashTypes.length)} reasons which account for {crashesData.displayPct} of all crashes. <br />

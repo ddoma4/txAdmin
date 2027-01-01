@@ -57,8 +57,8 @@ export function InnerWarningBar({ titleIcon, title, description, isImportant, ca
     if (canPostpone && !checkPostponeStatus(isImportant)) return null;
     return (
         <div className='fixed top-navbarvh w-full flex justify-center z-40'>
-            <div className={cn(
-                "w-full sm:w-[28rem] min-h-9 hover:min-h-32 overflow-hidden sm:rounded-b-md",
+            <div role="status" tabIndex={0} className={cn(
+                "w-full sm:w-[28rem] min-h-9 hover:min-h-32 focus-within:min-h-32 overflow-hidden sm:rounded-b-md",
                 "flex flex-col justify-center items-center p-1",
                 "group cursor-default transition-[height] shadow-xl",
                 isImportant ? 'bg-destructive text-destructive-foreground' : 'bg-info text-info-foreground'
@@ -68,14 +68,14 @@ export function InnerWarningBar({ titleIcon, title, description, isImportant, ca
                     {title}
                 </h2>
 
-                <span className='hidden group-hover:block text-center text-sm'>
+                <span className='hidden group-hover:block group-focus:block group-focus-within:block text-center text-sm'>
                     {description}
                     <div className="flex flex-row justify-center items-center mt-3 gap-4">
                         {canPostpone && <Button
                             size="xs"
                             variant="outline"
                             onClick={() => postponeUpdate()}
-                            className={isImportant ? "text-foreground border-foreground" : 'dark:border-primary-foreground dark:hover:border-primary'}
+                            className={isImportant ? "text-foreground border-foreground" : 'border-primary-foreground hover:border-primary'}
                         >
                             <BellOffIcon className="h-[0.9rem] mr-1" /> Postpone
                         </Button>}
@@ -84,7 +84,7 @@ export function InnerWarningBar({ titleIcon, title, description, isImportant, ca
                             size="xs"
                             variant="outline"
                             asChild
-                            className={isImportant ? "text-foreground border-foreground" : 'dark:border-primary-foreground dark:hover:border-primary'}
+                            className={isImportant ? "text-foreground border-foreground" : 'border-primary-foreground hover:border-primary'}
                         >
                             <a href="https://discord.gg/uAmsGa2" target="_blank">
                                 <DiscordIcon className="mr-1" /> Support

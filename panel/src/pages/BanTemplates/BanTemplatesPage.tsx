@@ -163,7 +163,7 @@ function BanTemplatesPageInner() {
         </div>
     } else if (isSaving) {
         statusNode = <span className="text-success-inlinex animate-pulse">
-            Saving...
+            Saving…
         </span>
     } else if (saveError) {
         const retryFunc = () => {
@@ -181,7 +181,7 @@ function BanTemplatesPageInner() {
         </span>
     } else if (swr.isLoading || swr.isValidating) {
         statusNode = <span className="text-muted">
-            Loading...
+            Loading…
         </span>
     }
 
@@ -210,7 +210,7 @@ function BanTemplatesPageInner() {
 
                 {!swr.data && !saveError && (
                     <div className="text-muted text-lg md:text-2xl text-center my-4 px-2 md:px-0">
-                        <Loader2Icon className="inline animate-spin h-8" />Loading...
+                        <Loader2Icon className="inline animate-spin h-8" />Loading…
                     </div>
                 )}
                 {swr.data && (

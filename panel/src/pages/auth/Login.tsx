@@ -17,7 +17,7 @@ import { LocalStorageKey } from '@/lib/localStorage';
 function HeaderNoServer() {
     return (
         <div className="text-center">
-            <div className="text-xl xs:text-2xl text-foreground/85 font-semibold line-clamp-1">
+            <div className="text-xl xs:text-2xl text-foreground font-semibold line-clamp-1">
                 {/* Server Unconfigured */}
                 {/* Unconfigured Server */}
                 {/* Server Not Configured */}
@@ -80,7 +80,7 @@ export default function Login() {
 
     const onErrorResponse = (error: string) => {
         if (error === 'no_admins_setup') {
-            setErrorMessage('No admins set up.\nRedirecting...');
+            setErrorMessage('No admins set up.\nRedirecting…');
             setLocation('/addMaster/pin');
         } else {
             setErrorMessage(error);

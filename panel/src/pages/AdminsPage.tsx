@@ -87,7 +87,7 @@ function AdminDialog({ form: initialForm, isNew, permissions, onClose, onSaved }
         saveApi({
             data: form,
             timeout: ApiTimeout.LONG,
-            toastLoadingMessage: 'Saving...',
+            toastLoadingMessage: 'Saving…',
             success: (data, toastId) => {
                 if (data.type === 'showPassword') {
                     txToast.success('Admin saved.', { id: toastId });
@@ -191,7 +191,7 @@ export default function AdminsPage() {
         actionLabel: 'Delete',
         onConfirm: () => deleteApi({
             data: { name },
-            toastLoadingMessage: 'Deleting...',
+            toastLoadingMessage: 'Deleting…',
             success: (data, toastId) => { if (toastActionResp(data, toastId, 'Admin deleted.')) mutate() },
         }),
     });

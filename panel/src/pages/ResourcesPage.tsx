@@ -42,7 +42,7 @@ export default function ResourcesPage() {
         commandApi({
             data: { action, parameter },
             timeout: ApiTimeout.LONG,
-            toastLoadingMessage: 'Executing command...',
+            toastLoadingMessage: 'Executing command…',
             //the server answers before the resource changed its state
             success: () => { setTimeout(() => mutate(), 750) },
             finally: () => setIsBusy(false),
@@ -76,7 +76,7 @@ export default function ResourcesPage() {
                 <div className="space-y-4">
                     <Card className="gap-4 p-4">
                         <Input
-                            type="search" aria-label="Find resource" placeholder="Find resource by name..."
+                            type="search" aria-label="Find resource" placeholder="Find resource by name…"
                             value={filter} onChange={(e) => setFilter(e.target.value)}
                         />
                         <div className="flex flex-wrap items-center gap-6 text-sm">

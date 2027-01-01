@@ -66,13 +66,13 @@ function PlayerlistFilter({ filterString, setFilterString }: PlayerlistFilterPro
                 />
                 {filterString ? (
                     <button
-                        className="absolute right-2 inset-y-0 text-zinc-500 dark:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
+                        className="absolute right-2 inset-y-0 text-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
                         onClick={() => setFilterString('')}
                     >
                         <XIcon />
                     </button>
                 ) : (
-                    <div className="absolute right-2 inset-y-0 flex items-center text-zinc-500 dark:text-zinc-400 select-none pointer-events-none">
+                    <div className="absolute right-2 inset-y-0 flex items-center text-muted select-none pointer-events-none">
                         <InlineCode className="text-xs ">ctrl+k</InlineCode>
                     </div>
                 )}
@@ -91,7 +91,8 @@ type PlayerlistPlayerProps = {
 //NOTE: the styles have been added to global.css since this component is rendered A LOT
 function PlayerlistPlayer({ virtualItem, player, modalOpener }: PlayerlistPlayerProps) {
     return (
-        <div
+        <button
+            type="button"
             className="player"
             style={{
                 height: `${virtualItem.size}px`,
@@ -99,11 +100,11 @@ function PlayerlistPlayer({ virtualItem, player, modalOpener }: PlayerlistPlayer
             }}
             onClick={() => modalOpener(player.netid)}
         >
-            <div className="pid-block leading-[1.7]">
+            <span className="pid-block leading-[1.7]">
                 <span className="pid-badge">{player.netid}</span>
-            </div>
+            </span>
             <span className="pname">{player.displayName}</span>
-        </div>
+        </button>
     )
 }
 
@@ -156,7 +157,7 @@ export default function Playerlist() {
 
             <div
                 className={cn(
-                    'text-center m-1 text-warning-inline italic text-xs',
+                    'text-center m-1 text-warning-inline text-xs',
                     filteredPlayerlist.length !== playerlist.length && virtualItems.length ? 'block' : 'hidden'
                 )}
             >
@@ -164,7 +165,7 @@ export default function Playerlist() {
             </div>
             <div
                 className={cn(
-                    'text-center m-6 text-muted italic',
+                    'text-center m-6 text-muted',
                     virtualItems.length ? 'hidden' : 'block'
                 )}
             >

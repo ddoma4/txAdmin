@@ -18,7 +18,7 @@ export function DrilldownCardLoading({ isError }: { isError?: boolean }) {
     return (
         <div className="space-y-1">
             <div className="text-center space-x-2 text-sm text-muted">
-                <span>Loading...</span>
+                <span>Loading…</span>
             </div>
             <div className="pb-2 tx-panel flex flex-col">
                 <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 md:rounded-t-[inherit]">
@@ -115,7 +115,7 @@ const DrilldownCardInner = function DrilldownCard({
                             <div className='hidden xs:block'><ShapesIcon className="size-4" /></div>
                             <h2 className="text-sm font-medium">Environment Changes</h2>
                             <DynamicNewItem featName="playerDropsEnvChangesReversed" durationDays={14}>
-                                <span className="text-2xs text-warning-inline/80">Note: This list now shows the most recent changes first.</span>
+                                <span className="text-2xs text-warning-inline">Note: This list now shows the most recent changes first.</span>
                             </DynamicNewItem>
                         </div>
                     </div>

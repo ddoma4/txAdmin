@@ -36,13 +36,13 @@ const placeholderIds = [
     'fivem:xxxxxxx',
     'license:xxxxxxxxxxxxxx',
     'discord:xxxxxxxxxxxxxxxxxx',
-    'etc...',
+    'etc…',
 ].join('\n');
 const placeholderHwids = [
-    '2:xxxxxxxxxxxxxx...',
-    '4:xxxxxxxxxxxxxx...',
-    '5:xxxxxxxxxxxxxx...',
-    'etc...',
+    '2:xxxxxxxxxxxxxx…',
+    '4:xxxxxxxxxxxxxx…',
+    '5:xxxxxxxxxxxxxx…',
+    'etc…',
 ].join('\n');
 
 
@@ -296,7 +296,7 @@ export default function MultiIdsList({ idsOnline, idsOffline, type, src, onRemov
     const handleCommitRemoval = () => {
         if (!onRemoveIds || !isInRemovalMode || !markedForRemoval?.length) return;
         setActionFeedback({
-            msg: 'saving...',
+            msg: 'saving…',
             type: 'yellow',
         });
         setIsCommittingDeletions(true);
@@ -395,25 +395,27 @@ export default function MultiIdsList({ idsOnline, idsOffline, type, src, onRemov
                         {actionFeedback.msg}
                     </span>
                 ) : isInCompareMode ? (
-                    <span
+                    <button
                         ref={msgRef}
+                        type="button"
                         onClick={handleClearState}
                         className={cn(
                             "w-full text-right text-sm select-none cursor-pointer"
                         )}
                     >
                         Clear<XIcon className="inline h-5" />
-                    </span>
+                    </button>
                 ) : isInRemovalMode ? (
-                    <span
+                    <button
                         ref={msgRef}
+                        type="button"
                         onClick={handleClearState}
                         className={cn(
                             "w-full text-right text-sm select-none cursor-pointer"
                         )}
                     >
                         Cancel<XIcon className="inline h-5" />
-                    </span>
+                    </button>
                 ) : (
                     <IdListControls
                         hasRemoveIds={!!onRemoveIds}
@@ -466,7 +468,7 @@ export default function MultiIdsList({ idsOnline, idsOffline, type, src, onRemov
                             title={`Confirm removal of marked ${typeStr}s.`}
                             disabled={isCommittingDeletions}
                         >
-                            {isCommittingDeletions ? 'saving...' : 'Confirm & Delete'}
+                            {isCommittingDeletions ? 'saving…' : 'Confirm & Delete'}
                         </button>
                     </div>
                 )}

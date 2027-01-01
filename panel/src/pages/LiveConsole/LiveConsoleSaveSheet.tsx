@@ -50,23 +50,17 @@ type SheetCommandProps = {
 }
 
 function SheetCommand({ cmd, type, onClick, onFavAction }: SheetCommandProps) {
-    const handleFavAction = (event: React.MouseEvent) => {
-        event.stopPropagation();
-        onFavAction();
-    };
-
     return (
         <div
-            onClick={onClick}
-            className="px-2 py-1 flex justify-between items-center rounded-lg bg-card hover:bg-surface-secondary cursor-pointer group"
+            className="px-2 py-1 flex justify-between items-center rounded-lg hover:bg-surface-secondary group"
         >
-            <span className="py-1 line-clamp-4 font-mono group-hover:text-foreground">
+            <button type="button" onClick={onClick} className="flex-1 text-left py-1 line-clamp-4 font-mono group-hover:text-foreground">
                 {cmd}
-            </span>
+            </button>
             <div className="min-w-max">
                 <button
-                    className="size-7 rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground invisible group-hover:visible"
-                    onClick={handleFavAction}
+                    className="size-7 rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground"
+                    onClick={onFavAction}
                 >
                     {type === 'history' ? (<>
                         <StarIcon className="size-5" />
@@ -115,7 +109,7 @@ function SheetContent({ toTermInput }: Pick<SheetProps, 'toTermInput'>) {
                             Clear History
                         </div>
                     </button>
-                    <div className="space-y-2 line-clamp-1 text-sm font-mono  pb-4">
+                    <div className="space-y-2 line-clamp-1 text-sm font-mono pb-4">
                         {history.map((cmd, index) => (
                             <SheetCommand
                                 key={index}
@@ -145,7 +139,7 @@ function SheetContent({ toTermInput }: Pick<SheetProps, 'toTermInput'>) {
                             Add New
                         </div>
                     </button>
-                    <div className="space-y-2 line-clamp-1 text-sm font-mono  pb-4">
+                    <div className="space-y-2 line-clamp-1 text-sm font-mono pb-4">
                         {bookmarks.map((cmd, index) => (
                             <SheetCommand
                                 key={index}
@@ -176,9 +170,9 @@ export default function LiveConsoleSaveSheet({ isOpen, closeSheet, toTermInput }
             data-state={isOpen ? 'open' : 'closed'}
             className={cn(
                 'absolute z-20 inset-y-0 w-full md:max-w-2xl',
-                'bg-background px-4 pt-6 shadow-lg border-l',
+                'bg-overlay px-4 pt-6 shadow-lg border-l',
                 'data-[state=open]:pointer-events-auto data-[state=closed]:pointer-events-none',
-                'transition-all duration-300 ease-in-out',
+                'transition-colors duration-300 ease-in-out',
                 isOpen ? 'right-0 opacity-100' : '-right-full opacity-0',
             )}
         >

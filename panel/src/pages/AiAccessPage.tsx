@@ -136,7 +136,7 @@ export default function AiAccessPage() {
         setIsSaving(true);
         saveApi({
             data,
-            toastLoadingMessage: 'Saving...',
+            toastLoadingMessage: 'Saving…',
             genericHandler: { successMsg },
             success: (resp) => {
                 if ('error' in resp) return;

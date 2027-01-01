@@ -28,9 +28,10 @@ function PlayerRow({ rowData, modalOpener }: PlayerRowProps) {
     return (
         <TableRow onClick={openModal} className='cursor-pointer'>
             <TableCell className={'px-4 py-2 flex justify-between border-r'}>
-                <span className='text-ellipsis overflow-hidden line-clamp-1 break-all'>
+                {/* The click reaches the row */}
+                <button type="button" className='text-left line-clamp-1 break-all'>
                     {rowData.displayName}
-                </span>
+                </button>
                 <div className='hidden md:inline-flex items-center gap-1'>
                     <ActivitySquareIcon className={cn('h-5',
                         rowData.isOnline ? 'text-success-inline animate-pulse' : 'text-muted'
@@ -115,15 +116,18 @@ function SortableTableHeader({ label, sortKey, sortingState, setSorting, classNa
     }
     return (
         <th
+            aria-sort={isSorted ? (isDesc ? 'descending' : 'ascending') : undefined}
             onClick={onClick}
             className={cn(
-                'py-2 px-4 text-left cursor-pointer hover:dark:bg-zinc-600',
-                isSorted && 'font-medium dark:bg-zinc-700',
+                'py-2 px-4 text-left cursor-pointer hover:bg-surface-tertiary',
+                isSorted && 'font-medium bg-surface-tertiary',
                 className,
             )}
         >
-            {label}
-            <div className='ml-1 min-w-[2ch] inline-block'>{sortIcon}</div>
+            <button type="button">
+                {label}
+                <span className='ml-1 min-w-[2ch] inline-block'>{sortIcon}</span>
+            </button>
         </th>
     )
 }
@@ -261,7 +265,7 @@ export default function PlayersTable({ search, filters }: PlayersTableProps) {
             <ScrollArea className="h-full" ref={scrollRef}>
                 <table className='w-full caption-bottom text-sm select-none'>
                     <TableHeader>
-                        <tr className='sticky top-0 z-10 dark:bg-surface-secondary text-secondary-foreground text-base shadow-md transition-colors'>
+                        <tr className='sticky top-0 z-10 bg-surface-secondary text-secondary-foreground text-base shadow-md transition-colors'>
                             <th className='py-2 px-4 text-left text-muted'>
                                 Display Name
                             </th>

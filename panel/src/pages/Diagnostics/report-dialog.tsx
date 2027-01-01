@@ -88,7 +88,7 @@ const InfoContent = () => (
 const LoadingContent = () => (
     <div className="flex flex-col items-center justify-center py-12">
         <Loader2 className="h-8 w-8 animate-spin mb-4" />
-        <p>Sending diagnostics data...</p>
+        <p>Sending diagnostics data…</p>
     </div>
 );
 
@@ -115,7 +115,7 @@ const SuccessContent = ({ reportId }: { reportId: string }) => (
 
 const ErrorContent = ({ error }: { error: string }) => (
     <div className="text-center">
-        <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4">
+        <div className="bg-destructive-hint border border-destructive rounded-lg p-4">
             <h3 className="text-lg font-semibold text-destructive mb-2">Error</h3>
             <p className="text-destructive">{error}</p>
         </div>

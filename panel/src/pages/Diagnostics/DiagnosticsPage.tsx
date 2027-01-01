@@ -36,8 +36,8 @@ export default function DiagnosticsPage() {
             <div className="w-full h-1/3 relative">
                 <CardContentOverlay
                     error={swr.error?.message}
-                    loading={swr.isValidating ? 'Loading...' : false}
-                    className="bg-transparent dark:bg-transparent"
+                    loading={swr.isValidating ? 'Loading…' : false}
+                    className="bg-transparent"
                 />
             </div>
         )

@@ -55,7 +55,7 @@ function PlayerNotesBox({ playerRef, player, refreshModalData }: PlayerNotesBoxP
     });
 
     const doSaveNotes = () => {
-        setNotesLogText('Saving...');
+        setNotesLogText('Saving…');
         playerNotesApi({
             queryParams: playerRef,
             data: {
@@ -165,7 +165,7 @@ export default function PlayerInfoTab({ playerRef, player, serverTime, tsFetch, 
             data: {
                 status: !player.tsWhitelisted
             },
-            toastLoadingMessage: 'Updating whitelist...',
+            toastLoadingMessage: 'Updating whitelist…',
             genericHandler: {
                 successMsg: 'Whitelist changed.',
             },
@@ -200,7 +200,7 @@ export default function PlayerInfoTab({ playerRef, player, serverTime, tsFetch, 
     return (
         <ModalTabInner>
             {playerBannedText ? (
-                <div className="w-full p-2 pr-3 mb-1 flex items-center justify-between space-x-4 rounded-lg border shadow-lg transition-all text-foreground border-warning/70 bg-warning-hint">
+                <div className="w-full p-2 pr-3 mb-1 flex items-center justify-between space-x-4 rounded-lg border shadow-lg transition-colors text-foreground border-warning bg-warning-hint">
                     <div className="shrink-0 flex flex-col gap-2 items-center">
                         <ShieldAlertIcon className="size-5 text-warning" />
                     </div>

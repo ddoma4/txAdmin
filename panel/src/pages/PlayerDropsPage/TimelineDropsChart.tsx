@@ -21,7 +21,7 @@ const ChartLabels = memo(({ categories }: { categories: string[] }) => {
         return (
             <div key={catName} className="flex items-center text-sm">
                 <div
-                    className="size-4 mr-1 rounded-full border dark:border-0"
+                    className="size-4 mr-1 rounded-full border-0"
                     style={{
                         backgroundColor: playerDropCategories[catName].color,
                         borderColor: playerDropCategories[catName].border,
@@ -130,7 +130,7 @@ function TimelineDropsChart({ chartData, chartName, width, height, rangeSelected
                 top: `12px`,
                 opacity: 0,
             }}
-            className="p-2 rounded-md border shadow-lg bg-surface-tertiary/90 /90 pointer-events-none transition-all"
+            className="p-2 rounded-md border shadow-lg bg-surface-tertiary pointer-events-none transition-colors"
         >
             <ChartLabels categories={chartData.categoriesSorted} />
             <div className="change-flag w-full mt-1 bg-card rounded-md border text-center text-xs " />

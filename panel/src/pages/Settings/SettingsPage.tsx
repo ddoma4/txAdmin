@@ -142,7 +142,7 @@ export default function SettingsPage() {
     //Handlers
     const saveChanges = async (source: SettingsCardContext, changes: PartialTxConfigs) => {
         if (isSaving) return;
-        const toastId = txToast.loading(`Saving ${source.cardTitle} settings...`, { id: 'settingsSave' });
+        const toastId = txToast.loading(`Saving ${source.cardTitle} settings…`, { id: 'settingsSave' });
         setIsSaving(true);
         try {
             if (!swr.data) throw new Error('Cannot save changes without swr.data.');

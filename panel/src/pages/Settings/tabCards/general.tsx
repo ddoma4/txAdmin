@@ -130,7 +130,7 @@ export default function ConfigCardGeneral({ cardCtx, pageCtx }: SettingsCardProp
                     disabled={pageCtx.isReadOnly}
                 >
                     <SelectTrigger id={cfg.language.eid}>
-                        <SelectValue placeholder="Select..." />
+                        <SelectValue placeholder="Select…" />
                     </SelectTrigger>
                     <SelectContent>
                         {localeData?.map((locale) => (

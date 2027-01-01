@@ -20,11 +20,11 @@ type ParseResult =
 
 const tokenClass = {
     bracket: "text-muted",
-    key: "text-sky-600 dark:text-sky-300",
-    string: "text-emerald-600 dark:text-emerald-300",
-    number: "text-amber-600 dark:text-amber-300",
-    boolean: "text-violet-600 dark:text-violet-300",
-    null: "text-rose-600 dark:text-rose-300",
+    key: "text-sky-300",
+    string: "text-emerald-300",
+    number: "text-amber-300",
+    boolean: "text-violet-300",
+    null: "text-rose-300",
 };
 
 const parseJson = (value: string): ParseResult => {

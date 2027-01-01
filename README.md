@@ -45,7 +45,7 @@ Click your name at the bottom left, then **Theme**. Pick an accent color and a c
 ## AI access
 ![The AI Access page](docs/ai-access.jpg)
 
-1. Log in to the web panel with the **master account** and open **AI access** in the menu.
+1. Log in to the web panel with the **master account** and open **AI Access** in the menu.
 2. Turn on **Enabled**.
 3. Click **New Token**, give it a name, and choose what it may do. Use one token for each AI app.
 4. Copy the token. It is shown only once.

@@ -70,7 +70,7 @@ export default function ActionModifyTab({ action, refreshModalData }: ActionModi
                 >
                     {isRevoking ? (
                         <span className="flex items-center leading-relaxed">
-                            <Loader2Icon className="inline animate-spin h-4" /> Revoking...
+                            <Loader2Icon className="inline animate-spin h-4" /> Revoking…
                         </span>
                     ) : revokeBtnLabel}
                 </Button>

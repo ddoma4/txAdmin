@@ -20,10 +20,10 @@ type NavPage = { href: string; title: string; Icon: React.ElementType; permissio
 
 const serverPages: NavPage[] = [
     { href: '/', title: 'Dashboard', Icon: LayoutDashboardIcon },
-    { href: '/server/console', title: 'Live console', Icon: ChevronRightSquareIcon, permission: 'console.view' },
+    { href: '/server/console', title: 'Live Console', Icon: ChevronRightSquareIcon, permission: 'console.view' },
     { href: '/server/resources', title: 'Resources', Icon: BoxIcon },
-    { href: '/server/server-log', title: 'Server log', Icon: EyeIcon, permission: 'server.log.view' },
-    { href: '/server/cfg-editor', title: 'CFG editor', Icon: FileEditIcon, permission: 'server.cfg.editor' },
+    { href: '/server/server-log', title: 'Server Log', Icon: EyeIcon, permission: 'server.log.view' },
+    { href: '/server/cfg-editor', title: 'CFG Editor', Icon: FileEditIcon, permission: 'server.cfg.editor' },
 ];
 if (window.txConsts.showAdvanced) {
     serverPages.push({ href: '/advanced', title: 'Advanced', Icon: DnaIcon, permission: 'all_permissions' });
@@ -31,17 +31,17 @@ if (window.txConsts.showAdvanced) {
 const playerPages: NavPage[] = [
     { href: '/players', title: 'Players', Icon: UsersIcon },
     { href: '/history', title: 'History', Icon: ScrollIcon },
-    { href: '/insights/player-drops', title: 'Player drops', Icon: DoorOpenIcon },
+    { href: '/insights/player-drops', title: 'Player Drops', Icon: DoorOpenIcon },
     { href: '/allowlist', title: 'Allowlist', Icon: ClipboardCheckIcon },
 ];
 const systemPages: NavPage[] = [
     { href: '/admins', title: 'Admins', Icon: UserSquare2Icon, permission: 'manage.admins' },
     { href: '/settings', title: 'Settings', Icon: SettingsIcon, permission: 'settings.view' },
-    { href: '/system/master-actions', title: 'Master actions', Icon: ZapIcon },
-    { href: '/system/ai-access', title: 'AI access', Icon: RobotIcon, permission: 'master' },
+    { href: '/system/master-actions', title: 'Master Actions', Icon: ZapIcon },
+    { href: '/system/ai-access', title: 'AI Access', Icon: RobotIcon, permission: 'master' },
     { href: '/system/diagnostics', title: 'Diagnostics', Icon: PieChartIcon },
-    { href: '/system/console-log', title: 'Console log', Icon: ListIcon, permission: 'txadmin.log.view' },
-    { href: '/system/action-log', title: 'Action log', Icon: ListIcon, permission: 'txadmin.log.view' },
+    { href: '/system/console-log', title: 'Console Log', Icon: ListIcon, permission: 'txadmin.log.view' },
+    { href: '/system/action-log', title: 'Action Log', Icon: ListIcon, permission: 'txadmin.log.view' },
 ];
 
 function NavGroup({ title, pages }: { title: string; pages: NavPage[] }) {
@@ -72,7 +72,7 @@ function UserMenu() {
             </DropdownMenuTrigger>
             <DropdownMenuContent>
                 <DropdownMenuItem onClick={() => setThemeDialogOpen(true)}><PaletteIcon /> Theme</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setAccountModalOpen(true)}><KeyRoundIcon /> Your account</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setAccountModalOpen(true)}><KeyRoundIcon /> Your Account</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => openExternalLink('https://discord.gg/uAmsGa2')}><DiscordIcon /> Support</DropdownMenuItem>
                 {/* Don't show logout if on NUI */}
                 {window.txConsts.isWebInterface && <>

@@ -162,7 +162,7 @@ function RunStep({ data, onNext, cancelButton }: StepProps) {
     return (
         <div className="space-y-4">
             <p>Your recipe is being executed, the server will be deployed to: <InlineCode>{data.deployPath}</InlineCode></p>
-            <pre ref={logRef} className="scrollbar h-72 overflow-auto rounded-lg border bg-surface-secondary p-3 text-xs whitespace-pre-wrap">{status?.log ?? 'Loading...'}</pre>
+            <pre ref={logRef} className="scrollbar h-72 overflow-auto rounded-lg border bg-surface-secondary p-3 text-xs whitespace-pre-wrap">{status?.log ?? 'Loading…'}</pre>
             <ProgressBar
                 value={state === 'running' ? status?.progress ?? 0 : 100}
                 color={state === 'failed' ? 'danger' : state === 'done' ? 'success' : 'accent'}
@@ -220,7 +220,7 @@ export default function DeployerPage() {
             pathParams: { action },
             data: body,
             timeout: ApiTimeout.REALLY_REALLY_LONG,
-            toastLoadingMessage: 'Saving...',
+            toastLoadingMessage: 'Saving…',
             success: (resp, toastId) => {
                 if (resp.refresh) return setLocation('/');
                 if (toastActionResp(resp, toastId, 'Done.')) onSuccess();

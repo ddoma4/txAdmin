@@ -18,7 +18,7 @@ export function DiagnosticsInfoList({ list }: DiagnosticsInfoListProps) {
                     >
                         {key}:
                     </div>
-                    <span className="font-mono text-foreground dark:text-warning-inline font-semibold dark:font-normal">
+                    <span className="font-mono text-warning-inline  font-normal">
                         {value}
                     </span>
                 </div>)}

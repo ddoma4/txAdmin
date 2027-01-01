@@ -19,20 +19,21 @@ type ConsoleFooterButtonProps = {
 
 function ConsoleFooterButton({ icon: Icon, title, disabled, onClick }: ConsoleFooterButtonProps) {
     return (
-        <div
-            tabIndex={0}
+        <button
+            type="button"
+            aria-label={title}
+            disabled={disabled}
             className={cn(
-                'group bg-secondary xs:bg-transparent 2xl:hover:bg-secondary w-full rounded-lg px-1.5 py-2 cursor-pointer flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                'group bg-secondary xs:bg-transparent 2xl:hover:bg-secondary w-full rounded-lg px-1.5 py-2 cursor-pointer flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                 disabled && 'opacity-50 pointer-events-none'
             )}
-            onClick={() => !disabled && onClick()}
-            onKeyDown={(e) => (e.code === 'Enter' || e.code === 'Space') && !disabled && onClick()}
+            onClick={onClick}
         >
-            <Icon className="w-6 h-6 2xl:w-5 2xl:h-5 text-muted group-hover:scale-110 group-hover:text-secondary-foreground inline" />
+            <Icon className="w-6 h-6 2xl:w-5 2xl:h-5 text-muted group-hover:text-secondary-foreground inline" />
             <span className="hidden 2xl:inline ml-1 align-middle">
                 {title}
             </span>
-        </div>
+        </button>
     )
 }
 
@@ -134,7 +135,7 @@ export default function LiveConsoleFooter(props: LiveConsoleFooterProps) {
                         "w-full",
                         !!inputError && 'placeholder:text-destructive placeholder:opacity-100'
                     )}
-                    placeholder={inputError ?? "Type a command..."}
+                    placeholder={inputError ?? "Type a command…"}
                     type="text"
                     disabled={!!inputError}
                     onKeyDown={handleInputKeyDown}

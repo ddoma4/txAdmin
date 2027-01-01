@@ -21,7 +21,7 @@ function SearchBarButton({ title, onClick, isActive, children }: ButtonProps) {
                 "rounded p-0.5",
                 "hover:bg-secondary-foreground hover:text-secondary",
                 "focus:outline-none focus:ring-1 focus:ring-secondary-foreground focus:ring-offset-1x focus:ring-offset-secondary-foreground",
-                isActive && 'bg-muted text-secondary'
+                isActive && 'bg-accent text-accent-foreground'
             )}
             onClick={onClick}
         >

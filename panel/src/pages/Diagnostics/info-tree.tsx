@@ -14,13 +14,13 @@ function DiagnosticsInfoTreeLine({ label, content, isLast, maxLabelLength }: Dia
     let textContent: React.ReactNode;
     if (typeof content === 'object' && content !== null) {
         textContent = Object.entries(content).map(([key, value], i) => (
-            <code key={key} className="inline-block rounded-sm font-mono px-[0.25rem] border bg-secondary/35">
+            <code key={key} className="inline-block rounded-sm font-mono px-[0.25rem] border bg-surface-secondary">
                 <span className="text-muted">{key}:</span>
-                <span className="text-foreground dark:text-warning-inline font-bold">{value}</span>
+                <span className="text-warning-inline font-bold">{value}</span>
             </code>
         ));
     } else {
-        textContent = <code className="font-mono text-foreground dark:text-warning-inline font-semibold dark:font-normal">
+        textContent = <code className="font-mono text-warning-inline  font-normal">
             {typeof content === 'number' ? numberToLocaleString(content) : content}
         </code>;
     }

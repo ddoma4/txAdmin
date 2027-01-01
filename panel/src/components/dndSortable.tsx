@@ -59,7 +59,7 @@ export function DndSortableItem({ id, disabled, className, children }: DndSortab
                     "text-muted my-auto",
                     disabled
                         ? "cursor-not-allowed opacity-50"
-                        : "cursor-grab hover:text-foreground hover:scale-110"
+                        : "cursor-grab hover:text-foreground "
                 )}
             >
                 <GripVerticalIcon className="size-6" />

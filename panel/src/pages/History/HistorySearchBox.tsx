@@ -161,13 +161,13 @@ export function HistorySearchBox({ doSearch, initialState, adminStats }: History
                     />
                     {hasSearchText ? (
                         <button
-                            className="absolute right-2 inset-y-0 text-zinc-500 dark:text-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
+                            className="absolute right-2 inset-y-0 text-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
                             onClick={clearSearchBtn}
                         >
                             <XIcon />
                         </button>
                     ) : (
-                        <div className="absolute right-2 inset-y-0 flex items-center text-zinc-500 dark:text-zinc-400 select-none pointer-events-none">
+                        <div className="absolute right-2 inset-y-0 flex items-center text-muted select-none pointer-events-none">
                             <InlineCode className="text-xs ">ctrl+f</InlineCode>
                         </div>
                     )}

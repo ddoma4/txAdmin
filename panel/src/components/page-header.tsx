@@ -35,17 +35,18 @@ export function PageHeaderChangelog({ changelogData }: PageHeaderChangelogProps)
         setIsModalOpen(true);
     }
 
-    const placeholder = Array.isArray(changelogData) ? 'No changes yet' : 'loading...';
+    const placeholder = Array.isArray(changelogData) ? 'No changes yet' : 'loading…';
 
     return (<>
         <div className='flex xs:flex-col max-xs:items-center max-xs:gap-2 max-xs:w-full px-2 py-1 rounded-lg text-muted group relative'>
             {reversedChangelog?.length ? (
-                <div
-                    className="absolute inset-0 flex items-center justify-center rounded-[inherit] bg-card opacity-0 border group-hover:opacity-100 transition-opacity text-foreground group-active:bg-primary group-active:text-primary-foreground group-active:border-none select-none cursor-pointer"
+                <button
+                    type="button"
+                    className="absolute inset-0 flex items-center justify-center rounded-[inherit] bg-card opacity-0 border group-hover:opacity-100 focus-visible:opacity-100 transition-opacity text-foreground group-active:bg-primary group-active:text-primary-foreground group-active:border-none select-none cursor-pointer"
                     onClick={handleOpenChangelog}
                 >
                     View Changelog
-                </div>
+                </button>
             ) : null}
             <div className='leading-3 font-semibold text-sm'>
                 <SaveIcon className='max-xs:hidden size-3 mr-1' /> Last Updated
@@ -90,7 +91,7 @@ function ChangelogEntry({ entry }: { entry: ConfigChangelogEntry }) {
             <div className='flex gap-1 flex-wrap text-sm'>
                 {entry.keys.length ? entry.keys.map((cfg, index) => (
                     <span>
-                        <div key={cfg} className='inline px-1 py-0.5 tabular-nums rounded bg-secondary/50'>{cfg}</div>
+                        <div key={cfg} className='inline px-1 py-0.5 tabular-nums rounded bg-surface-secondary'>{cfg}</div>
                         {index < entry.keys.length - 1 && ','}
                     </span>
                 )) : (

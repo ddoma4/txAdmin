@@ -27,7 +27,7 @@ export default function PlayerIdsTab({ playerRef, player, refreshModalData }: Pl
         removePlayerIdsApi({
             queryParams: playerRef,
             data: { ids },
-            toastLoadingMessage: 'Deleting selected IDs/HWIDs...',
+            toastLoadingMessage: 'Deleting selected IDs/HWIDs…',
             genericHandler: {
                 successMsg: 'Player IDs/HWIDs deleted!',
             },

@@ -76,9 +76,9 @@ export default function ServerSchedule() {
     if (!globalStatus) {
         return <div>
             <h2 className="text-sm font-medium">
-                Next restart
+                Next Restart
             </h2>
-            <span className='text-muted'>loading...</span>
+            <span className='text-muted'>loading…</span>
         </div>
     }
 
@@ -131,7 +131,7 @@ export default function ServerSchedule() {
         }
         schedulerApi({
             data: { action: 'setNextTempSchedule', parameter: input },
-            toastLoadingMessage: 'Scheduling server restart...',
+            toastLoadingMessage: 'Scheduling server restart…',
         });
     }
     const handleEdit = () => {
@@ -152,14 +152,14 @@ export default function ServerSchedule() {
         closeAllSheets();
         schedulerApi({
             data: { action: 'setNextSkip', parameter: true },
-            toastLoadingMessage: 'Cancelling next server restart...',
+            toastLoadingMessage: 'Cancelling next server restart…',
         });
     }
     const handleEnable = () => {
         closeAllSheets();
         schedulerApi({
             data: { action: 'setNextSkip', parameter: false },
-            toastLoadingMessage: 'Enabling next server restart...',
+            toastLoadingMessage: 'Enabling next server restart…',
         });
     }
 
@@ -167,7 +167,7 @@ export default function ServerSchedule() {
 
     return <div>
         <h2 className="text-sm font-medium">
-            Next restart
+            Next Restart
         </h2>
         <span className={cn('text-sm', nextScheduledClasses)}>{nextScheduledText}</span>
         <div className='flex flex-row justify-between gap-2 mt-2 flex-wrap'>
@@ -189,7 +189,7 @@ export default function ServerSchedule() {
                     disabled={!hasSchedulePerms || disableAddEditBtn}
                     onClick={handleAddSchedule}
                 >
-                    <PlusCircleIcon className='h-4 w-4 ' /> Schedule restart
+                    <PlusCircleIcon className='h-4 w-4 ' /> Schedule Restart
                 </Button>
             )}
             {showCancelBtn && (

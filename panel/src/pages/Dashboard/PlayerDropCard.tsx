@@ -215,21 +215,23 @@ export default function PlayerDropCard() {
             {displayLegends && <div className='px-4 mx-auto flex flex-wrap justify-center gap-2'>
                 {displayLegends.map(legend => {
                     return (
-                        <div
+                        <button
+                            type="button"
                             key={legend.id}
+                            aria-pressed={activeId === legend.id}
                             data-active={activeId === legend.id}
                             className="flex items-center cursor-pointer hover:underline data-[active=true]:underline"
                             onClick={() => setActiveId(activeId === legend.id ? null : legend.id)}
                         >
-                            <div
-                                className="size-4 mr-1 rounded-full border dark:border-0"
+                            <span
+                                className="size-4 mr-1 rounded-full border-0"
                                 style={{
                                     backgroundColor: legend.color,
                                     borderColor: legend.border,
                                 }}
                             />
                             <span className="text-sm">{legend.label}</span>
-                        </div>
+                        </button>
                     )
                 })}
             </div>}

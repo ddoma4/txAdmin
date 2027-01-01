@@ -146,7 +146,7 @@ function ChangePasswordTab() {
                     type="submit"
                     disabled={isSaving}
                 >
-                    {isSaving ? 'Saving...' : authData.isTempPassword ? 'Save & Next' : 'Change Password'}
+                    {isSaving ? 'Saving…' : authData.isTempPassword ? 'Save & Next' : 'Change Password'}
                 </Button>
             </form>
         </TabsContent>
@@ -261,7 +261,7 @@ function ChangeIdentifiersTab() {
                             autoComplete="off"
                             autoCorrect="off"
                             placeholder="fivem:000000"
-                            value={currIdsResp.isLoading || isConvertingFivemId ? 'loading...' : cfxreId}
+                            value={currIdsResp.isLoading || isConvertingFivemId ? 'loading…' : cfxreId}
                             disabled={currIdsResp.isLoading || isConvertingFivemId}
                             autoFocus
                             onBlur={handleCfxreIdBlur}
@@ -284,7 +284,7 @@ function ChangeIdentifiersTab() {
                             autoComplete="off"
                             autoCorrect="off"
                             placeholder="discord:000000000000000000"
-                            value={currIdsResp.isLoading ? 'loading...' : discordId}
+                            value={currIdsResp.isLoading ? 'loading…' : discordId}
                             disabled={currIdsResp.isLoading}
                             onBlur={handleDiscordIdBlur}
                             onChange={(e) => {
@@ -305,7 +305,7 @@ function ChangeIdentifiersTab() {
                     type="submit"
                     disabled={!currIdsResp || isSaving}
                 >
-                    {isSaving ? 'Saving...' : 'Save Changes'}
+                    {isSaving ? 'Saving…' : 'Save Changes'}
                 </Button>
             </form>
         </TabsContent>

@@ -140,7 +140,7 @@ export default function ConfigCardBans({ cardCtx, pageCtx }: SettingsCardProps) 
                     disabled={pageCtx.isReadOnly}
                 >
                     <SelectTrigger id={cfg.requiredHwids.eid}>
-                        <SelectValue placeholder="Select..." />
+                        <SelectValue placeholder="Select…" />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="1">1 - recommended</SelectItem>

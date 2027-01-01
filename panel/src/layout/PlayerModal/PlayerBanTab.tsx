@@ -47,7 +47,7 @@ export default function PlayerBanTab({ playerRef, banTemplates }: PlayerBanTabPr
         playerBanApi({
             queryParams: playerRef,
             data: {reason, duration},
-            toastLoadingMessage: 'Banning player...',
+            toastLoadingMessage: 'Banning player…',
             genericHandler: {
                 successMsg: 'Player banned.',
             },
@@ -73,7 +73,7 @@ export default function PlayerBanTab({ playerRef, banTemplates }: PlayerBanTabPr
                 >
                     {isSaving ? (
                         <span className="flex items-center leading-relaxed">
-                            <Loader2Icon className="inline animate-spin h-4" /> Banning...
+                            <Loader2Icon className="inline animate-spin h-4" /> Banning…
                         </span>
                     ) : 'Apply Ban'}
                 </Button>

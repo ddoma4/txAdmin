@@ -38,12 +38,12 @@ export default function UnauthorizedPage({ pageName, permission }: UnauthorizedP
     }
     return (
         <div className="w-full px-4 pt-[7.5vh] flex items-start justify-center bg-background">
-            <div className="mx-auto max-w-xl text-center border border-destructive/50 rounded-lg p-6 bg-destructive-hint/15 space-y-4">
+            <div className="mx-auto max-w-xl text-center border border-destructive rounded-lg p-6 bg-destructive-hint space-y-4">
                 <h1 className="text-2xl font-bold tracking-tight text-destructive">
                     <ShieldAlertIcon className="size-6 mt-0.5 inline align-text-top" />
                     Access Denied
                 </h1>
-                <p className="mt-4 text-sm text-foreground/90 ">
+                <p className="mt-4 text-sm text-foreground ">
                     {messageNode}
                 </p>
                 <Button variant="outline" size='sm' asChild>

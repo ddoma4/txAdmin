@@ -61,7 +61,7 @@ export default function AddLegacyBanPage() {
         setIsSaving(true);
         legacyBanApi({
             data: { identifiers, reason, duration },
-            toastLoadingMessage: 'Banning identifiers...',
+            toastLoadingMessage: 'Banning identifiers…',
             genericHandler: {
                 successMsg: 'Identifiers banned.',
             },
@@ -106,7 +106,7 @@ export default function AddLegacyBanPage() {
                         ref={idsTextareaRef}
                         className="h-full"
                         disabled={isSaving || !canBan}
-                        placeholder="discord:xxxx, fivem:xxxx, license:xxxx, steam:xxxx, etc..."
+                        placeholder="discord:xxxx, fivem:xxxx, license:xxxx, steam:xxxx, etc…"
                     />
                 </div>
                 <BanForm
@@ -134,7 +134,7 @@ export default function AddLegacyBanPage() {
                 >
                     {isSaving ? (
                         <span className="flex items-center leading-relaxed">
-                            <Loader2Icon className="inline animate-spin h-4" /> Banning...
+                            <Loader2Icon className="inline animate-spin h-4" /> Banning…
                         </span>
                     ) : 'Apply Ban'}
                 </Button>

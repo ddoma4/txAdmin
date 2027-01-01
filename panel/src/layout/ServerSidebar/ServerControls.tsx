@@ -74,7 +74,7 @@ export default function ServerControls() {
                 closeAllSheets();
                 fxsCommandsApi({
                     data: { action: 'admin_broadcast', parameter: input },
-                    toastLoadingMessage: 'Sending announcement...',
+                    toastLoadingMessage: 'Sending announcement…',
                 });
             }
         });
@@ -91,7 +91,7 @@ export default function ServerControls() {
                 closeAllSheets();
                 fxsCommandsApi({
                     data: { action: 'kick_all', parameter: input },
-                    toastLoadingMessage: 'Kicking players...',
+                    toastLoadingMessage: 'Kicking players…',
                 });
             }
         });

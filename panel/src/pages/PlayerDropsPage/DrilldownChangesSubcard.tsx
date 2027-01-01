@@ -8,21 +8,21 @@ import { tsToLocaleDateString, tsToLocaleDateTimeString, tsToLocaleTimeString } 
 
 function DiffOld({ children }: { children: React.ReactNode }) {
     return (
-        <span className="font-mono px-1 text-sm text-foreground dark:text-background bg-destructive-inline/60 dark:bg-destructive-inline/90">
+        <span className="font-mono px-1 text-sm text-background bg-destructive-inline">
             {children}
         </span>
     );
 }
 function DiffNew({ children }: { children: React.ReactNode }) {
     return (
-        <span className="font-mono px-1 text-sm text-foreground dark:text-background bg-success-inline/60 dark:bg-success-inline/90">
+        <span className="font-mono px-1 text-sm text-background bg-success-inline">
             {children}
         </span>
     );
 }
 function DiffUpdated({ children }: { children: React.ReactNode }) {
     return (
-        <span className="font-mono px-1 text-sm text-foreground dark:text-background bg-warning/60 dark:bg-warning/90">
+        <span className="font-mono px-1 text-sm text-background bg-warning">
             {children}
         </span>
     );
@@ -127,7 +127,7 @@ export default function DrilldownChangesSubcard({ changes }: DrilldownChangesSub
                     <div
                         className={cn(
                             'flex-1 col-span-2 md:col-span-1 px-2 md:px-0 py-2 md:py-0',
-                            index % 2 === 0 && 'bg-secondary/25 md:bg-transparent',
+                            index % 2 === 0 && 'bg-surface-secondary md:bg-transparent',
                         )}
                     >
                         <div className="flex flex-wrap-reverse justify-between">
@@ -140,7 +140,7 @@ export default function DrilldownChangesSubcard({ changes }: DrilldownChangesSub
                                 </span>
                             </div>
                         </div>
-                        <div className="text-gray-500 dark:text-gray-400">
+                        <div className="text-gray-400">
                             {change.type === 'fxsChanged' && <ChangedFxsEvent change={change} />}
                             {change.type === 'gameChanged' && <ChangedGameEvent change={change} />}
                             {change.type === 'resourcesChanged' && <ChangedResourcesEvent change={change} />}

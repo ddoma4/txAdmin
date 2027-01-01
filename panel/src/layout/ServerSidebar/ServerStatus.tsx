@@ -45,22 +45,22 @@ const discordStatusMap = {
     [DiscordBotStatus.Disabled]: {
         text: 'Disabled',
         color: 'default',
-        description: 'Discord bot is disabled.',
+        description: 'Discord Bot is disabled.',
     },
     [DiscordBotStatus.Starting]: {
         text: 'Starting',
         color: 'warning',
-        description: 'Discord bot is starting.',
+        description: 'Discord Bot is starting.',
     },
     [DiscordBotStatus.Ready]: {
         text: 'Ready',
         color: 'default',
-        description: 'Discord bot is ready.',
+        description: 'Discord Bot is ready.',
     },
     [DiscordBotStatus.Error]: {
         text: 'Error',
         color: 'destructive',
-        description: 'Discord bot is in an error state.',
+        description: 'Discord Bot is in an error state.',
     },
 } as const;
 
@@ -171,7 +171,7 @@ export default function ServerStatus() {
                 >{allowlistText}</StatusBadge>
             </div>
             <div className="flex justify-between items-center text-muted text-sm gap-1.5">
-                Discord bot
+                Discord Bot
                 <StatusBadge
                     tooltip={discordStatusDesc}
                     type={discordStatusColor}

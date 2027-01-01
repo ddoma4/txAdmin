@@ -14,7 +14,7 @@ export default function CardContentOverlay({ loading, error, message, className 
             <>
                 <Loader2Icon className="animate-spin size-20 opacity-75" />
                 {typeof loading === 'string' && (
-                    <span className="max-w-4xl text-2xl text-muted/75">
+                    <span className="max-w-4xl text-2xl text-muted">
                         {loading}
                     </span>
                 )}
@@ -29,7 +29,7 @@ export default function CardContentOverlay({ loading, error, message, className 
         )
     } else if (message) {
         innerNode = (
-            <span className="max-w-4xl text-2xl text-muted/75">
+            <span className="max-w-4xl text-2xl text-muted">
                 {message}
             </span>
         )

@@ -31,14 +31,15 @@ function HistoryItem({ action, serverTime, modalOpener }: HistoryItemProps) {
     }
 
     return (
-        <div
+        <button
+            type="button"
             onClick={() => { modalOpener(action.id) }}
             className={cn(
-                'pl-2 border-l-4 hover:bg-surface-secondary rounded-r-sm bg-surface-secondary/30 cursor-pointer',
+                'block w-full text-left pl-2 border-l-4 hover:bg-surface-tertiary rounded-r-sm bg-surface-secondary cursor-pointer',
                 borderColorClass
             )}
         >
-            <div className="flex w-full justify-between">
+            <span className="flex w-full justify-between">
                 <strong className="text-sm text-muted">{actionMessage}</strong>
                 <small className="text-right text-2xs space-x-1">
                     <InlineCode className="">{action.id}</InlineCode>
@@ -49,10 +50,10 @@ function HistoryItem({ action, serverTime, modalOpener }: HistoryItemProps) {
                         {tsToLocaleDateTimeString(action.ts, 'medium', 'short')}
                     </span>
                 </small>
-            </div>
+            </span>
             <span className="text-sm">{action.reason}</span>
             {footerNote && <small className="block text-xs opacity-75">{footerNote}</small>}
-        </div>
+        </button>
     );
 }
 

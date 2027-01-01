@@ -31,7 +31,7 @@ export default function BanTemplatesListItem({ id, reason, duration, onEdit, onR
             <button
                 className={cn(
                     "text-muted",
-                    disabled ? "opacity-50 cursor-not-allowed" : "hover:text-foreground hover:scale-110"
+                    disabled ? "opacity-50 cursor-not-allowed" : "hover:text-foreground "
                 )}
                 onClick={() => onEdit(id)}
                 disabled={disabled}
@@ -41,7 +41,7 @@ export default function BanTemplatesListItem({ id, reason, duration, onEdit, onR
             <button
                 className={cn(
                     "text-muted",
-                    disabled ? "opacity-50 cursor-not-allowed" : "hover:text-destructive hover:scale-110"
+                    disabled ? "opacity-50 cursor-not-allowed" : "hover:text-destructive "
                 )}
                 onClick={() => onRemove(id)}
                 disabled={disabled}

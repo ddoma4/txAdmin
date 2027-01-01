@@ -393,7 +393,7 @@ export default function LiveConsolePage() {
                         <div className='flex flex-col gap-6 items-center justify-center text-muted select-none'>
                             <Loader2Icon className='w-16 h-16 animate-spin' />
                             <h2 className='text-3xl animate-pulse'>
-                                &nbsp;&nbsp;&nbsp;Connecting...
+                                &nbsp;&nbsp;&nbsp;Connecting…
                             </h2>
                         </div>
                     </div>
@@ -421,7 +421,7 @@ export default function LiveConsolePage() {
                     className='absolute bottom-0 right-2 z-10 hidden opacity-75'
                     onClick={() => { term.scrollToBottom() }}
                 >
-                    <ChevronsDownIcon className='w-20 h-20 animate-pulse hover:animate-none hover:scale-110' />
+                    <ChevronsDownIcon className='w-20 h-20 animate-pulse hover:animate-none ' />
                 </button>
             </div>
 

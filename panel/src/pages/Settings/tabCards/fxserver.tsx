@@ -109,7 +109,7 @@ function RestartScheduleBox({ restartTimes, setRestartTimes, disabled }: Restart
                             <span className="tabular-nums">{time}</span>
                             {!disabled && <button
                                 onClick={() => removeTime(index)}
-                                className="ml-2 text-secondary-foreground/50 hover:text-destructive"
+                                className="ml-2 text-secondary-foreground hover:text-destructive"
                                 aria-label="Remove"
                                 disabled={disabled}
                             >
@@ -321,7 +321,7 @@ export default function ConfigCardFxserver({ cardCtx, pageCtx }: SettingsCardPro
             onConfirm: () => {
                 setIsResettingServerData(true);
                 resetServerDataApi({
-                    toastLoadingMessage: 'Resetting server data path...',
+                    toastLoadingMessage: 'Resetting server data path…',
                     success: (data, toastId) => {
                         if (data.type === 'success') {
                             setLocation('/server/setup');
@@ -480,7 +480,7 @@ export default function ConfigCardFxserver({ cardCtx, pageCtx }: SettingsCardPro
                     disabled={pageCtx.isReadOnly}
                 >
                     <SelectTrigger id={cfg.resourceTolerance.eid}>
-                        <SelectValue placeholder="Select..." />
+                        <SelectValue placeholder="Select…" />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="90">1.5 minutes (default)</SelectItem>
