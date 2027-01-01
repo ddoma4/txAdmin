@@ -49,7 +49,7 @@ function TokenDialog({ token, isSaving, onSave, onClose }: TokenDialogProps) {
                             Every token can read the server status, the live console, and the names of resources and online players. Anything else has to be allowed here.
                         </DialogDescription>
                     </DialogHeader>
-                    <div className="grid gap-1.5">
+                    <div className="grid gap-2">
                         <Label htmlFor="token-name">Name</Label>
                         <Input id="token-name" required autoFocus maxLength={24} placeholder="Claude" value={name} onChange={(e) => setName(e.target.value)} />
                         <p className="text-xs text-muted">Shown in the action log and in the live console.</p>
@@ -70,7 +70,7 @@ function TokenDialog({ token, isSaving, onSave, onClose }: TokenDialogProps) {
                         ))}
                     </fieldset>
                     {actions.includes('commands') && (
-                        <div className="grid gap-1.5">
+                        <div className="grid gap-2">
                             <Label htmlFor="token-commands">Console commands</Label>
                             <Textarea id="token-commands" required className="font-mono" placeholder="say status weather" value={commands} onChange={(e) => setCommands(e.target.value)} />
                             <p className="text-xs text-muted">
@@ -99,15 +99,15 @@ function SecretDialog({ secret, url, onClose }: { secret: string; url: string; o
                     <DialogTitle>Copy your token now</DialogTitle>
                     <DialogDescription>It is only shown once. Anyone who has it can do what you allowed, so treat it like a password.</DialogDescription>
                 </DialogHeader>
-                <div className="grid gap-1.5">
+                <div className="grid gap-2">
                     <Label htmlFor="secret-url">Address</Label>
                     <Input id="secret-url" readOnly className="font-mono text-xs" value={url} onFocus={selectAll} />
                 </div>
-                <div className="grid gap-1.5">
+                <div className="grid gap-2">
                     <Label htmlFor="secret-token">Token</Label>
                     <Input id="secret-token" readOnly className="font-mono text-xs" value={secret} onFocus={selectAll} />
                 </div>
-                <div className="grid gap-1.5">
+                <div className="grid gap-2">
                     <Label htmlFor="secret-claude">Claude Code</Label>
                     <Input
                         id="secret-claude" readOnly className="font-mono text-xs" onFocus={selectAll}

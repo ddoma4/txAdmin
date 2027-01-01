@@ -108,7 +108,7 @@ export default function ActionModal() {
     if (modalData) {
         const displayName = modalData.action.playerName !== false
             ? <span>{modalData.action.playerName}</span>
-            : <span className="italic opacity-75">unknown player</span>;
+            : <span className="italic text-muted">unknown player</span>;
         if (modalData.action.type === 'ban') {
             pageTitle = <>
                 <span className="text-destructive-inline tabular-nums mr-2">[{modalData.action.id}]</span>

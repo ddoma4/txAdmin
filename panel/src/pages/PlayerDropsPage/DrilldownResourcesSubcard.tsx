@@ -41,7 +41,7 @@ export default function DrilldownResourcesSubcard({ resKicks }: DrilldownResourc
                 >
                     <span className="text-lg border-b-2">{resData.label}</span>
                     <span className="text-sm">
-                        {numberToLocaleString(resData.count)} <small className="opacity-75">({numberToLocaleString((resData.count / totalKicks) * 100, 1)}%)</small>
+                        {numberToLocaleString(resData.count)} <small className="text-muted">({numberToLocaleString((resData.count / totalKicks) * 100, 1)}%)</small>
                     </span>
                 </div>
             ))}

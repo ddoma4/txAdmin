@@ -83,7 +83,7 @@ export default function AddMasterPin() {
             <CardContent className="grid gap-2">
                 <span className={cn(
                     'text-center',
-                    isMessageError ? 'text-destructive' : 'text-success',
+                    isMessageError ? 'text-destructive-inline' : 'text-success',
                 )}>
                     {messageText ?? <>&nbsp;</>}
                 </span>
@@ -91,7 +91,7 @@ export default function AddMasterPin() {
                     className={cn(
                         'text-2xl text-center font-mono tracking-[0.25em] p-2',
                         messageText && (isMessageError
-                            ? 'border-acctext-destructive text-destructive'
+                            ? 'border-acctext-destructive text-destructive-inline'
                             : 'border-succtext-success text-success'
                         ),
                     )}

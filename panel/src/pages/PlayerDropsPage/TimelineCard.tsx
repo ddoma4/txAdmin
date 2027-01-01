@@ -69,7 +69,7 @@ const TimelineCard = memo(({
 
     return (
         <div className="tx-panel flex flex-col">
-            <div className="flex flex-row items-center justify-between px-1 sm:px-4 rounded-t-[inherit]">
+            <div className="flex flex-row items-center justify-between gap-3 px-4 py-2 rounded-t-[inherit]">
                 <div className="flex items-center py-2 space-x-2">
                     <div className='hidden xs:block'><DoorOpenIcon className="size-4" /></div>
                     <h2 className="text-sm font-medium">Expected Player Drops</h2>
@@ -107,7 +107,7 @@ const TimelineCard = memo(({
                 </DebouncedResizeContainer>
             </div>
 
-            <div className="flex flex-row items-center justify-between px-1 sm:px-4 border-t border-separator">
+            <div className="flex flex-row items-center justify-between gap-3 px-4 py-2 border-t border-separator">
                 <div className="flex items-center py-2 gap-2">
                     <div className='hidden xs:block'><DoorOpenIcon className="size-4" /></div>
                     <h2 className="text-sm font-medium">Unexpected Player Drops</h2>

@@ -95,7 +95,7 @@ function OutputArea({ output }: { output: RunAdvancedCommandResp | null }) {
                     </div>
                 )
             ) : (
-                <p className="text-muted opacity-50">
+                <p className="text-muted">
                     No output yet. Run a command to see the the output here.
                 </p>
             )}

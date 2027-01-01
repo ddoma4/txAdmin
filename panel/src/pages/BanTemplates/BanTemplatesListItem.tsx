@@ -21,7 +21,7 @@ export default function BanTemplatesListItem({ id, reason, duration, onEdit, onR
             <div className={cn(
                 "bg-surface-secondary bg-surface-secondary px-2 py-0.5 my-1 sm:my-0 border text-sm rounded w-max shrink-0 select-none",
                 duration === 'permanent'
-                    ? 'border-destructive bg-destructive-hint text-destructive'
+                    ? 'border-destructive bg-destructive-hint text-destructive-inline'
                     : 'border-primary text-foreground opacity-85'
             )}>
                 {banDurationToString(duration)}
@@ -41,7 +41,7 @@ export default function BanTemplatesListItem({ id, reason, duration, onEdit, onR
             <button
                 className={cn(
                     "text-muted",
-                    disabled ? "opacity-50 cursor-not-allowed" : "hover:text-destructive "
+                    disabled ? "opacity-50 cursor-not-allowed" : "hover:text-destructive-inline "
                 )}
                 onClick={() => onRemove(id)}
                 disabled={disabled}

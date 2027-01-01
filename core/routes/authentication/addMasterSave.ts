@@ -6,11 +6,12 @@ import { getIdFromOauthNameid } from '@lib/player/idUtils';
 import { ApiAddMasterSaveResp } from '@shared/authApiTypes';
 import { z } from 'zod';
 import consts from '@shared/consts';
+import { checkPassword } from '@shared/passwordStrength';
 const console = consoleFactory(modulename);
 
 //Helper functions
 const bodySchema = z.object({
-    password: z.string().min(consts.adminPasswordMinLength).max(consts.adminPasswordMaxLength),
+    password: z.string(),
     discordId: z.string().optional(),
 });
 export type ApiAddMasterSaveReqSchema = z.infer<typeof bodySchema>;
@@ -49,6 +50,10 @@ export default async function AuthAddMasterSave(ctx: InitializedCtx) {
         });
     }
     const userInfo = inboundSession.tmpAddMasterUserInfo;
+
+    //Checking the password
+    const { error: passwordError } = checkPassword(password, userInfo.name);
+    if (passwordError) return ctx.send<ApiAddMasterSaveResp>({ error: passwordError });
 
     //Getting identifier
     const fivemIdentifier = getIdFromOauthNameid(userInfo.nameid);

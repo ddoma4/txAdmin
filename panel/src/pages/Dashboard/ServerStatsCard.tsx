@@ -27,7 +27,7 @@ const HostStatsData = memo(({ uptimePct, medianPlayerCount, fxsMemory, nodeMemor
         const nodeMemoryUsage = Math.ceil(nodeMemory.used / nodeMemory.limit * 100);
         nodePart = nodeMemory.used.toFixed(2) + 'MB' + ' (' + nodeMemoryUsage + '%)';
         if (nodeMemoryUsage > 85) {
-            nodeCustomClass = 'text-destructive';
+            nodeCustomClass = 'text-destructive-inline';
         } else if (nodeMemoryUsage > 70) {
             nodeCustomClass = 'text-warning';
         }
@@ -127,7 +127,7 @@ export default function ServerStatsCard() {
     }
 
     return (
-        <div className="col-span-3 sm:col-span-1 3xl:col-span-2 min-w-52 py-2 px-4 flex flex-col tx-panel bg-card">
+        <div className="col-span-3 sm:col-span-1 3xl:col-span-2 min-w-52 pt-4 pb-3 px-4 flex flex-col tx-panel">
             <div className="flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
                 <h3 className="tracking-tight text-sm font-medium line-clamp-1">
                     Server stats {titleNode}

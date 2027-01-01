@@ -280,9 +280,9 @@ const DialogActionView: React.FC = () => {
     <div className="space-y-6">
       <h3 className="text-lg font-medium">{t("nui_menu.player_modal.actions.title")}</h3>
       {groups.map(({ title, options }) => (
-        <section key={title} className="space-y-2">
+        <section key={title} className="space-y-3">
           <h4 className="text-sm text-muted">{title}</h4>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-3">
             {options.map(({ label, perm, onPress }) => (
               <Button key={label} variant="tertiary" onPress={onPress} isDisabled={!userHasPerm(perm, playerPerms)}>
                 {label}

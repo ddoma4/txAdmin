@@ -13,7 +13,7 @@ export default function LiveConsoleHeader(popoverProps: Omit<LiveConsoleOptionsP
     const refreshPage = useContentRefresh();
 
     return (
-        <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-b">
+        <div className="flex flex-col shrink px-4 py-3 space-y-4 border-b">
             <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
                     <SquareTerminalIcon className="w-4 h-4 text-green-500" />

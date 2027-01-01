@@ -28,7 +28,7 @@ export default {
     },
 
     // Database stuff
-    adminPasswordMinLength: 6,
+    adminPasswordMinLength: 10,
     adminPasswordMaxLength: 128,
     regexValidFivemUsername: /^\w[\w.-]{1,18}\w$/, //also cant have repeated non-alphanum chars
     regexActionID: new RegExp(`^[${actionIdAlphabet}]{4}-[${actionIdAlphabet}]{4}$`),

@@ -6,8 +6,9 @@ A fork of [citizenfx/txAdmin](https://github.com/citizenfx/txAdmin) v8.1.3, the 
 
 ## What is different
 - **Interface:** the panel, the old server-rendered pages and the in-game menu are rebuilt with [HeroUI](https://heroui.com), with Lucide and Font Awesome icons, in the style of the ox_lib interface: floating dark panels, one menu for all pages, and the name of your server instead of a logo.
-- **Fonts:** Poppins, and Krom Mono for the console and logs. Krom Mono is a paid font and is not included: it shows where it is installed, and Kode Mono shows everywhere else.
+- **Fonts:** Poppins, and JetBrains Mono for the console, logs and code.
 - **Themes:** every admin picks their own accent color and corner radius.
+- **Passwords:** a new password needs at least 10 characters, and ones that are easy to guess, like `asd123`, are refused.
 - **AI access:** a built-in [MCP](https://modelcontextprotocol.io) server. AI apps can read the live console and do only what the master account allows.
 
 Everything else works like the original, and the data in `txData` stays compatible.

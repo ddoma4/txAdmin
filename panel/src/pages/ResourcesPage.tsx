@@ -96,7 +96,7 @@ export default function ResourcesPage() {
                         return (
                             <Card key={subPath} className="overflow-hidden">
                                 <button
-                                    className="flex items-center justify-between gap-2 bg-surface-secondary px-4 py-2 text-left font-medium break-all"
+                                    className="flex items-center justify-between gap-2 bg-surface-secondary px-4 py-3 text-left font-medium break-all"
                                     aria-expanded={isOpen}
                                     onClick={() => toggleGroup(subPath)}
                                 >
@@ -106,7 +106,7 @@ export default function ResourcesPage() {
                                 {isOpen && (
                                     <ul className="divide-y divide-separator">
                                         {resources.map((res) => (
-                                            <li key={res.name} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 text-sm">
+                                            <li key={res.name} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-sm">
                                                 <div className="min-w-0 flex-1 basis-60">
                                                     <span
                                                         className={cn('mr-2 inline-block size-2 rounded-full', res.status === 'started' ? 'bg-success' : 'bg-danger')}

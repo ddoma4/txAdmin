@@ -9,7 +9,7 @@ export const MenuRootContent: React.FC = React.memo(() => {
   const curPage = usePageValue();
 
   return (
-    <div className="tx-panel flex w-92 flex-col gap-2 p-2">
+    <div className="tx-panel flex w-96 flex-col gap-3 p-3">
       <h1 className="truncate px-3 pt-2 text-base font-semibold">{serverCtx.projectName || "Admin menu"}</h1>
       <PageTabs />
       {curPage === txAdminMenuPage.Main && <MainPageList />}

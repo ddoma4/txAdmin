@@ -220,7 +220,7 @@ export default function FullPerfCard() {
     }
 
     return (
-        <div className="w-full h-[28rem] pt-2 tx-panel flex flex-col fill-foreground">
+        <div className="w-full h-[28rem] pt-4 tx-panel flex flex-col fill-foreground">
             <div className="px-4 flex flex-row items-center justify-between space-y-0 pb-2 text-muted">
                 <h3 className="tracking-tight text-sm font-medium line-clamp-1">
                     Server performance

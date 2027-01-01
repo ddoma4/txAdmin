@@ -83,7 +83,7 @@ function IdLine({
             <span
                 className={cn(
                     'block px-1',
-                    isBold ? 'font-semibold opacity-100' : 'opacity-50',
+                    isBold ? 'font-semibold' : 'text-muted',
                     isComparing && isMatch && 'text-success-inline',
                     isMarkedForRemoval && 'line-through text-destructive-inline',
                 )}
@@ -101,7 +101,7 @@ function IdLine({
                     {isMarkedForRemoval ? (
                         <UndoIcon className="h-4 opacity-75 group-hover:opacity-100 group-hover/removal:text-warning" />
                     ) : (
-                        <XIcon className="h-4 opacity-75 group-hover:opacity-100 group-hover/removal:text-destructive" />
+                        <XIcon className="h-4 opacity-75 group-hover:opacity-100 group-hover/removal:text-destructive-inline" />
                     )}
                 </button>
             ) : (
@@ -430,7 +430,7 @@ export default function MultiIdsList({ idsOnline, idsOffline, type, src, onRemov
         </div>
         <div className="relative border rounded">
             <p className='tabular-nums break-all whitespace-pre-wrap rounded-[inherit] overflow-hidden divide-y divide-border/50 text-muted text-xs leading-6 '>
-                {!hasAnyIdAvailable && <span className="block px-1 opacity-50 italic">{emptyMessage}</span>}
+                {!hasAnyIdAvailable && <span className="block px-1 text-muted italic">{emptyMessage}</span>}
                 {allIds.map((id) => (
                     <IdLine
                         key={id}

@@ -109,7 +109,7 @@ function AdminDialog({ form: initialForm, isNew, permissions, onClose, onSaved }
                     <DialogHeader>
                         <DialogTitle>{isNew ? 'New Admin' : `Edit ${form.name}`}</DialogTitle>
                     </DialogHeader>
-                    <div className="grid gap-1.5">
+                    <div className="grid gap-2">
                         <Label htmlFor="admin-name">Username</Label>
                         <Input
                             id="admin-name" required autoFocus={isNew} readOnly={!isNew} autoComplete="off"

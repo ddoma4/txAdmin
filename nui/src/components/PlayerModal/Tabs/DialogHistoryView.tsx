@@ -65,7 +65,7 @@ const ActionCard: React.FC<ActionCardProps> = ({
   }
 
   return (
-    <li className={cn("space-y-1 rounded-lg border-l-4 bg-surface-secondary px-3 py-2 text-sm", actionColor)}>
+    <li className={cn("space-y-1.5 rounded-lg border-l-4 bg-surface-secondary px-4 py-3 text-sm", actionColor)}>
       <div className="flex items-center justify-between gap-2">
         <strong className="font-medium">{actionMessage}</strong>
         <span className="flex items-center gap-2 tabular-nums text-xs text-muted">
@@ -76,7 +76,7 @@ const ActionCard: React.FC<ActionCardProps> = ({
         </span>
       </div>
       <p className="break-words text-muted">{action.reason}</p>
-      {footerNote && <small className="block">{footerNote}</small>}
+      {footerNote && <p className="text-xs text-muted">{footerNote}</p>}
     </li>
   );
 };

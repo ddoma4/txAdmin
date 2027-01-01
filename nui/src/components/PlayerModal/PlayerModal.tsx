@@ -102,7 +102,7 @@ const DialogList: React.FC = () => {
   const playerPerms = usePermissionsValue();
 
   return (
-    <nav className="flex w-48 shrink-0 flex-col gap-1 border-r border-separator pr-4">
+    <nav className="flex w-48 shrink-0 flex-col gap-2 border-r border-separator pr-4">
       <DialogTab
         title={t("nui_menu.player_modal.tabs.actions")}
         tab={PlayerModalTabs.ACTIONS}

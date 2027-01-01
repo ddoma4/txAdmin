@@ -4,18 +4,18 @@ import { cn } from "@/lib/utils";
 
 function LabelRequired() {
     return (
-        <span className="text-2xs text-destructive-inline opacity-65 group-hover/cfgCardItem:opacity-100">REQUIRED</span>
+        <span className="text-xs font-normal text-destructive-inline">Required</span>
     )
 }
 function LabelOptional() {
     return (
-        <span className="text-2xs text-info-inline opacity-0 group-hover/cfgCardItem:opacity-85 group-hover/cfgCardItem:opacity-35">OPTIONAL</span>
+        <span className="text-xs font-normal text-muted">Optional</span>
     )
 }
 function LabelNew() {
     return (
-        <span className='rounded-sm bg-accent text-accent-foreground text-2xs font-semibold leading-snug pb-0.5 px-0.5 w-fit mt-0.5'>
-            NEW
+        <span className='rounded-md bg-accent px-1.5 text-xs text-accent-foreground w-fit'>
+            New
         </span>
     )
 }
@@ -26,7 +26,7 @@ function LabelNew() {
 export function SettingItemWarningLine({ visible, children, className }: SettingItemWarningLineProps) {
     if (!visible) return null;
     return (
-        <div className={cn("text-warning-inline opacity-45 group-hover/cfgCardItem:opacity-100", className)}>
+        <div className={cn("text-sm text-warning-inline", className)}>
             {children}
         </div>
     );
@@ -72,14 +72,14 @@ export function SettingItem({
     return (
         <div className='max-w-4xl space-y-2 sm:grid sm:grid-cols-8 sm:gap-4 sm:space-y-0 sm:items-start group/cfgCardItem'>
             <div className="sm:col-span-2">
-                <Label className="flex flex-col text-sm font-medium leading-6" htmlFor={htmlFor}>
+                <Label className="flex flex-col gap-1 text-sm font-medium" htmlFor={htmlFor}>
                     {label}
                     {showNew && <LabelNew />}
                     {isRequired && <LabelRequired />}
                     {showOptional && <LabelOptional />}
                 </Label>
             </div>
-            <div className="sm:col-span-6 space-y-2">
+            <div className="sm:col-span-6 flex flex-col items-start gap-2 *:max-w-full">
                 {children}
             </div>
         </div>

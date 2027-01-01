@@ -105,7 +105,7 @@ export default forwardRef(function BanForm({ banTemplates, disabled, onNavigateA
                    
                 >
                     <span
-                        className="inline-block pr-1 tabular-nums opacity-75 min-w-[4ch]"
+                        className="inline-block pr-1 tabular-nums text-muted min-w-[4ch]"
                     >{duration}</span> {reason}
                 </DropDownSelectItem>
             );

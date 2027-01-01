@@ -125,7 +125,7 @@ export default function LiveConsoleFooter(props: LiveConsoleFooterProps) {
     }
 
     return (
-        <div className="flex flex-col xs:flex-row xs:items-center gap-2 px-1 sm:px-4 py-2 border-t justify-center">
+        <div className="flex flex-col xs:flex-row xs:items-center gap-3 px-4 py-3 border-t justify-center">
             <div className="flex items-center grow">
                 <ChevronRightIcon className="hidden sm:block w-4 h-4 mr-2 text-warning-inline shrink-0" />
                 <Input
@@ -133,7 +133,7 @@ export default function LiveConsoleFooter(props: LiveConsoleFooterProps) {
                     className={cn(
                         "font-mono",
                         "w-full",
-                        !!inputError && 'placeholder:text-destructive placeholder:opacity-100'
+                        !!inputError && 'placeholder:text-destructive-inline placeholder:opacity-100'
                     )}
                     placeholder={inputError ?? "Type a command…"}
                     type="text"
@@ -144,7 +144,7 @@ export default function LiveConsoleFooter(props: LiveConsoleFooterProps) {
                     autoCorrect='off'
                 />
             </div>
-            <div className="flex flex-row justify-evenly gap-3 2xl:gap-1 select-none">
+            <div className="flex flex-row justify-evenly gap-2 select-none">
                 <ConsoleFooterButton
                     icon={BookMarkedIcon}
                     title="Saved"

@@ -10,17 +10,14 @@
 @import "@fontsource/poppins/latin-ext-700.css";
 /* Poppins has no Greek or Cyrillic letters: those come from Inter. */
 @import "@fontsource-variable/inter";
-/* Krom Mono is a paid font, so it only shows where it is installed. Kode Mono looks similar,
-   and JetBrains Mono has the Greek and Cyrillic letters. */
-@import "@fontsource-variable/kode-mono";
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fortawesome/fontawesome-svg-core/styles.css" layer(base);
 @plugin "@tailwindcss/typography";
 
 @theme {
     --font-sans: "Poppins", "Inter Variable", system-ui, sans-serif;
-    --font-mono: "Krom Mono", "Kode Mono Variable", "JetBrains Mono Variable", ui-monospace, monospace;
-    --text-2xs: 0.625rem;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+    --text-2xs: 0.75rem;
 
     --breakpoint-xs: 30rem;
     --breakpoint-2xl: 87.5rem;

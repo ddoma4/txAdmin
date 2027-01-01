@@ -8,30 +8,30 @@ import { navigate as setLocation } from 'wouter/use-browser-location';
 import { useAdminPerms } from "@/hooks/auth";
 
 import GenericSpinner from "@/components/GenericSpinner";
+import AllowlistPage from "@/pages/AllowlistPage";
+import AdminsPage from "@/pages/AdminsPage";
+import MasterActionsPage from "@/pages/MasterActionsPage";
+import ResourcesPage from "@/pages/ResourcesPage";
+import ServerLogPage from "@/pages/ServerLogPage";
+import AiAccessPage from "@/pages/AiAccessPage";
+import PlayersPage from "@/pages/Players/PlayersPage";
+import HistoryPage from "@/pages/History/HistoryPage";
+import BanTemplatesPage from "@/pages/BanTemplates/BanTemplatesPage";
+import AddLegacyBanPage from "@/pages/AddLegacyBanPage";
+import SettingsPage from "@/pages/Settings/SettingsPage";
+import UnauthorizedPage from "@/pages/UnauthorizedPage";
+import DiagnosticsPage from "@/pages/Diagnostics/DiagnosticsPage";
+import AdvancedPage from "@/pages/AdvancedPage";
 import NotFound from "@/pages/NotFound";
 
-//Each page is its own file, so that opening one does not load the console, the editor and the charts
-const AllowlistPage = lazy(() => import("@/pages/AllowlistPage"));
-const AdminsPage = lazy(() => import("@/pages/AdminsPage"));
-const MasterActionsPage = lazy(() => import("@/pages/MasterActionsPage"));
-const ResourcesPage = lazy(() => import("@/pages/ResourcesPage"));
-const ServerLogPage = lazy(() => import("@/pages/ServerLogPage"));
-const CfgEditorPage = lazy(() => import("@/pages/CfgEditorPage"));
+//Only the heavy pages (console, editor, charts) are separate files: FxServer-Rust does not start if there are too many
+const SystemLogPage = lazy(() => import("@/pages/SystemLogPage"));
 const SetupPage = lazy(() => import("@/pages/SetupPage"));
 const DeployerPage = lazy(() => import("@/pages/DeployerPage"));
-const AiAccessPage = lazy(() => import("@/pages/AiAccessPage"));
+const CfgEditorPage = lazy(() => import("@/pages/CfgEditorPage"));
 const LiveConsolePage = lazy(() => import("@/pages/LiveConsole/LiveConsolePage"));
-const PlayersPage = lazy(() => import("@/pages/Players/PlayersPage"));
-const HistoryPage = lazy(() => import("@/pages/History/HistoryPage"));
-const BanTemplatesPage = lazy(() => import("@/pages/BanTemplates/BanTemplatesPage"));
-const SystemLogPage = lazy(() => import("@/pages/SystemLogPage"));
-const AddLegacyBanPage = lazy(() => import("@/pages/AddLegacyBanPage"));
 const DashboardPage = lazy(() => import("@/pages/Dashboard/DashboardPage"));
 const PlayerDropsPage = lazy(() => import("@/pages/PlayerDropsPage/PlayerDropsPage"));
-const SettingsPage = lazy(() => import("@/pages/Settings/SettingsPage"));
-const UnauthorizedPage = lazy(() => import("@/pages/UnauthorizedPage"));
-const DiagnosticsPage = lazy(() => import("@/pages/Diagnostics/DiagnosticsPage"));
-const AdvancedPage = lazy(() => import("@/pages/AdvancedPage"));
 
 
 type RouteType = {

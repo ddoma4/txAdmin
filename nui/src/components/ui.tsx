@@ -45,7 +45,7 @@ interface OptionSelectProps {
 }
 export const OptionSelect: React.FC<OptionSelectProps> = ({ label, value, onChange, options, hideLabel, className }) => (
   <Select
-    className={className}
+    className={cn("flex flex-col gap-2", className)}
     variant="secondary"
     aria-label={hideLabel ? label : undefined}
     value={value}

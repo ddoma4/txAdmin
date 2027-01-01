@@ -184,7 +184,7 @@ const DialogBanView: React.FC = () => {
       <ComboBox
         autoFocus
         allowsCustomValue
-        className="w-full"
+        className="flex flex-col gap-2 w-full"
         variant="secondary"
         inputValue={reason}
         onInputChange={setReason}
@@ -206,7 +206,7 @@ const DialogBanView: React.FC = () => {
           </ListBox>
         </ComboBox.Popover>
       </ComboBox>
-      <div className="w-full space-y-2">
+      <div className="w-full space-y-3">
         <OptionSelect
           className="w-full"
           label={t("nui_menu.player_modal.ban.duration_placeholder")}
@@ -215,7 +215,7 @@ const DialogBanView: React.FC = () => {
           options={banDurations}
         />
         {duration === "custom" && (
-          <div className="flex gap-2">
+          <div className="flex gap-3">
             <Input
               type="number" min={1} required variant="secondary" className="w-28"
               aria-label={t("nui_menu.player_modal.ban.custom")}

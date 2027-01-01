@@ -10,6 +10,9 @@
 @import "@fontsource-variable/inter";
 
 @theme {
+  /* A bit larger than the default, as this is read over the game */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
   --font-sans: "Poppins", "Inter Variable", system-ui, sans-serif;
   --animate-warn-pulse: warn-pulse 500ms ease-in-out;
   @keyframes warn-pulse {
@@ -38,7 +41,7 @@
 
 /* Everything is sized in rem, so the interface scales with the resolution (16px at 1080p). */
 html {
-  font-size: max(12px, 1.4815vh);
+  font-size: max(14px, 1.4815vh);
 }
 
 /*

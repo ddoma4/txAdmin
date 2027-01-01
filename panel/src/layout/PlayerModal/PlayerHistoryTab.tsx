@@ -44,7 +44,7 @@ function HistoryItem({ action, serverTime, modalOpener }: HistoryItemProps) {
                 <small className="text-right text-2xs space-x-1">
                     <InlineCode className="">{action.id}</InlineCode>
                     <span
-                        className="opacity-75 cursor-help"
+                        className="text-muted cursor-help"
                         title={tsToLocaleDateTimeString(action.ts, 'long', 'long')}
                     >
                         {tsToLocaleDateTimeString(action.ts, 'medium', 'short')}
@@ -52,7 +52,7 @@ function HistoryItem({ action, serverTime, modalOpener }: HistoryItemProps) {
                 </small>
             </span>
             <span className="text-sm">{action.reason}</span>
-            {footerNote && <small className="block text-xs opacity-75">{footerNote}</small>}
+            {footerNote && <small className="block text-xs text-muted">{footerNote}</small>}
         </button>
     );
 }

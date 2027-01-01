@@ -99,7 +99,7 @@ export default function Navigation() {
                 <NavGroup title="Players" pages={playerPages} />
                 <NavGroup title="System" pages={systemPages} />
             </nav>
-            <footer className="flex flex-col gap-1 border-t border-separator pt-2">
+            <footer className="flex flex-col gap-2 border-t border-separator pt-3">
                 <UserMenu />
                 <p className="px-3 text-xs text-muted">txAdmin {window.txConsts.txaVersion} · FXServer {window.txConsts.fxsVersion}</p>
             </footer>

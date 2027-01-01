@@ -1,7 +1,7 @@
 const modulename = 'WebServer:AuthChangePassword';
 import { AuthedCtx } from '@modules/WebServer/ctxTypes';
 import consoleFactory from '@lib/console';
-import consts from '@shared/consts';
+import { checkPassword } from '@shared/passwordStrength';
 import { GenericApiResp } from '@shared/genericApiTypes';
 import { z } from 'zod';
 const console = consoleFactory(modulename);
@@ -33,9 +33,8 @@ export default async function AuthChangePassword(ctx: AuthedCtx) {
             error: 'Your password either starts or ends with a space, which was likely an accident. Please remove it and try again.',
         });
     }
-    if (newPassword.length < consts.adminPasswordMinLength || newPassword.length > consts.adminPasswordMaxLength) {
-        return ctx.send<GenericApiResp>({ error: 'Invalid new password length.' });
-    }
+    const { error: passwordError } = checkPassword(newPassword, ctx.admin.name);
+    if (passwordError) return ctx.send<GenericApiResp>({ error: passwordError });
 
     //Get vault admin
     const vaultAdmin = txCore.adminStore.getAdminByName(ctx.admin.name);

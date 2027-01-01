@@ -232,7 +232,7 @@ export default function SettingsPage() {
                                 {/* FIXME:NEXT:UPDATE remove */}
                                 {tab.ctx.tabName === 'Whitelist' ? 'Allowlist' : tab.ctx.tabName}
 
-                                {/* <TriangleAlertIcon className="inline-block size-4 mt-0.5 text-destructive self-center" /> */}
+                                {/* <TriangleAlertIcon className="inline-block size-4 mt-0.5 text-destructive-inline self-center" /> */}
                                 {/* <DynamicNewBadge size='xs' featName="ignore" /> */}
                             </TabsTrigger>
                         ))}

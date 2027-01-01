@@ -13,7 +13,7 @@ import { useAdminPerms } from '@/hooks/auth';
 //Prompt props
 const browserTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const timezoneDiffMessage = (
-    <p className='text-destructive'>
+    <p className='text-destructive-inline'>
         Server's timezone: <b>{window.txConsts.serverTimezone}</b> <br />
         Your timezone: <b>{browserTimezone}</b> <br />
         Either use relative times, or make sure the scheduled is based on the server timezone.

@@ -137,7 +137,7 @@ export const AutosizeTextarea = React.forwardRef<AutosizeTextAreaRef, AutosizeTe
                     <span
                         className={cn(
                             "absolute bottom-1 right-4 text-xs tabular-nums pointer-events-none select-none bg-background px-1 py-0.5 rounded-md",
-                            counter.isOverLimit ? "text-destructive" : "text-muted",
+                            counter.isOverLimit ? "text-destructive-inline" : "text-muted",
                         )}
                     >
                         {counter.text}

@@ -39,7 +39,7 @@ export default function UnauthorizedPage({ pageName, permission }: UnauthorizedP
     return (
         <div className="w-full px-4 pt-[7.5vh] flex items-start justify-center bg-background">
             <div className="mx-auto max-w-xl text-center border border-destructive rounded-lg p-6 bg-destructive-hint space-y-4">
-                <h1 className="text-2xl font-bold tracking-tight text-destructive">
+                <h1 className="text-2xl font-bold tracking-tight text-destructive-inline">
                     <ShieldAlertIcon className="size-6 mt-0.5 inline align-text-top" />
                     Access Denied
                 </h1>

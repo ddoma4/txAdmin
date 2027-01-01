@@ -50,7 +50,7 @@ export default function DrilldownOverviewSubcard({ dropTypes }: DrilldownOvervie
                                 style={{ borderColor: reasonData.color }}
                             >{reasonData.label}</span>
                             <span>
-                                {numberToLocaleString(reasonData.count)} <small className="opacity-75">({numberToLocaleString((reasonData.count / totalDrops) * 100, 1)}%)</small>
+                                {numberToLocaleString(reasonData.count)} <small className="text-muted">({numberToLocaleString((reasonData.count / totalDrops) * 100, 1)}%)</small>
                             </span>
                         </div>
                     </TooltipTrigger>

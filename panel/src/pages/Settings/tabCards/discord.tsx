@@ -205,7 +205,7 @@ export default function ConfigCardDiscord({ cardCtx, pageCtx }: SettingsCardProp
                             <XIcon className="h-4 w-4" /> Discard Changes
                         </Button>
                         <Button
-                            className="grow border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground"
+                            className="grow border-destructive text-destructive-inline hover:bg-destructive hover:text-destructive-foreground"
                             variant="outline"
                             onClick={() => cfg.embedJson.state.default()}
                             disabled={pageCtx.isReadOnly}
@@ -241,7 +241,7 @@ export default function ConfigCardDiscord({ cardCtx, pageCtx }: SettingsCardProp
                             <XIcon className="h-4 w-4" /> Discard Changes
                         </Button>
                         <Button
-                            className="grow border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground"
+                            className="grow border-destructive text-destructive-inline hover:bg-destructive hover:text-destructive-foreground"
                             variant="outline"
                             onClick={() => cfg.embedConfigJson.state.default()}
                             disabled={pageCtx.isReadOnly}

@@ -19,7 +19,7 @@ export function ModalContent({ children, className, ...props }: StyledDivProps) 
 
 export function ModalTabsList({ children, className, ...props }: StyledDivProps) {
     return (
-        <div className={cn('flex flex-row md:flex-col gap-1 bg-surface-secondary md:bg-transparent p-1 md:p-0 mx-2 md:mx-0 rounded-md', className)} {...props}>
+        <div className={cn('flex flex-row md:flex-col gap-2 bg-surface-secondary md:bg-transparent p-1 md:p-0 mx-2 md:mx-0 rounded-md', className)} {...props}>
             {children}
         </div>
     );

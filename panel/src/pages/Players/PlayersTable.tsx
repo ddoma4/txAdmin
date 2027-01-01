@@ -119,7 +119,7 @@ function SortableTableHeader({ label, sortKey, sortingState, setSorting, classNa
             aria-sort={isSorted ? (isDesc ? 'descending' : 'ascending') : undefined}
             onClick={onClick}
             className={cn(
-                'py-2 px-4 text-left cursor-pointer hover:bg-surface-tertiary',
+                'py-3 px-4 text-left cursor-pointer hover:bg-surface-tertiary',
                 isSorted && 'font-medium bg-surface-tertiary',
                 className,
             )}
@@ -266,7 +266,7 @@ export default function PlayersTable({ search, filters }: PlayersTableProps) {
                 <table className='w-full caption-bottom text-sm select-none'>
                     <TableHeader>
                         <tr className='sticky top-0 z-10 bg-surface-secondary text-secondary-foreground text-base shadow-md transition-colors'>
-                            <th className='py-2 px-4 text-left text-muted'>
+                            <th className='py-3 px-4 text-left text-muted'>
                                 Display Name
                             </th>
                             <SortableTableHeader

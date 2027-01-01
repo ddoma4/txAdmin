@@ -21,31 +21,31 @@ export function DrilldownCardLoading({ isError }: { isError?: boolean }) {
                 <span>Loading…</span>
             </div>
             <div className="pb-2 tx-panel flex flex-col">
-                <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 md:rounded-t-[inherit]">
+                <div className="flex flex-col shrink px-4 py-3 space-y-4 md:rounded-t-[inherit]">
                     <div className="flex items-center space-x-2">
                         <div className='hidden xs:block'><FolderOpenIcon className="size-4" /></div>
                         <h2 className="text-sm font-medium">Overview</h2>
                     </div>
                 </div>
-                <div className="px-4 py-2 flex flex-wrap justify-evenly gap-4 text-muted">
+                <div className="px-4 py-3 flex flex-wrap justify-evenly gap-4 text-muted">
                     <PlayerDropsLoadingSpinner isError={isError} />
                 </div>
-                <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-separator">
+                <div className="flex flex-col shrink px-4 py-3 space-y-4 border-t border-separator">
                     <div className="flex items-center space-x-2">
                         <div className='hidden xs:block'><ShapesIcon className="size-4" /></div>
                         <h2 className="text-sm font-medium">Environment Changes</h2>
                     </div>
                 </div>
-                <div className="px-4 pt-2 pb-4">
+                <div className="px-4 pt-3 pb-4">
                     <PlayerDropsLoadingSpinner isError={isError} />
                 </div>
-                <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-separator">
+                <div className="flex flex-col shrink px-4 py-3 space-y-4 border-t border-separator">
                     <div className="flex items-center space-x-2">
                         <div className='hidden xs:block'><SkullIcon className="size-4" /></div>
                         <h2 className="text-sm font-medium">Crash Reasons</h2>
                     </div>
                 </div>
-                <div className="px-4 pt-2 pb-4 space-y-4">
+                <div className="px-4 pt-3 pb-4 space-y-4">
                     <PlayerDropsLoadingSpinner isError={isError} />
                 </div>
             </div>
@@ -90,7 +90,7 @@ const DrilldownCardInner = function DrilldownCard({
             </div>
             <div className="tx-panel flex flex-col">
                 <div className="rounded-t-[inherit]">
-                    <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 rounded-t-[inherit]">
+                    <div className="flex flex-col shrink px-4 py-3 space-y-4 rounded-t-[inherit]">
                         <div className="flex items-center space-x-2">
                             <div className='hidden xs:block'><FolderOpenIcon className="size-4" /></div>
                             <h2 className="text-sm font-medium">Period Overview</h2>
@@ -100,7 +100,7 @@ const DrilldownCardInner = function DrilldownCard({
                 </div>
 
                 <div className="pb-4">
-                    <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-separator">
+                    <div className="flex flex-col shrink px-4 py-3 space-y-4 border-t border-separator">
                         <div className="flex items-center space-x-2">
                             <div className='hidden xs:block'><BoxIcon className="size-4" /></div>
                             <h2 className="text-sm font-medium">Resource Kicks</h2>
@@ -110,7 +110,7 @@ const DrilldownCardInner = function DrilldownCard({
                 </div>
 
                 <div className="pb-4">
-                    <div className="flex flex-col shrink px-1 sm:px-4 py-2 space-y-4 border-t border-separator">
+                    <div className="flex flex-col shrink px-4 py-3 space-y-4 border-t border-separator">
                         <div className="flex items-center space-x-2">
                             <div className='hidden xs:block'><ShapesIcon className="size-4" /></div>
                             <h2 className="text-sm font-medium">Environment Changes</h2>

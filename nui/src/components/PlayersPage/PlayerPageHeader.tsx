@@ -59,7 +59,7 @@ export const PlayerPageHeader: React.FC = () => {
         <p className="text-sm text-muted">{playerCountText}</p>
       </div>
       <div className="flex items-end gap-3">
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-2">
           <Label htmlFor="player-search">{t("nui_menu.page_players.misc.search")}</Label>
           <Input
             id="player-search"

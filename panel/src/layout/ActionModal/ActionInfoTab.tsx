@@ -67,7 +67,7 @@ export default function ActionInfoTab({ action, serverTime, tsFetch }: ActionInf
 
     let warnAckedText: React.ReactNode;
     if (action.type === 'warn' && action.acked) {
-        warnAckedText = <span className="opacity-75">Yes</span>;
+        warnAckedText = <span className="text-muted">Yes</span>;
     } else {
         warnAckedText = <span className="text-warning-inline">Not yet</span>;
     }
@@ -84,13 +84,13 @@ export default function ActionInfoTab({ action, serverTime, tsFetch }: ActionInf
             />
         </span>;
     } else {
-        revokedText = <span className="opacity-75">No</span>;
+        revokedText = <span className="text-muted">No</span>;
     }
 
     //Player stuff
     const playerDisplayName = action.playerName !== false
         ? <span>{action.playerName}</span>
-        : <span className="italic opacity-75">unknown player</span>;
+        : <span className="italic text-muted">unknown player</span>;
     const targetLicenses = action.ids.filter(id => id.startsWith('license:'));
     const linkedPlayer = targetLicenses.length === 1 ? targetLicenses[0].split(':')[1] : false;
     const handleViewPlayerClick = () => {

@@ -270,7 +270,7 @@ export function PlayerSearchBox({ doSearch, initialState }: PlayerSearchBoxProps
                     </div>
                 </div>
             </div>
-            <div className="text-xs text-muted mt-1 px-1">
+            <div className="text-xs text-muted mt-3 px-1">
                 {selectedSearchType.description}
             </div>
         </div>

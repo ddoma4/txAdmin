@@ -4,19 +4,19 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const alertVariants = cva(
-  "relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground text-white",
+  "relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground [&_a]:text-foreground [&_a]:underline",
   {
     variants: {
       variant: {
         default: "bg-background text-foreground",
         warning:
-          "border-warning bg-warning-hint text-warning-foreground [&>svg]:text-warning",
+          "border-warning bg-warning-hint text-foreground [&>svg]:text-warning",
         info:
-          "border-info bg-info-hint text-info-foreground [&>svg]:text-info",
+          "border-info bg-info-hint text-foreground [&>svg]:text-info",
         success:
-          "border-success bg-success-hint text-success-foreground [&>svg]:text-success",
+          "border-success bg-success-hint text-foreground [&>svg]:text-success",
         destructive:
-          "border-destructive text-destructive [&>svg]:text-destructive",
+          "border-destructive text-destructive-inline [&>svg]:text-destructive-inline",
       },
     },
     defaultVariants: {

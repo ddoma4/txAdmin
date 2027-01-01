@@ -116,8 +116,8 @@ const SuccessContent = ({ reportId }: { reportId: string }) => (
 const ErrorContent = ({ error }: { error: string }) => (
     <div className="text-center">
         <div className="bg-destructive-hint border border-destructive rounded-lg p-4">
-            <h3 className="text-lg font-semibold text-destructive mb-2">Error</h3>
-            <p className="text-destructive">{error}</p>
+            <h3 className="text-lg font-semibold text-destructive-inline mb-2">Error</h3>
+            <p className="text-destructive-inline">{error}</p>
         </div>
     </div>
 );

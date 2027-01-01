@@ -127,15 +127,15 @@ export const DialogProvider: React.FC<DialogProviderProps> = ({ children }) => {
               value={dialogInputVal} onChange={(e) => setDialogInputVal(e.target.value)}
             />
           )}
-          <Modal.Footer className="flex-wrap justify-between gap-2">
-            <div className="flex flex-wrap gap-1">
+          <Modal.Footer className="flex-wrap justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
               {dialogProps.suggestions?.map((suggestion) => (
                 <Button key={suggestion} size="sm" variant="tertiary" onPress={() => handleDialogSubmit(suggestion)}>
                   {suggestion}
                 </Button>
               ))}
             </div>
-            <div className="ml-auto flex gap-2">
+            <div className="ml-auto flex gap-3">
               <Button variant="tertiary" onPress={handleDialogClose}>{t("nui_menu.common.cancel")}</Button>
               <Button type="submit">{t("nui_menu.common.submit")}</Button>
             </div>

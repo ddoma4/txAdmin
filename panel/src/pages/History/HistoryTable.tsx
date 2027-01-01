@@ -35,10 +35,10 @@ function HistoryRow({ action, modalOpener }: HistoryRowProps) {
         </div>
         rowId = <span className='text-warning'>{action.id}</span>
     } else if (action.type === 'ban') {
-        rowPrefix = <div className='flex items-center px-1 bg-destructive-hint text-destructive'>
+        rowPrefix = <div className='flex items-center px-1 bg-destructive-hint text-destructive-inline'>
             <GavelIcon className='size-5' />
         </div>
-        rowId = <span className='text-destructive'>{action.id}</span>
+        rowId = <span className='text-destructive-inline'>{action.id}</span>
     } else {
         throw new Error(`Invalid action type: ${action.type}`);
     }
@@ -169,7 +169,7 @@ function SortableTableHeader({ label, sortKey, sortingState, setSorting, classNa
             aria-sort={isSorted ? (isDesc ? 'descending' : 'ascending') : undefined}
             onClick={onClick}
             className={cn(
-                'py-2 px-4 text-left cursor-pointer hover:bg-surface-tertiary',
+                'py-3 px-4 text-left cursor-pointer hover:bg-surface-tertiary',
                 isSorted && 'font-medium bg-surface-tertiary',
                 className,
             )}
@@ -185,7 +185,7 @@ function SortableTableHeader({ label, sortKey, sortingState, setSorting, classNa
 function NonSortableTableHeader({ label, className }: { label: string, className?: string }) {
     return (
         <th className={cn(
-            'py-2 px-4 text-left text-muted',
+            'py-3 px-4 text-left text-muted',
             className,
         )} >
             {label}

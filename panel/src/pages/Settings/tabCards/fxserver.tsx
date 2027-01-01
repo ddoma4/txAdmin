@@ -109,7 +109,7 @@ function RestartScheduleBox({ restartTimes, setRestartTimes, disabled }: Restart
                             <span className="tabular-nums">{time}</span>
                             {!disabled && <button
                                 onClick={() => removeTime(index)}
-                                className="ml-2 text-secondary-foreground hover:text-destructive"
+                                className="ml-2 text-secondary-foreground hover:text-destructive-inline"
                                 aria-label="Remove"
                                 disabled={disabled}
                             >
@@ -358,7 +358,7 @@ export default function ConfigCardFxserver({ cardCtx, pageCtx }: SettingsCardPro
                         required
                     />
                     <Button
-                        className="grow border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground"
+                        className="grow border-destructive text-destructive-inline hover:bg-destructive hover:text-destructive-foreground"
                         variant="outline"
                         disabled={pageCtx.isReadOnly || !hasPerm('all_permissions') || isResettingServerData}
                         onClick={handleResetServerData}

@@ -144,7 +144,7 @@ export function PageHeader(props: PageHeaderProps) {
         <header className='mb-3'>
             <div className='max-xs:pb-2 xs:min-h-12 flex max-xs:flex-col gap-2 xs:gap-4 max-xs:items-start justify-between items-center px-2 py-1'>
                 <ol className='flex flex-wrap items-center gap-1 sm:gap-2.5 text-xl font-medium text-muted leading-none'>
-                    <span className='opacity-75'>{props.icon}</span>
+                    <span className='text-muted'>{props.icon}</span>
                     {titleNodes}
                 </ol>
                 {props.children}

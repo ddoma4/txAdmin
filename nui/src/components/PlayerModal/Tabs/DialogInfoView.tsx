@@ -126,7 +126,7 @@ const DialogInfoView: React.FC = () => {
       label: t("nui_menu.player_modal.info.log_label"),
       value: !counts.ban && !counts.warn ? t("nui_menu.player_modal.info.log_empty") : (
         <>
-          <span className="text-danger">{t("nui_menu.player_modal.info.log_ban_count", { smart_count: counts.ban })}</span>
+          <span className="text-danger-soft-foreground">{t("nui_menu.player_modal.info.log_ban_count", { smart_count: counts.ban })}</span>
           ,&nbsp;
           <span className="text-warning">{t("nui_menu.player_modal.info.log_warn_count", { smart_count: counts.warn })}</span>
         </>
@@ -138,16 +138,16 @@ const DialogInfoView: React.FC = () => {
   return (
     <div className="space-y-4">
       <h3 className="text-lg font-medium">{t("nui_menu.player_modal.info.title")}</h3>
-      <dl className="space-y-1 text-sm">
+      <dl className="space-y-2 text-sm">
         {rows.map(({ label, value, button }) => (
-          <div key={label} className="flex min-h-9 items-center gap-2">
+          <div key={label} className="flex min-h-9 items-center gap-3">
             <dt>{label}:</dt>
             <dd className="text-muted">{value}</dd>
             {button}
           </div>
         ))}
       </dl>
-      <form onSubmit={handleSaveNote} className="flex flex-col items-start gap-2">
+      <form onSubmit={handleSaveNote} className="flex flex-col items-start gap-3">
         <Label htmlFor="player-notes">{t("nui_menu.player_modal.info.notes_placeholder")}</Label>
         <TextArea
           id="player-notes"

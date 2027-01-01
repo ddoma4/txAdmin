@@ -10,6 +10,8 @@ import { Loader2 } from "@/components/icons";
 import { AuthError, checkCommonOauthErrors, processFetchError, type AuthErrorData } from "./errors";
 import GenericSpinner from "@/components/GenericSpinner";
 import consts from "@shared/consts";
+import { checkPassword } from "@shared/passwordStrength";
+import PasswordStrength from "@/components/PasswordStrength";
 import { fetchWithTimeout } from "@/hooks/fetch";
 import { LogoutReasonHash } from "./Login";
 import { LocalStorageKey } from "@/lib/localStorage";
@@ -19,6 +21,7 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
     const { setAuthData } = useAuth();
 
     const discordRef = useRef<HTMLInputElement>(null);
+    const [newPassword, setNewPassword] = useState('');
     const passwordRef = useRef<HTMLInputElement>(null);
     const password2Ref = useRef<HTMLInputElement>(null);
     const termsRef = useRef<HTMLInputElement>(null);
@@ -88,9 +91,8 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
         //Check passwords
         const password = passwordRef.current?.value || '';
         const password2 = password2Ref.current?.value || '';
-        if (password.length < consts.adminPasswordMinLength || password.length > consts.adminPasswordMaxLength) {
-            setErrorMessage(`The password must be between ${consts.adminPasswordMinLength} and ${consts.adminPasswordMaxLength} characters long.`);
-            return;
+        if (checkPassword(password, fivemName).error) {
+            return; //shown under the input
         } else if (password !== password2) {
             setErrorMessage('The passwords do not match.');
             return;
@@ -107,6 +109,7 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
             if (rawLocalStorageStr) {
                 const [user, pass] = JSON.parse(rawLocalStorageStr);
                 passwordRef.current!.value = pass ?? '';
+                setNewPassword(pass ?? '');
                 password2Ref.current!.value = pass ?? '';
             }
         } catch (error) {
@@ -150,21 +153,25 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
             <div className="grid gap-2">
                 <div className="flex flex-row justify-between items-center">
                     <Label htmlFor="frm-password">Backup Password</Label>
-                    <span className="text-muted text-xs">({consts.adminPasswordMinLength}~{consts.adminPasswordMaxLength} digits)</span>
+                    <span className="text-muted text-xs">(at least {consts.adminPasswordMinLength} characters)</span>
                 </div>
                 <Input
                     className="placeholder:text-muted"
                     id="frm-password" type="password" ref={passwordRef}
-                    placeholder='password' disabled={isSaving}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    disabled={isSaving}
+                    autoComplete="new-password"
                     required
                 />
+                <PasswordStrength password={newPassword} username={fivemName} />
             </div>
             <div className="grid gap-2">
                 <Label htmlFor="frm-password2">Confirm Password</Label>
                 <Input
                     className="placeholder:text-muted"
                     id="frm-password2" type="password" ref={password2Ref}
-                    placeholder='password' disabled={isSaving}
+                    disabled={isSaving}
+                    autoComplete="new-password"
                     required
                 />
             </div>
@@ -182,7 +189,7 @@ function RegisterForm({ fivemId, fivemName, profilePicture }: ApiAddMasterCallba
             </div>
         </CardContent>
         <CardFooter className="flex-col gap-2">
-            <span className="text-center text-destructive whitespace-pre-wrap">
+            <span className="text-center text-destructive-inline whitespace-pre-wrap">
                 {errorMessage}
             </span>
             <Button className="w-full" disabled={isSaving}>

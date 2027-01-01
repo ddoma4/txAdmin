@@ -50,7 +50,7 @@ function PlayerlistFilter({ filterString, setFilterString }: PlayerlistFilterPro
     });
 
     return (
-        <div className="pt-2 px-2 flex gap-2">
+        <div className="px-4 pt-3 flex gap-2">
             <div className="relative w-full">
                 <Input
                     ref={inputRef}
@@ -172,12 +172,12 @@ export default function Playerlist() {
                 {playerlist.length && filterString ? (
                     <p>
                         No players to show.
-                        <span className="text-xs block opacity-75">Clear the filter to show all players.</span>
+                        <span className="text-xs block mt-1">Clear the filter to show all players.</span>
                     </p>
                 ) : (
                     <p>
                         No players online.
-                        <span className="text-xs block opacity-75">Invite some friends to join in!</span>
+                        <span className="text-xs block mt-1">Invite some friends to join in!</span>
                     </p>
                 )}
             </div>

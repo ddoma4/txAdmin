@@ -52,6 +52,13 @@ if (getVersion(distPath) !== getVersion(monitorPath)) {
     fail(`This build is for txAdmin ${getVersion(distPath)}, but the artifact has ${getVersion(monitorPath)}.`);
 }
 
+//FxServer-Rust refuses to start with "unexpected runtime files" when the citizen folder has 412 files or more
+if (targets['rust-monitor']) {
+    const countFiles = (folder) => fs.readdirSync(folder, { recursive: true, withFileTypes: true }).filter((x) => x.isFile()).length;
+    const total = countFiles(path.join(runtimePath, 'citizen')) - countFiles(monitorPath) + countFiles(distPath);
+    if (total >= 412 - 10) fail(`This build has too many files for FxServer-Rust (${total} in the citizen folder).`); //txAdmin also writes a few
+}
+
 //The backup is finished before anything changes
 const backupPath = path.join(artifactPath, `txAdmin-backup-${new Date().toISOString().replace(/[:.]/g, '-')}`);
 for (const [name, target] of Object.entries(targets)) copy(target, path.join(backupPath, name));

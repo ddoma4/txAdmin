@@ -231,7 +231,7 @@ export function HistorySearchBox({ doSearch, initialState, adminStats }: History
                                 By any admin
                             </SelectItem>
                             <SelectItem value={authData.name} className="cursor-pointer">
-                                {authData.name} <span className="opacity-50">({selfActionCount})</span>
+                                {authData.name} <span className="text-muted">({selfActionCount})</span>
                             </SelectItem>
 
                             <SelectSeparator />
@@ -241,7 +241,7 @@ export function HistorySearchBox({ doSearch, initialState, adminStats }: History
                                     key={admin.name}
                                     value={admin.name}
                                 >
-                                    {admin.name} <span className="opacity-50">({admin.actions})</span>
+                                    {admin.name} <span className="text-muted">({admin.actions})</span>
                                 </SelectItem>
                             ))}
                         </SelectContent>
@@ -269,7 +269,7 @@ export function HistorySearchBox({ doSearch, initialState, adminStats }: History
                     </div>
                 </div>
             </div>
-            <div className="text-xs text-muted mt-1 px-1">
+            <div className="text-xs text-muted mt-3 px-1">
                 {selectedSearchType.description}
             </div>
         </div>

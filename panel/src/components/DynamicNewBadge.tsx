@@ -12,7 +12,7 @@ const badgeVariants = cva(
     {
         variants: {
             size: {
-                xs: 'px-1 ml-1 text-[0.5rem] tracking-[0.2em] leading-loose',
+                xs: 'px-1 ml-1 text-xs',
                 md: 'px-1 ml-1.5 text-2xs ',
             },
         },

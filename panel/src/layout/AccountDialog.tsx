@@ -13,7 +13,8 @@ import { ApiChangeIdentifiersReq, ApiChangePasswordReq } from "@shared/authApiTy
 import { useAccountModal, useCloseAccountModal } from "@/hooks/dialogs";
 import { GenericApiOkResp } from "@shared/genericApiTypes";
 import { fetchWithTimeout, useAuthedFetcher, useBackendApi } from "@/hooks/fetch";
-import consts from "@shared/consts";
+import { checkPassword } from "@shared/passwordStrength";
+import PasswordStrength from "@/components/PasswordStrength";
 import { txToast } from "@/components/TxToaster";
 import useSWR from 'swr';
 import TxAnchor from "@/components/TxAnchor";
@@ -42,9 +43,8 @@ function ChangePasswordTab() {
         if (!authData) return;
         setError('');
 
-        if (newPassword.length < consts.adminPasswordMinLength || newPassword.length > consts.adminPasswordMaxLength) {
-            setError(`The password must be between ${consts.adminPasswordMinLength} and ${consts.adminPasswordMaxLength} digits long.`);
-            return;
+        if (checkPassword(newPassword, authData.name).error) {
+            return; //shown under the input
         } else if (newPassword !== newPasswordConfirm) {
             setError('The passwords do not match.');
             return;
@@ -88,11 +88,11 @@ function ChangePasswordTab() {
                     Your account has a temporary password that needs to be changed before you can use this web panel. <br />
                     <strong>Make sure to take note of your new password before saving.</strong>
                 </p>) : (<p className="text-sm text-muted">
-                    You can use your password to login to the txAdmin inferface even without using the Cfx.re login button.
+                    You can use your password to login to the txAdmin interface even without using the Cfx.re login button.
                 </p>)}
-                <div className="space-y-3 pt-2 pb-6">
+                <div className="flex flex-col gap-4 py-6">
                     {!authData.isTempPassword && (
-                        <div className="space-y-1">
+                        <div className="flex flex-col gap-2">
                             <Label htmlFor="current-password">Current Password</Label>
                             <Input
                                 id="current-password"
@@ -108,7 +108,7 @@ function ChangePasswordTab() {
                             />
                         </div>
                     )}
-                    <div className="space-y-1">
+                    <div className="flex flex-col gap-2">
                         <Label htmlFor="new-password">New Password</Label>
                         <Input
                             id="new-password"
@@ -123,8 +123,9 @@ function ChangePasswordTab() {
                                 setError('');
                             }}
                         />
+                        <PasswordStrength password={newPassword} username={authData.name} />
                     </div>
-                    <div className="space-y-1">
+                    <div className="flex flex-col gap-2">
                         <Label htmlFor="confirm-password">Confirm Password</Label>
                         <Input
                             id="confirm-password"
@@ -140,7 +141,7 @@ function ChangePasswordTab() {
                     </div>
                 </div>
 
-                {error && <p className="text-destructive text-center -mt-2 mb-4">{error}</p>}
+                {error && <p className="text-destructive-inline text-center mb-4">{error}</p>}
                 <Button
                     className="w-full"
                     type="submit"
@@ -252,9 +253,9 @@ function ChangeIdentifiersTab() {
                     The identifiers are optional for accessing the <strong>Web Panel</strong> but required for you to be able to use the <strong>In Game Menu</strong> and the <strong>Discord Bot</strong>. <br />
                     <strong>It is recommended that you configure at least one.</strong>
                 </p>
-                <div className="space-y-3 pt-2 pb-6">
-                    <div className="space-y-1">
-                        <Label htmlFor="cfxreId">FiveM identifier <span className="text-sm opacity-75 text-info">(optional)</span></Label>
+                <div className="flex flex-col gap-4 py-6">
+                    <div className="flex flex-col gap-2">
+                        <Label htmlFor="cfxreId">FiveM identifier <span className="text-sm text-muted">(optional)</span></Label>
                         <Input
                             id="cfxreId"
                             autoCapitalize="none"
@@ -276,8 +277,8 @@ function ChangeIdentifiersTab() {
                             This is required if you want to login using the Cfx.re button.
                         </p>
                     </div>
-                    <div className="space-y-1">
-                        <Label htmlFor="discordId">Discord identifier <span className="text-sm opacity-75 text-info">(optional)</span></Label>
+                    <div className="flex flex-col gap-2">
+                        <Label htmlFor="discordId">Discord identifier <span className="text-sm text-muted">(optional)</span></Label>
                         <Input
                             id="discordId"
                             autoCapitalize="none"
@@ -299,7 +300,7 @@ function ChangeIdentifiersTab() {
                     </div>
                 </div>
 
-                {error && <p className="text-destructive text-center -mt-2 mb-4">{error}</p>}
+                {error && <p className="text-destructive-inline text-center mb-4">{error}</p>}
                 <Button
                     className="w-full"
                     type="submit"
